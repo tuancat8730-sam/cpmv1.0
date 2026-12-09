@@ -1,0 +1,91 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">{{ title }} Job Overview</font>
+<br>
+{% if not j.isActive %}
+<h3 style="color:red">Deactivated</h3>
+{% endif %}
+<br>
+<br>
+<font class="section-heading">{{ cname }}</font> | 
+<a href="/contacts/contact-details/{{ ckind }}/{{ c.id }}/">Return to Contact Details</a>
+<br>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_6 alpha right-border">
+    <br>
+    <font class="div-heading">Job Site Details</font> | <a href="/{{ kind }}/edit-details/{{ j.id }}/">Edit</a><br>
+    <br>
+    <table class="field_container">
+      <tr><td width=150>Year</td><td>{{ j.year }}</td></tr>
+      <tr title="Active jobs will show up on schedule. Deactivating a job simply hides it from schedule."><td>Active?</td>
+        <td>{{ j.isActive }} | 
+{% if j.isActive %}
+    <a href="/{{ kind }}/change-active/{{ j.id }}/" id='deactivateSnowJob'>Deactivate</a>
+{% else %}
+    <a href="/{{ kind }}/change-active/{{ j.id }}/">Re-Activate</a>
+{% endif %}
+  </td>
+      </tr>
+      <tr><td>Driveway Address same as Billing Address?</td><td>{{ j.addyIsBilling }}</td></tr>
+      <tr><td>Driveway Address </td><td>{{ addr }}</td></tr>
+      <tr><td>Driveway City</td><td>{{ city }}</td></tr>
+      <tr><td>Billing Type</td><td>{{ btype }}</td></tr>
+{% if kind == 'snow' %}      <tr><td>Discount</td><td>{{ j.discount }}</td></tr>
+      <tr><td>Quick Pay?</td><td>{{ j.isQuickPay }}</td></tr>
+{% else %}      <tr><td>Monthly Price</td><td>{{ j.price }}</td></tr>
+{% endif %}
+      <tr><td><br><br></td><td></tr>
+    </table>
+  </div>
+  <div class="grid_8 omega">
+    <br>
+    <font class="div-heading">Billing Details</font><br>
+    <br>
+    <table class="field_container">
+      <tr><td>Bill To</td><td>{{ c.addressBillsTo|default_if_none:'' }}</td><td>Main Phone:</td><td></td></tr>
+      <tr><td>Billing Address</td><td>{{ c.billingAddress|default_if_none:'' }}</td><td>Cell Phone:</td><td></td></tr>
+      <tr><td>Billing City</td><td>{{ c.billingCity|default_if_none:'' }}</td><td>Office Phone:</td><td></td></tr>
+      <tr><td>Billing Province</td><td>{{ c.billingProvince|default_if_none:'' }}</td></tr>
+      <tr><td>Billing Postal Code</td><td>{{ c.billingPostalCode|default_if_none:'' }}</td></tr>
+      <tr><td>Email Address</td><td>{{ c.emailAddress|default_if_none:'' }}</td></tr>
+      <tr><td>Snail Mail Only?</td><td>{{ c.snailMailOnly }}</td></tr>
+    </table>
+    <br>
+    <hr>
+    <table class='field_container'>
+      <tr>
+        <td>
+          <font class='div-heading'>Field Instructions</font><br><br>
+          {{ j.fieldInstructions }}
+        </td>
+        <td>
+          <font class='div-heading'>Office Instructions</font><br><br>
+          {{ j.officeInstructions }}
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="clear"></div>
+</div>
+<div class="grid_16 alpha omega">
+  <table class="dt" width=100%>
+    <thead>
+      <th>Invoice Number</th>
+      <th align=left>Description</th>
+      <th >Amount</th>
+      <th >Options</th>
+    </thead>
+    <tbody>
+{% for i in invs %}
+      <tr>
+        <td width=130>{{ i.invoiceNum }}</td>
+        <td>{{ i.desc }}</td>
+        <td align=right>{{ i.amt }}</td>
+        <td align=center width=100><a href="/accounting/view-details/{{ i.invoiceNum }}/">View Invoice</a></td>
+      </tr>
+{% endfor %}
+    </tbody>
+  </table>
+</div>
+<br><br>
+{% endblock %}

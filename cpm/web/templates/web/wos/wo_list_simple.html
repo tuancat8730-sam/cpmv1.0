@@ -1,0 +1,37 @@
+{% extends "web/base.html" %}
+{% block content %}
+
+<font class="page-title">{{ title }}</font>
+<br>
+<br>
+<br>
+<br>
+
+<font class="section-heading">Outstanding Work Orders</font>
+<div class="grid_16 alpha omega top-border">
+    <br>    
+    <table id="wo_list" class="field_container dt full-border" style="width:100%">
+        <thead>
+            <th align=left width=75>Type</th>
+            <th align=left width=125>WOID</th>
+            <th align=left width=250>System</th>
+            <th align=center width=100>Date Req</th>
+            <th align=center width=100>Date Created</th>
+        </thead>
+
+        <tbody>
+        {% for w in wos %}{% with s=w.systemID %}
+            <tr onclick="window.location.href='/work-orders/view-details/{{ w.woID }}/'">
+  
+                <td> {{ w.type_label }} </td>
+                <td> {{ w.woID }} </td>
+                <td> {% include "web/wos/inc_sysname.html" %} </td>
+                <td align=center> {{ w.dateWORequired|date:"N j, Y"|default:"None" }} </td>
+                <td align=center>{{ w.dateWOCreated|date:"N j, Y" }}</td>
+            </tr>
+        {% endwith %}{% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

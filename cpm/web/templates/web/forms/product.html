@@ -1,0 +1,99 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Products</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/product-details/N/">Add New Product</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/other-items/">Other Estimate Items</a href></li>
+
+    </ul>
+</td></tr>
+
+
+
+
+<!-- no nav here -->
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Edit Product: {{ pk }}</font>
+<br>
+<br>
+<br>
+<br>
+
+<font class="section-heading"></font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_6">
+    <br>
+    <form action="" method="POST">
+      <div style='display:none'>{% csrf_token %}</div>
+
+      <table class="field_container">
+
+        
+        <tr>
+          <td><label for="id_commonName">Common Name</label>:</td>
+          <td>{% w14 obj 'commonName' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_estimatePrice">Estimate Price</label>:</td>
+          <td>{% w14 obj 'estimatePrice' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_servicePrice">Service Price</label>:</td>
+          <td>{% w14 obj 'servicePrice' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_capitalCost">Capital&#39;s Price</label>:</td>
+          <td>{% w14 obj 'capitalCost' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_estimateOnly">Estimate Only Product?</label>:</td>
+          <td>{% w14 obj 'estimateOnly' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_notes">Item Notes</label>:</td>
+          <td>{% w14 obj 'notes' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_appOrder">Ordering for App</label>:</td>
+          <td>{% w14 obj 'appOrder' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr><td colspan=3><br><br></td></tr>
+
+
+        <tr>
+          <td align=right><input type="submit" value="Save"></td>
+          <td align=left><input type="button" value="Cancel" onclick="window.location.href='/management/inventory/'"></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+        
+{% endblock %}

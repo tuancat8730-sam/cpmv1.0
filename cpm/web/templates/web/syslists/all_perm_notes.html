@@ -1,0 +1,42 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% endblock %}
+{% block content %}
+<h4 id="ressy">All Perm Notes, all Systems</h4>
+<br>
+<br>
+<strong style='color:red'>NOTE:</strong> Don't forget to save!! After you've made your edits, there's a save button at the very bottom.<br>
+<br><strong>This page is slow, so be patient!</strong>
+<br>
+<br>
+<br>
+<form method='POST' action=''>
+  {% csrf_token %}
+  <input type="hidden" name="form-TOTAL_FORMS" value="{{ total }}" id="id_form-TOTAL_FORMS" /><input type="hidden" name="form-INITIAL_FORMS" value="{{ total }}" id="id_form-INITIAL_FORMS" /><input type="hidden" name="form-MAX_NUM_FORMS" id="id_form-MAX_NUM_FORMS" />
+    <table class="field_container dt" width='100%'>
+  <thead>
+    <tr>
+      <th width=250>System</th>
+      <th>SU Perm Office</th>
+      <th>SU Perm Client</th>
+      <th>BD Perm Office</th>
+      <th>BD Perm Client</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for s in ss %}    <tr class="hh">
+        <td width=250>
+          {% if s.isRessy %}{{ s.billingContact.lastName|default_if_none:"" }}{% else %}{{ s.landDescription|default_if_none:"" }}{% endif %}<br>
+          <small>{{ s.systemAddress|default_if_none:"" }}</small>
+          <span style='visibility: hidden'><input id="id_form-{{ forloop.counter0 }}-systemID" type="text" name="form-{{ forloop.counter0 }}-systemID" value="{{ s.systemID }}" maxlength="20" /></span>
+        </td>
+        <td><textarea id="id_form-{{ forloop.counter0 }}-SUInstrPermOffice" rows="2" cols="30" name="form-{{ forloop.counter0 }}-SUInstrPermOffice">{{ s.SUInstrPermOffice|default_if_none:"" }}</textarea></td>
+        <td><textarea id="id_form-{{ forloop.counter0 }}-SUInstrPermClient" rows="2" cols="30" name="form-{{ forloop.counter0 }}-SUInstrPermClient">{{ s.SUInstrPermClient|default_if_none:"" }}</textarea></td>
+        <td><textarea id="id_form-{{ forloop.counter0 }}-BDInstrPermOffice" rows="2" cols="30" name="form-{{ forloop.counter0 }}-BDInstrPermOffice">{{ s.BDInstrPermOffice|default_if_none:"" }}</textarea></td>
+        <td><textarea id="id_form-{{ forloop.counter0 }}-BDInstrPermClient" rows="2" cols="30" name="form-{{ forloop.counter0 }}-BDInstrPermClient">{{ s.BDInstrPermClient|default_if_none:"" }}</textarea></td>
+      </tr>
+{% endfor %}  </tbody>
+</table>
+<input type="submit" name="save" value="Save All Changes">
+</form>
+<br>
+{% endblock %}

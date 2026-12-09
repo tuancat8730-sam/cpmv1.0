@@ -1,0 +1,27 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/systems/inc/detail_subnav.html" %}{% endblock %}
+{% block content %}
+{% include "web/systems/inc/header.html" %}
+<font class="section-heading">Action Tracker History</font><br>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table class="field_container dt-ns" style="width:100%">
+    <thead>
+      <th align=left>Date of Action</th>
+      <th align=left>Action Taken</th>
+      <th>Performed By</th>
+    </thead>
+    <tbody>
+      {% for a in actions %}
+      <tr>
+        <td>{{ a.dateOfAction|date:"N j, Y" }}</td>
+        <td title={{ a.notes }}>{{ a.notes|truncatewords:10 }}</td>
+        <td align=center>{{ a.user }}</td>
+      </tr>
+      {% empty %}
+      <tr><td>No actions in history...</td><td></td><td></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

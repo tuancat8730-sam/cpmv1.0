@@ -1,0 +1,14 @@
+{% include "web/subnav/systems.html" %}
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/system-detail/overview/{{ s.systemID }}/">Overview </a></li>
+
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/system-detail/contacts/{{ s.systemID }}/">Contacts </a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/system-detail/details/{{ s.systemID }}/">Details</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/system-detail/SUBD/{{ s.systemID }}/">SUBD </a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/create-wo/I/{{ s.systemID }}/">New Install WO</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/system-detail/wo-history/{{ s.systemID }}/">WO History</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/system-detail/inv-history/{{ s.systemID }}/">Invoice History</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/system-detail/at-history/{{ s.systemID }}/">Action Tracker History</a></li> 
+    </ul>
+</td></tr>

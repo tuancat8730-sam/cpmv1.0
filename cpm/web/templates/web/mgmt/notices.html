@@ -1,0 +1,213 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/">Staff</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/settings/">Settings</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">Notice Builder</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/email-templates/">Email Templates</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/labour/">Labour</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/positions/">Staff Positions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/vehicles/">Vehicles</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/reports/">Reports</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Inventory</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/other/">Other</a href></li>
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">All Notices</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notice-builder/N/">New Notice</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/paragraphs/">Paragraphs</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<span style="visibility:hidden" id="dont-show-navigate-msg">true</span>
+
+<font class="page-title">Notice Builder</font>
+<br>
+<br>
+<br>
+<br>
+
+<div class="alpha omega grid_16 top-border">
+  <div class="alpha grid_11">
+    <br>
+    <font class="div-heading">Startup Notices</font><br>
+    <br>
+    <table class="dt" width=100%>
+      <thead>
+        <th align=left>Notices</th>
+        <th>Details</th>
+        <th>Location</th>
+      </thead>
+    
+      <tbody>
+      {% for n in notices %}
+        {% if n.isSUNotice %}
+          <tr onclick='window.location="/management/arrange-notice/{{ n.id }}/"'>
+            <td>{{ n.noticeName }}</td>
+            <td>
+              {% if n.noticeType == 'E' %}Email | {% else %}Snail Mail | {% endif %}
+              {% if n.isSUNotice %}SU Notice | {% endif %}
+              {% if n.isBDNotice %}BD Notice | {% endif %}
+              {% if n.ressy %}Ressy | {% endif %}
+              {% if n.comm %}Comm | {% endif %}
+              {% if n.hb %}HB | {% endif %}
+              {% if n.pl %}PL | {% endif %}
+              {% if n.ms8 %}BM8 {% endif %}
+            </td>
+            <td>
+              {{ n.location.location }}
+            </td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+
+    <br><br>
+    <br>
+    <font class="div-heading">Blowdown Notices</font><br>
+    <br>
+    <table class="dt" width=100%>
+      <thead>
+        <th align=left>Notices</th>
+        <th>Details</th>
+        <th>Location</th>
+      </thead>
+    
+      <tbody>
+      {% for n in notices %}
+        {% if n.isBDNotice %}
+          <tr onclick='window.location="/management/arrange-notice/{{ n.id }}/"'>
+            <td>{{ n.noticeName }}</td>
+            <td>
+              {% if n.noticeType == 'E' %}Email | {% else %}Snail Mail | {% endif %}
+              {% if n.isSUNotice %}SU Notice | {% endif %}
+              {% if n.isBDNotice %}BD Notice | {% endif %}
+              {% if n.ressy %}Ressy | {% endif %}
+              {% if n.comm %}Comm | {% endif %}
+              {% if n.hb %}HB | {% endif %}
+              {% if n.pl %}PL | {% endif %}
+              {% if n.ms8 %}BM8 {% endif %}
+            </td>
+            <td>
+              {{ n.location.location }}
+            </td>
+          </tr>
+        {% endif %}
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="grid_4 omega left-border">
+  <div class="grid_4 omega">
+    <br>
+    <font class="div-heading">Preview One Notice</font><br>
+    <br>
+    Choose a notice, then a system. The systems will be
+    filtered to meet the criteria of the notice selected.
+    If you do not pick a system, then all systems meeting
+    the notice's criteria will be displayed.
+    <br>
+    <br>
+    <b>Notice</b><br>
+    <select id="notice-selected">
+      {% for n in notices %}
+      <option value={{ n.id }}>
+        
+          {{ n.noticeName }} {% if n.isSUNotice %}[SU]{% else %}[BD]{% endif %}
+        
+      </option>
+      {% endfor %}
+    </select>
+    <br>
+    <br>
+    <b>System</b><br>
+    <div id="systems-dropdown">
+    </div>
+    <br>
+    <br>
+    <button onclick="load_previews()" >Preview Notice(s)</button>
+    <br><br>
+    <br><br>
+  </div>
+  <div class="clear"></div>
+  <div class="grid_4 omega top-border">
+    <br><br>
+    <font class="div-heading">Preview Notices for SUBD Location</font><br>
+    <br>
+    Here you can view all the notices that would be delivered for a specific
+    area. For example, you can see all the Snail Mail notices, or you could
+    see all the 1st Email notices.<br>
+    <br>Some locations have multiple notices and 
+    this preview will match each system to the right notice in one big page.
+    <br>
+    <br>
+    <b>Location</b><br>
+    <select id="location-selected">
+      {% for l in locs %}
+      <option value={{ l.id }}>{{ l.location }}</option>
+      {% endfor %}
+    </select>
+    <br>
+    <br>
+    <b>Startup/Blowdown</b>
+    <select id="subd">
+      <option value ="U">Startup Notice</option>
+      <option value ="B">Blowdown Notice</option>
+    </select>
+    <br>
+    <br>
+    <br>
+    <button onclick="load_location_preview()" >Preview Location Notices</button>
+    <br><br><br><br>
+  </div>
+  <div class="clear"></div>
+</div>
+
+</div>
+
+
+<script>
+
+$(document).ready(function(){
+  load_sys_select('N');
+  $("#notice-selected").on("change", function(){
+    load_sys_select($(this).val());
+  });
+
+});
+
+function load_location_preview() {
+
+  var location = $("#location-selected").val();
+  var subd = $("#subd").val();
+  window.open('/management/notice-preview/'+ location + '/0/0/T/' + subd + '/');
+}
+
+function load_previews() {
+
+  var subd = $("#subd").val();
+  var selection = $("#systems-dropdown select").val();
+  var notice = $("#notice-selected").val();
+  console.log("notice: " + notice);
+  console.log("selection: " + selection);
+  console.log("subd: " + subd);
+  
+  window.open('/management/notice-preview/N/' + notice + '/' + selection + '/T/' + subd + '/');
+
+}
+
+</script>
+  
+{% endblock %}

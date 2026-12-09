@@ -1,0 +1,61 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/production/">Production</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/service/">Service</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/snow-route/0/">Snow</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/lawn-route/0/">Lawn</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/recurring-events/">Recurring Events</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/add-misc-event/N/">Add Misc Event</a></li>
+    </ul>
+</td></tr>
+
+
+<!-- no nav here -->
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+<font class="page-title">Recurring Event</font>
+<br>
+<br>
+<span style="visibility: hidden" id="rType">E</span>
+<br>
+<br>
+
+<font class="section-heading">Event Details</font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_8">
+    <br>
+    <form action="" method="POST">
+      <div style='display:none'>{% csrf_token %}</div>
+
+      <table class="field_container">
+        <tr><td width=130>Recurrance Type</td><td>{% w14 obj 'rType' meta=True %}</td><td class="td_error"></td></tr>
+        <tr id='dayRow'><td>Day of Month</td><td>{% w14 obj 'dayOfMonth' meta=True %}</td><td class="td_error"></td></tr>
+        <tr id='monthRow'><td>Month</td><td>{% w14 obj 'whichMonth' meta=True %}</td><td class="td_error"></td></tr>
+        <tr><td>Event Description</td><td>{% w14 obj 'notes' meta=True %}</td><td class="td_error"></td></tr>
+        <tr id="colorCodePicker"><td>Color Code for Schedule</td><td>{% w14 obj 'colorCode' meta=True %}</td><td class="td_error"></td></tr>
+        <tr><td><br><br></td><td></td><td></td></tr>
+
+
+        <tr>
+          <td align=right><input type="submit" value="Save"></td>
+          <td align=left><input type="button" value="Cancel" onclick="window.location.href='/schedule/recurring-events/'"></td>
+          <td></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+
+
+        
+{% endblock %}

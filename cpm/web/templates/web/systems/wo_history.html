@@ -1,0 +1,36 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/systems/inc/detail_subnav.html" %}{% endblock %}
+{% block content %}
+{% include "web/systems/inc/header.html" %}
+<font class="section-heading">Work Order History</font><br>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table class="field_container dt-ns" style="width:100%">
+    <thead>
+      <th align=left>WO ID</th>
+      <th>Date Completed</th>
+      <th>WO Type</th>
+      <th align=left>Original Problem</th>
+      <th>Completed By</th>
+    </thead>
+    <tbody>
+      {% for w in wos %}
+      <tr onclick="window.location.href='/work-orders/view-details/{{ w.woID }}/'">
+        <td>
+	  {{ w.woID }}
+	  {% if w.archived %}
+	    <font style="color:red"> (Archived)</font>
+	  {% endif %}
+	</td>
+        <td align=center>{{ w.dateCompleted|date:"N j, Y"|default:"None" }}</td>
+        <td align=center>{{ w.type_label }}</td>
+        <td>{{ w.problemDescription|truncatewords:10 }}</td>
+        <td align=center>{{ w.completedBy }}</td>
+      </tr>
+      {% empty %}
+      <tr><td>No work orders in history...</td><td></td><td></td><td></td><td></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

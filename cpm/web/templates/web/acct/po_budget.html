@@ -1,0 +1,103 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/unpaid-invoices/">Invoices</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/">POs</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">PO Budget</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/">Financials</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statements/">Statements</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/transfer-funds/">Transfer Funds</a></li>
+<!-- <a href="/accounting/financials/get-rev-stats/">Stats</a href> -->
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">Budget</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/categories/main/">Main Category List</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/categories/sub/">Sub Category List</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/categories/subsub/">Sub Sub  Category List</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<h2>Budget Year: <font style="color:red;">{{ year }}</font></h2>
+<b><a href="/accounting/po/budget/{{ year|add:"-1" }}/">See {{ year|add:"-1" }}  budget</a></b><br>
+<b><a href="/accounting/po/budget/{{ year|add:"1" }}/">See {{ year|add:"1" }} budget</a></b><br>
+<hr>
+<br>
+<b>PO Budget</b> | <a href="/accounting/po/budget/po-item/N/">Create New PO</a><br>
+<br>
+
+
+
+
+
+<table class="field_container">
+  <tr><td width=150>Total Budget</td><td width=150> ${{ tot_budget }}</td></tr>
+  <tr><td>Total Used</td><td>${{ tot_used }}</td></tr>
+  <tr><td>Total Unused</td><td>${{ tot_unused }}</td></tr>
+</table>
+
+<br>
+
+
+  <table class="field_container dt" width=100% id="budget">
+    <thead>
+    <tr>
+      <th align=left>Division</th>
+      <th align=left>Expense Category</th>
+      <th align=left>Sub Category</th>
+      <th align=left>Sub <i>Sub</i> Category</th>
+      <th align=left>Notes</th>
+      <th>GST Included?</th>
+      <th align=right>Amount</th>
+      <th>Used?</th>
+      <th>Options</th>
+    </tr>
+    </thead>
+
+    <tbody>
+{% for p in pos %}
+      <tr class="hh">
+	<td width='100'>{{ p.div }}</td>
+	<td>{{ p.c1 }}</td>
+	<td>{{ p.c2 }}</td>
+	<td>{{ p.c3 }}</td>
+	<td>{{ p.notes }}</td>
+	<td align=center>{% if p.gst == 'O' %}GST NOT included{% elif p.gst == 'I' %}GST Included{% else %}{{ p.gst }}{% endif %}</td>
+	<td align=right>{{ p.budgetAmount }}</td>
+  	<td align=center>
+	  {% if p.isUsed %}
+	  <font color="Red">CLOSED</font>
+	  {% else %}
+	  Open
+	  {% endif %}
+	</td>
+	<td align=center>
+	  {% if p.isUsed %}
+	    <font color="grey">Edit | Delete</font>
+	  {% else %}
+	    <a href = "/accounting/po/budget/po-item/{{ p.id }}/">Edit</a href> | 
+	    <a href = "/accounting/po/budget/delete-po-confirmation/{{ p.id }}/">Delete</a href>
+	  {% endif %}
+	</td>
+      </tr>
+{% endfor %}
+</tbody>
+  </table>
+
+
+
+
+        
+{% endblock %}

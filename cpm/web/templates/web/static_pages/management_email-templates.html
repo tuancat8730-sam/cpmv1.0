@@ -1,0 +1,94 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">All Notices</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notice-builder/N/">New Notice</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/paragraphs/">Paragraphs</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<span style="visibility:hidden" id="dont-show-navigate-msg">true</span>
+
+<font class="page-title">SU/BD Emails</font>
+<br>
+<br>
+<br>
+<br>
+
+<div class="alpha omega grid_16 top-border">
+  <div class="alpha grid_16">
+    <br>
+    
+
+    <br>
+    <br>
+    <br>
+    <table class="dt" width='100%'>
+      <thead>
+        <tr>
+          <th>Quick Name</th>
+          <th>WO Type</th>
+          <th>WO Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        
+          <tr>
+            <td>SU Complete</td>
+            <td>Startup</td>
+            <td>WO Complete</td>
+            <td>
+              <a href="/management/email-templates/3/">Edit</a>
+              <a target='_blank' href="/management/preview-email-template/3/">Preview</a>
+            </td>
+          </tr>
+        
+          <tr>
+            <td>SU Not Complete</td>
+            <td>Startup</td>
+            <td>WO Not Complete</td>
+            <td>
+              <a href="/management/email-templates/4/">Edit</a>
+              <a target='_blank' href="/management/preview-email-template/4/">Preview</a>
+            </td>
+          </tr>
+        
+          <tr>
+            <td>BD Complete</td>
+            <td>Blowdown</td>
+            <td>WO Complete</td>
+            <td>
+              <a href="/management/email-templates/1/">Edit</a>
+              <a target='_blank' href="/management/preview-email-template/1/">Preview</a>
+            </td>
+          </tr>
+        
+          <tr>
+            <td>BD Not Complete</td>
+            <td>Blowdown</td>
+            <td>WO Not Complete</td>
+            <td>
+              <a href="/management/email-templates/2/">Edit</a>
+              <a target='_blank' href="/management/preview-email-template/2/">Preview</a>
+            </td>
+          </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+        
+{% endblock %}

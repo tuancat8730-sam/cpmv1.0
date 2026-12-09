@@ -1,0 +1,87 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/unpaid-invoices/">Invoices</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/">POs</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">PO Budget</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/">Financials</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statements/">Statements</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/transfer-funds/">Transfer Funds</a></li>
+<!-- <a href="/accounting/financials/get-rev-stats/">Stats</a href> -->
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<h4>Account Transactions for <u>{{ acct }}</u>:</h4>
+
+<table class="field_container">
+  <tr>
+    <th align=left width=100>Date</th>
+    <th align=center width=100>Created By</th>
+    <th align=center width=100>JE Number</th>
+    <th align=center width=75>DR/CR</th>
+    <th align=center width=130>PO/Inv Ref</th>
+    <th align=right width=100>Amount</th>
+    <th>Cleared Stmt?</th>
+    <th></th>
+    <th align=left width=300>Notes</th>
+    <th align=center width=75></th>
+  </tr>
+  
+  {% for t in rows %}
+  <tr class="hh">    
+    <td align=left>{{ t.transDate }}</td>
+    <td align=center>{{ t.createdBy }}</td>
+    <td align=center><a href="/accounting/financials/view-je/{{ t.jeNum }}/">{{ t.jeNum }}</a></td>
+    <td align=center>
+      {% if t.debitCredit == 'DR' %}
+      Debit
+      {% else %}
+      Credit 
+      {% endif %}
+    </td>
+    <td align=center>
+      {% if t.inv_id %}
+      Invoice: <a href="/accounting/view-details/{{ t.inv_id }}/">{{ t.inv_id }}</a>
+      {% endif %}
+      {% if t.PO_id %}
+      PO: <a href="/accounting/po/view-po/{{ t.PO_id }}/">{{ t.PO_id }}</a>
+      {% endif %}
+    </td>
+    <td align=right>{{ t.amt }}</td>
+    {% if t.clearedBank %}
+    <td class="tr_good_even" align=center>Cleared</td>
+    {% else %}
+    <td align=center>Not Cleared</td>
+    {% endif %}
+    <td width=25> </td>
+    <td align=left>{{ t.transNotes }}</td>
+    {% if bank %}
+    <td align=right>
+      <!-- 
+      <a href="/accounting/financials/cleared-bank/{{ t.id }}/?next=/accounting/financials/view-account-trans/{{ acct }}/">
+	{% if t.clearedBank %}Unclear{% else %}Cleared{% endif %}</a>
+      -->
+    </td>
+    {% else %}
+    <td></td>
+    {% endif %}
+  </tr>
+  {% endfor %}
+  
+</table>
+
+
+
+
+        
+{% endblock %}

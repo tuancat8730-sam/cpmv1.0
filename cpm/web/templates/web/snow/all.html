@@ -1,0 +1,67 @@
+{% extends "web/base.html" %}
+{% block extrahead %}<script type="text/javascript" src="/static_media/js/snow/function.js"></script>{% endblock %}
+{% block content %}         
+        
+
+<font class="page-title">Snow Jobs -- {{ year }}</font><br>
+<br>
+<br>
+<br>
+<span style='color: red'>
+    <b>Reminder:</b> 
+    <ul>
+        <li>To see the route, go to 'Schedule --> Snow'</li>
+        <li>Price defaults can be changed in 'Management --> Settings'</li>
+    </ul>
+</span>
+
+<br>
+<span id="year" style="visibility:hidden">{{ year }}</span><br>
+<font class="div-heading" id='prev_year'></font>
+<font class="section-heading" id='curr_year'></font>
+<font class="div-heading" id='next_year'></font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table class="dt" width=100%>
+    <thead>
+      <th>Job</th>
+      <th width=100>Options</th>
+    </thead>
+    <tbody>
+    {% for j in jobs %}
+    <tr>
+      <td>{{ j.label }}
+	{% if not j.active %}
+	<span style="color:red">[Deactivated]</span>
+	{% endif %}
+      </td>
+      <td align=center><a href="/snow/job-overview/{{ j.id }}/?next=/snow/all/{{ year }}/">Job Overview</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  </table>
+</div>
+
+<script>
+  $(document).ready(function() {
+    var yr = parseInt($("#year").text());
+    var cur_yr = parseInt((new Date).getFullYear());
+    if (yr == 0) {
+      yr = cur_yr;
+    }
+    var prev_yr = yr - 1
+    var next_yr = yr + 1
+
+    $("#curr_year").text(" | " + yr + " | ");
+
+    $("#prev_year").html("<a href='/snow/all/" + prev_yr + "/'>See " + prev_yr + " Jobs</a>");
+    if (next_yr <= cur_yr) {
+      $("#next_year").html(" | <a href='/snow/all/" + next_yr + "/'>See " + next_yr + " Jobs</a>");
+    }
+
+  });
+</script>
+
+
+
+{% endblock %}

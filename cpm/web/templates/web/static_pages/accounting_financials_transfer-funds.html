@@ -1,0 +1,60 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/unpaid-invoices/">Invoices</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/">POs</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">PO Budget</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/">Financials</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statements/">Statements</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/transfer-funds/">Transfer Funds</a></li>
+<!-- <a href="/accounting/financials/get-rev-stats/">Stats</a href> -->
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+<h3>Transfer Funds</h3>
+
+
+
+<form action="" method="POST">
+  <div style='display:none'>{% csrf_token %}</div>
+
+  <table class="field_container">
+    <tr><td>Transfer Date:</td><td> <input type="text" name="transDate" id="id_transDate" /> </td><td></td></tr>
+    <tr><td>From Account:</td><td><select name="fromAcct" id="id_fromAcct">
+<option value="Cash">Cash</option>
+<option value="VISA">VISA</option>
+<option value="Operating Line">Operating Line</option>
+<option value="Shareholder Loan">Shareholder Loan</option>
+<option value="Long Term Debt">Long Term Debt</option>
+</select></td><td></td></tr>
+    <tr><td>To Account:</td><td><select name="toAcct" id="id_toAcct">
+<option value="Cash">Cash</option>
+<option value="VISA">VISA</option>
+<option value="Operating Line">Operating Line</option>
+<option value="Shareholder Loan">Shareholder Loan</option>
+<option value="Long Term Debt">Long Term Debt</option>
+</select></td><td></td></tr>
+    <tr><td>Amount:</td><td><input type="text" name="transAmt" id="id_transAmt" /></td><td></td></tr>
+  </table>
+  <input type="submit" value="Commit Transfer">
+  <input type="button" value="Cancel Transfer" onclick="window.location.href='/accounting/financials/'">
+</form>
+
+
+
+
+
+
+        
+{% endblock %}

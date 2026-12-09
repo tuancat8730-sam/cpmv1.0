@@ -1,0 +1,1 @@
+{% if s.isRessy %}{{ s.billingContact.lastName|default_if_none:"" }}{% else %}{{ s.landDescription|default_if_none:"" }}{% endif %} -- {{ s.systemAddress|default_if_none:"" }}

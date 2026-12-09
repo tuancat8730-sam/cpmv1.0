@@ -1,0 +1,260 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+"https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html>
+
+  <head>
+  
+    <meta charset="utf-8">
+    
+      <!-- Local and Production Styles -->
+      <link type="text/css" href="/static_media/css/css_style.css" rel="Stylesheet" />
+    
+
+    <link type="text/css" href="/static_media/css/grids.css" rel="Stylesheet" />
+    <link type="text/css" href="/static_media/css/demo_table.css" rel="Stylesheet" />
+    <link type="text/css" href="/static_media/css/autocomplete.css" rel="Stylesheet" />
+    <link type="text/css" href="/static_media/css/jquery.qtip.css" rel="Stylesheet" />
+    <link type="text/css" href="/static_media/css/colorPicker.css" rel="Stylesheet" />
+    <link type="text/css" href="/static_media/css/custom-theme/jquery-ui-1.9.2.custom.css" rel="Stylesheet" />
+    <!-- BOOTSTRAP
+    <link type="text/css" href="/static_media/css/bootstrap.min.css" rel="Stylesheet" media="screen">
+    -->
+
+
+    <!-- jQuery Resources-->
+    <script type="text/javascript" src="/static_media/js/jquery/jquery-1.8.3.js"></script>
+    <script type="text/javascript" src="/static_media/js/spin.js"></script>
+    <script type="text/javascript" src="/static_media/js/jquery.colorPicker.js"></script>
+    <script type="text/javascript" src="/static_media/js/jquery/jquery-ui-1.9.2.custom.js"></script>
+    <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min.js"></script>
+    <script type="text/javascript" src="/static_media/js/ckeditor/ckeditor.js"></script>
+    <script type="text/javascript" src="/static_media/js/ckeditor/adapters/jquery.js"></script>
+    <!-- BOTSTRAP 
+    <script type="text/javascript" src="/static_media/js/bootstrap.min.js"></script>
+    -->
+
+    <!-- Lodash -->
+    <script type='text/javascript' src='https://cdn.jsdelivr.net/npm/lodash@4.17.4/lodash.min.js'></script>
+        
+
+    <!-- <link type="text/css" href="http://code.jquery.com/ui/1.9.2/themes/base/jquery-ui.css" rel="Stylesheet" />
+    <script type="text/javascript" src="http://code.jquery.com/jquery-1.8.3.js"></script>
+    <script type="text/javascript" src="http://code.jquery.com/ui/1.9.2/jquery-ui.js"></script> -->
+    
+
+
+    <!-- <script type="text/javascript" src="https://www.google.com/jsapi"></script> -->
+
+    <script>
+
+
+      $(document).ready(function() {
+        
+      $(function() {
+        // Next bit loads the data for the 'System Search' bar on every page
+          $( "#system-search" ).autocomplete({
+            source: '/systems/system-search/',
+            minLength: 3,
+            select: function(event, ui) {
+              var url = '/systems/system-detail/overview/' + ui.item.value + '/'
+              window.open(url);
+            }
+          });
+      });
+
+
+
+        $.fn.colorPicker.defaults.colors = ['ff0000', 'ff9900', 'ffff00', '66ff33', '81BEF7', 'D0A9F5', 'B8B8B8'];
+
+        $("select").addClass("select");
+
+        var msg = "You have made changes to this page. If you leave, all your changes will be lost.";
+        $('input:submit').click(function(e){
+          msg = null;
+        });
+        // Place this: <span id="dont-show-navigate-msg">true</span> on any page you
+        // DON'T want to see the following message:
+        var dsnm = $("#dont-show-navigate-msg").text();
+        if (dsnm != 'true') {
+          $("select, textarea, input:not([type='button'], [type='submit'])").change(function() {
+            window.onbeforeunload = function() {
+              if (msg != null) return msg;
+            }
+          });
+        }
+        $('.dt-btn').dataTable({
+          	"bJQueryUI": false,
+	"bPaginate":false,
+  "bLengthChange": false,
+  "bInfo": false,
+  "bAutoWidth": true,
+  "bProcessing": true,
+  "buttons":[
+    'copy','excel','pdf'
+  ],
+
+        });
+        $('.dt').dataTable({
+          	"bJQueryUI": false,
+	"bPaginate":false,
+  "bLengthChange": false,
+  "bInfo": false,
+  "bAutoWidth": true,
+  "bProcessing": true,
+
+        });
+        $('.dt-ns').dataTable({
+            "bJQueryUI": false,
+	"bPaginate": false,
+  "bLengthChange": false,
+  "bInfo": false,
+  "bAutoWidth": true,
+  "bProcessing": true,
+	"bFilter": false
+
+        });
+        /* This next part needs to be moved to only the pages that its needed
+           It's causing problems on other areas, trying to validate check boxes
+        */
+        $("[id*="+"email]").change(function(){
+          validate_email($(this));
+        });
+        $("[id*="+"Date]").datepicker({ dateFormt: 'yy-mm-dd' });
+        $("[id*="+"date]").datepicker({ dateFormt: 'yy-mm-dd' });
+        $("[id*="+"mainPhone]").mask("999 999-9999");
+        $("[id*="+"officePhone]").mask("999 999-9999?X99999");
+        $("[id*="+"fax]").mask("999 999-9999");
+        $("[id*="+"cellPhone]").mask("999 999-9999");
+        $("[id*="+"postal]").mask("a9a9a9",{placeholder:"#"});
+        $("[id*="+"Postal]").mask("a9a9a9",{placeholder:"#"});
+        $("[id*="+"postal]").focusout(function(){this.value = this.value.toUpperCase()});
+        $("[id*="+"Postal]").focusout(function(){this.value = this.value.toUpperCase()});
+        $("[id*="+"Province]").mask("aa");
+        $("[id*="+"province]").mask("aa");
+        $("[id*="+"_amt]").maskMoney({ thousands: '', decimal:'.', allowZero:true, allowNegative:true});
+        $("[id*="+"price]").maskMoney({ thousands: '', decimal:'.', allowZero:true, allowNegative:true});
+        $("[id*="+"id_customTierPrice]").maskMoney({ thousands: '', precision:0, allowZero:true, allowNegative:false});
+        // $("[id*="+"-lineItemPrice]").mask("9", {maxlength: false});
+        $("[id*="+"_quoteAmount]").maskMoney({ thousands: '', decimal:'.', allowZero:true, allowNegative:true});
+        $("[id*="+"_budgetAmount]").maskMoney({ thousands: '', decimal:'.', allowZero:true, allowNegative:true});
+      } );
+      $(function() {
+        $( "input[type=submit], input[type=button], button" ).button()
+        $( "input[type=text], textarea").addClass("text-field")
+        $( "select").addClass("select-box")
+        $( ".icon-help").button({
+          icons: { primary: "ui-icon-help" },
+          text: false
+        });
+        $( ".icon-edit").button({
+          icons: { primary: "ui-icon-pencil" },
+          text: false
+        });
+      });
+
+      $( document ).tooltip({
+        track: true
+      });
+
+      // This piece handles when a user tries to navigate away from a page
+      // without saving their changes
+
+    </script>
+    <script type="text/javascript" src="/static_media/js/cpm_functions.js"></script>
+    <script type="text/javascript" src="/static_media/js/maskedinput.js"></script>
+    <script type="text/javascript" src="/static_media/js/maskMoney.js"></script>
+    <script type="text/javascript" src="/static_media/js/jquery.dataTables.js"></script>
+    <script type="text/javascript" src="/static_media/js/jquery.qtip.js"></script>
+{% block extrahead %}{% endblock %}
+    <script type="text/javascript" src="/static_media/js/jquery-ui-timepicker-addon.js"></script>
+    
+     
+    
+    
+    <title>{% block title %}CPM{% endblock %}</title>
+  </head>
+  
+  <body  >
+    
+
+{% if read_only_banner %}    <div style="color:white; font-size:40px; text-align: center; padding: 20px; background-color:#f44336; margin-bottom: 15px; position: -webkit-sticky; position: sticky; top: 0;">
+      THIS CPM IS NO LONGER IN USE!<br>
+      It is only for READ ONLY purposes.<br>
+      Any edits will be lost!
+    </div>{% endif %}
+    <div id="content_wrapper">
+
+
+     <div class="container_16">
+       <div class="grid_16">
+         <div class="grid_13 alpha">
+           <table width=100%>
+             <tr>
+               <td align=left valign=top>
+                <font style="font-size: 18px;"><b>CPM</b> - Complete Process Management | </font>
+		            <a href="/change-log">Change Log</a><br>
+{% if season_behind %}                  <span style="color:red;">The CPM's 'Season' field is a year behind! Please go to Management/Settings and change the 'Season' field to be the current year!</span>{% endif %}
+                
+               </td>
+               <td>
+                 <input id="system-search" placeholder="System Search...">
+               </td>
+             </tr>
+           </table>
+         </div>
+	  
+         <div class="grid_3 omega">
+           <table width=100%>
+             <tr>
+               <td align=right valign=top>
+                 <font style="font-size: 10px;">
+                   {{ request.user.get_full_name|default:request.user.username }}
+                   <br />
+                   <a href="/accounts/logout/">Logout</a> | <a href="/accounts/password/change/">Change Password</a><br>
+                   <a href="/admin/">Admin Login</a> | 
+                   <a href="/management/action-logger/" target="_blank">CPM Log</a>
+                 </font>
+               </td>
+             </tr>
+           </table>
+         </div>
+         <div class="clear"></div>
+       </div>      
+     </div>	
+     <div style="background-color: #4b749c; width:100%">
+       <div>
+         <div id="nav" class="container_16">
+           <font style="font-size: 14pt;">
+             <table width=100% style="background-color: #4b749c; border-spacing: 0px;">
+               <tr>
+                 <td id="main_nav_td">
+                   <ul id="main_nav">
+{% for href, label, key in main_nav %}	<li class="nav_item">
+	    <a class="{% if key == nav %}main_nav_current{% else %}main_nav_link{% endif %}"
+	     href="{{ href }}">{{ label }}</a></li>
+{% endfor %}</ul>
+                 </td>
+               </tr>
+{% block subnav %}{% if nav %}{% include "web/subnav/"|add:nav|add:".html" %}{% endif %}{% if extra_nav %}{% include "web/subnav/extra_row.html" %}{% endif %}{% if extra_nav_tpl %}{% include "web/subnav/"|add:extra_nav_tpl|add:".html" %}{% endif %}{% endblock %}
+             </table>
+           </font>
+         </div>
+       </div>
+     </div>
+
+
+     <div class="container_16">     
+      <div class="grid_16">
+        <br>
+{% block content %}{% endblock %}
+      </div>
+    </div>
+  	<br />
+  	<br />
+  	<br />
+    </div>
+  </div>
+    <br><br><br>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "web/base.html" %}
+{% block content %}
+<table class="field_container dt">
+  <thead>
+    <th align='left'>Vehicle Name</th>
+    <th>Options</th>
+  </thead>
+  <tbody>
+{% for v in vs %}    <tr class="hh"  onclick="window.location.href='/management/edit-staff/{{ v.id }}/'">
+      <td align=left>{{ v.name }}</td>
+      <td align=center><a href="/management/edit-vehicle/{{ v.id }}/">Edit</a></td>
+    </tr>
+{% endfor %}  </tbody>
+</table>
+{% endblock %}

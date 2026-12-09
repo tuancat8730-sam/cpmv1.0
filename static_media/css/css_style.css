@@ -1,0 +1,890 @@
+body {
+/*    background-color: #E6EBF0; */
+/*    background-color: #F0F5FF; */
+    background-color: #cccccc;
+    margin: 0 0 0 0 ;
+}
+
+
+body, #content_wrapper, #main_wrapper, #header, .field_container, .text-field, .select-box, #content #content-wrapper{
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    font-size: 11px;
+}
+
+.ui-dialog {
+    z-index: 1;
+}
+
+hr {
+    border: 0;
+    height: 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+select {
+    width: 125px;
+    border: 1px solid #000;
+}
+
+a:link, a:visited {
+    text-decoration: none;
+    color: #4B749C;
+    /* Original
+    color: #3b8fbd;
+    */
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+.icon-resize {
+    top: 3px;
+    width: 3px;
+    height: 16px;
+}
+
+.fade_msg {
+    width: 300px;
+    height: 200px;
+    text-align: center;
+    font-size: 29px; 
+    color: black;
+    border-style: solid;
+    border-width: 6px;
+    border-color: black;
+    background-color: #FF9900;
+    position: absolute;
+}
+
+th {
+    border-bottom: 1px solid #C4C4C4;
+    bgcolor: white;
+    background-color: white;
+}
+
+/* classes ---------------------------- */
+
+.input-right {
+  text-align: right;
+}
+
+
+.input-label-disabled {
+   color: #ddd;
+}
+.input-disabled {
+    background-color: blue;
+}
+
+.disable_textarea {
+    background-color: yellow;
+}
+
+.all_links {
+    font-family: tahoma; arial; sans-serif;
+    font-size: 8pt;
+}
+
+.page_title {
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.page_options {
+    font-size: 11px;
+}
+
+
+#nav a:hover {
+    text-decoration: none;
+}
+
+
+a.h_link {
+    color: #CC3300;
+}
+
+.field_container {
+    padding: 0px;
+    cellspancing: 0px;
+    border-spacing: 0px;
+    border-collapse: collapse;
+    bgcolod: white;
+    background-color: white;
+    border-style: solid;
+    border-color: #CACADC;
+    border-width: 0px;
+    width:95%;
+}
+
+.text-field {
+    border-top: 1px solid #B2B2B2;
+    border-right: 1px solid #B2B2B2;
+    border-bottom: 1px solid #E3E3E3;
+    border-left: 1px solid #E3E3E3;
+    background-color: #F5F5F5;
+    border-radius: 0px;
+}
+
+.text-field:hover {
+    border: 1px solid #00A6FF;
+    box-shadow: 1px 1px 7px #888888;
+}
+
+.text-field:focus {
+    border: 1px solid;
+    box-shadow: 1px 1px 10px #888888;
+}
+
+.select-box, select-box:hover{
+    -webkit-border-radius: 1px;
+    -moz-border-radius: 1px;
+    border-radius: 1px;
+    display: inline-block;
+    border: none;
+    outline: 1px solid grey;
+}
+
+.select-box:hover {
+    border: none;
+    outline: 1px solid #00A6FF;
+}
+
+
+.tr_odd {
+    background-color: #FFFFFF;
+    bgcolor: #FFFFFF;
+}
+
+.tr_even {
+    background-color: #F5F5F5;
+    bgcolor: #F5F5F5;
+
+}
+
+.tr_good_odd {
+    background-color: #85E085;
+    bgcolor: #85E085;
+}
+
+.tr_good_even {
+    background-color: #9DE69D;
+    bgcolor: #9DE69D;
+
+}
+
+.tr_bad_odd {
+    background-color: #FF8566;
+    bgcolor: #FF8566;
+}
+
+.tr_bad_even {
+    background-color: #FF9D85;
+    bgcolor: #FF9D85;
+
+}
+
+
+.tr_po_open {
+    /*
+    background-color: #b2e0b2;
+    bgcolor: #b2e0b2;
+    */
+}
+
+.tr_po_used {
+    background-color: #FFEBE6;
+    bgcolor: #FFEBE6;
+}
+
+.table_display {
+    border-style: none;
+    border-color: #E1E4EB;
+    border-width: 1px;
+    font-family: tahoma; arial; sans-serif;
+    font-size: 8pt;
+}
+
+.tr_hh {
+    /* This class is ADDED to a table row via javascript when the mouse hovers
+       over it, and then is removed when the mouse moves out */
+    /* The first is for Chrome and Firefox*/
+    background-color: #85A3FF;
+    /* This is for IE */
+    bgcolor: #85A3FF;
+
+}
+
+.tr_warn {
+    background-color: #FFC266;
+    bgcolor: #FFC266;
+}
+
+.tr_warn_even {
+    /*
+      Original: FFB547 & FFC266
+    */
+    background-color: #FFC266;
+    bgcolor: #FFC266;
+}
+
+.tr_warn_odd {
+    background-color: #FFB547;
+    bgcolor: #FFB547;
+}
+
+
+.tr_warn_h {
+    background-color: #FF9900;
+    bgcolor: #FF9900;
+}
+
+
+.form_label {
+    text-align: right;
+    font-weight: bold;
+    width:150px;
+    padding-right: 15px;
+}
+
+.td_label {
+    text-align: right;
+    font-weight: bold;
+}
+
+.td_left_label {
+    text-align: left;
+    font-weight: bold;
+}
+
+.td_input {
+    text-align: left;
+}
+
+.field_error {
+    border-color:red;
+    background-color:red;
+}
+
+.td_error, .errorlist {
+    text-align: left;
+    font-weight: bold;
+    color: red;
+}
+
+.req {
+    font-weight: bold;
+}
+
+.required-field {
+  background-color: red;
+}
+
+
+/* Schedule - the boxes that represent work orders */
+
+.in-route {
+  background-color: #99ccff;
+}
+
+
+.reg-wo {
+  background-color: #4B749C;
+}
+
+.sch-cons {
+  background-color: red;
+}
+
+.follow_up {
+  background-color: #95af46;
+}
+
+.show {
+  background-color: #457026;
+}
+
+.mech {
+  background-color: #FF9900;
+}
+
+.sch-cons-and-ms8, .sch-cons-and-oct1 {
+  background: linear-gradient(45deg, red 10% , brown 10%, brown 20%, red 20% , red 30% ,brown 30%, brown 40%, red 40%, red 50% , brown 50%, brown 60%, red 60% , red 70% ,brown 70%, brown 80%, red 80%, red 90%, brown 90% )
+}
+
+/* Brown */
+.ms8, .postOct1 {
+  background-color: #A15524;
+}
+
+.postSept6 {
+  background-color: #CC66FF;
+}
+
+.postSept20 {
+  background-color: #4B749C;
+}
+
+/* Staging Area specific */
+.staging-main-table tr {
+  border-collapse:collapse;
+  border: 1px solid #e1e1e1;
+}
+
+.staging-main-table td {
+  border-top: 1px solid #e1e1e1;
+}
+
+.staging-main-table tr:nth-child(even) {
+  background-color:#C2E0FF;
+}
+
+
+.staging-main-table tr:nth-child(odd) {
+  background-color:#EBF5FF;
+}
+
+
+.staging-main-table tr:hover {
+  background-color: #FFFF99;
+}
+
+
+.staging-count {
+  font-size: 9px;
+  text-align: left;
+  width:100px;
+  border: 1px solid grey;
+  padding: 2px;
+}
+
+.staging-line {
+  height: 2px;
+  color: grey;
+}
+
+.staging-totals{
+  font-size: 9px;
+  text-align: right;
+  width: 7px;
+  border: 1px solid grey;
+  padding: 2px;
+}
+
+
+/* Page Layout Classes ----------------------------- */
+
+
+.div-heading {
+    font-size: 12px;
+    font-weight: bold;
+    color: #333333;
+}
+
+.section-heading {
+    font-size: 17px;
+    color: #333333;
+}
+
+.page-title {
+    font-size: 28px;
+    color: #CCC;
+}
+
+.full-border {
+    border: 1px solid #e1e1e1;
+}
+
+.bottom-border {
+    border-bottom: 1px solid #e1e1e1;
+}
+
+.top-border {
+    border-top: 1px solid #e1e1e1;
+}
+
+.left-border {
+    border-left: 1px solid #e1e1e1;
+}
+
+.right-border {
+    border-right: 1px solid #e1e1e1;
+}
+
+
+/* Specific Elements --------------------------*/
+
+
+/* NAV BAR STYLING --------------- */
+
+#nav {
+    list-style-type: none;
+    overflow: hidden; 
+    -webkit-box-shadow: 0 1px 5px 0px grey;
+    -moz-box-shadow: 0 1px 5px 0px grey;
+    box-shadow: 0 1px 5px 0px grey;
+
+}
+
+#main_nav {
+    list-style-type:none;
+    margin: 0px;
+    padding: 0;
+    overflow:hidden;
+}
+
+#main_nav_td {
+    border-color: black;
+    border-bottom: 1px solid;
+    border-top: 1px solid;
+}
+
+.nav_item {
+    float: left;
+}
+
+.main_nav_link:link, .main_nav_link:visited {
+    display:block;
+    width: auto;
+    color:#F0F4F8;
+    background-color:#4B749C;
+    text-align:center;
+    padding: 0px 15px 0px 15px;
+    text-decoration:none;
+}
+
+.main_nav_current:link, .main_nav_current:visited {
+    display:block;
+    width: auto;
+    color:#F0F4F8;
+    background-color:#00A6FF;
+    text-align:center;
+    padding: 0px 15px 0px 15px;
+    text-decoration:none;
+}
+
+.main_nav_link:hover, .main_nav_link:active {
+    background-color: #00A6FF;
+    color: #F0F4F8;
+}
+
+/* End nav bar styling */
+
+
+/* SUB Nav bar styling */
+.sub_nav_td {
+    border-bottom: 1px solid black;
+}
+
+.sub_nav{
+    list-style-type:none;
+    margin:0;
+    padding:0;
+    overflow:hidden;
+}
+
+.sub_nav_item {
+    float: left;
+}
+
+.sub_nav_link:link, .sub_nav_link:visited {
+    display:block;
+    width: auto;
+    padding: 0px 10px 0px 15px;
+    color:#F0F4F8;
+    background-color:#4B749C;
+    text-align:center;
+    font-size: 12px;
+    text-decoration:none;
+}
+
+.sub_nav_current:link, .sub_nav_current:visited {
+    display:block;
+    width: auto;
+    padding: 0px 10px 0px 15px;
+    color:#F0F4F8;
+    background-color:#00A6FF;
+    text-align:center;
+    font-size: 12px;
+    text-decoration:none;
+}
+
+/* This is for text in the nav bar that replace a link (ie: a link that isn't available)*/
+.sub_nav_empty_link {
+    display:block;
+    width: auto;
+    padding: 0px 10px 0px 15px;
+    color: #819EBA;
+    background-color:#4B749C;
+    text-align:center;
+    font-size: 12px;
+    text-decoration:none;
+}
+
+.sub_nav_link:hover, .sub_nav_link:active {
+    background-color: #00a6ff;
+    /* background-color: #5CA345; */
+    color: #F0F4F8;
+}
+
+.rec_nav_item {
+    float: left;
+}
+
+.rec_nav_link:link, .rec_nav_link:visited {
+    display:block;
+    width: auto;
+    padding: 0px 10px 0px 15px;
+    color:#F0F4F8;
+    background-color:#4B749C;
+    text-align:center;
+    font-size: 12px;
+    text-decoration:none;
+}
+
+.rec_nav_link:hover, .rec_nav_link:active {
+    background-color: #00a6ff;
+    /* background-color: #5CA345; */
+    color: #F0F4F8;
+}
+
+
+/* End SUB nav bar styling */
+
+
+/*
+#module_list {
+    color: red;
+    margin-top: 0px;
+    width: 99%;
+    border-style: solid;
+    border-color: #BBBBBB;
+    border-width: 0px;
+    font-family: tahoma; arial; sans-serif;
+    font-size: 12pt;
+    background-color: #C0C0C0;
+}
+*/
+
+#content_wrapper {
+    width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 0px;
+    background-color: white;
+    border: 1px solid grey;
+    -webkit-box-shadow: 0px 0px 30px grey;
+    -moz-box-shadow: 0px 0px 30px grey;
+    box-shadow: 0px 0px 30px grey;
+    border-top: 0px;
+    height: 100%;
+}
+
+#estimate_wrapper {
+    position: absolute;
+    border-style: solid;
+    border-color: #BBBBBB;
+    border-width: 1px;
+}
+
+#estimate_product {
+    position: relative;
+    float: left;
+    font-size: 15pt;
+    width: 690px;
+    border-style: solid;
+    border-width: 1px;
+}
+
+
+#estimate_details {
+    position: relative;
+    float: left;
+    width: 300px;
+    border-style: solid;
+    border-width: 1px;
+}
+
+/* For the instructions box on a notice */
+.instruction-box {
+  width: 400px;
+  border: solid 1px;
+  padding: 5px;
+  background-color: red;
+}
+
+/* For Notice Headers */
+.para-hdr {
+    border: 1px solid black;
+    background-color: #FFCCCC;
+    vertical-align: middle;
+    margin: 2px;
+    padding: 3px;
+    width: 100%;
+    height: 25px;
+    font-size: 12px;
+    border-radius: 2px;
+}
+
+/* For Paragraphs used elsewhere */
+.para-used {
+    border: 1px solid black;
+    background-color: #FFFFCC;
+    margin: 2px;
+    padding: 3px;
+    width: 100%;
+    font-size: 10px;
+    cursor: move;
+    border-radius: 2px;
+}
+
+
+/* For Formatting Paragraphs */
+.para-fm {
+    border: 1px solid black;
+    background-color: #CCE6FF;
+    margin: 2px;
+    padding: 3px;
+    width: 100%;
+    font-size: 10px;
+    cursor: move;
+    border-radius: 2px;
+}
+
+/* For Client Special Paragraphs */
+.para-sp {
+    border: 1px solid black;
+    background-color: #FFEBCC;
+    margin: 2px;
+    padding: 3px;
+    width: 100%;
+    font-size: 10px;
+    cursor: move;
+    border-radius: 2px;
+}
+
+.para-list {
+    list-style-type: none; 
+}
+.para {
+    border: 1px solid black;
+    background-color: #F8F8F8;
+    margin: 2px;
+    padding: 3px;
+    width: 100%;
+    font-size: 10px;
+    cursor: move;
+    border-radius: 2px;
+}
+
+.para-placeholder {
+    background-color: yellow;
+    border: 1px solid grey;
+    margin: 2px;
+    padding: 3px;
+    width: 100%;
+    list-style-type: none; 
+    float: left;
+    font-size: 10px;
+    height: 15px;
+    cursor: move;
+}
+
+.qtip-table {
+  width: 250px;
+}
+
+.qtip-label {
+  padding: 2px;
+  font-weight: bold;
+  vertical-align: top;
+}
+
+.qtip-data {
+  padding: 2px;
+  border-left: 1 solid grey;
+}
+
+.ui-sortable-helpclass {
+  height: 100px;
+  width: 100px;
+}
+
+/* Main container for route lists */
+#routes {
+}
+
+.route-bin {
+  min-height: 500px;
+  border: 1px solid black;
+  background-color: #eeeeee;
+}
+
+.route-header {
+  padding: 5px;
+  border-bottom: 1px solid black;
+  background-color: #A5BACE;
+}
+
+.route-list {
+  margin: 3px;
+  padding: 0;
+  width: 98%;
+}
+
+.route-item {
+  margin: 3px;
+  padding: 0px;
+  padding-left: 0px;
+  border: 1px solid black;
+  display: block;
+  cursor: move;
+  width: 100%;
+  height: 20px;
+}
+
+.route-over {
+  background-color: yellow;
+}
+
+.route-placeholder {
+  background-color: white;
+  border: 2px dashed grey;
+  width: inherit;
+  visibility: visible;
+  
+}
+
+.empty-route {
+  border: 2px dashed #ddd;
+  background-color: #f8f8f8;
+  min-height: 498px;
+}
+
+.empty-header {
+  padding: 5px;
+  color:#aaa;
+}
+
+.wo-button, .wo-button-blue, .wo-button-green, .wo-button-red, .wo-button-yellow {
+  margin: 2px 0px;
+  padding-left: 2px;
+  padding-right: 2px;
+  background-color: #fff;
+  border: 1px solid black;
+  border-radius: 0px;
+  overflow: hidden;
+  white-space: normal;
+  word-break: break-all;
+}
+
+.wo-button-blue {
+  color: blue;
+  background-color: #fff;
+  border: 1px solid blue;
+}
+
+.wo-button-green {
+  color: green;
+  background-color: #fff;
+  border: 1px solid green;
+}
+
+.wo-button-red {
+  color: red;
+  background-color: #fff;
+  border: 1px solid red;
+}
+
+.wo-button-yellow {
+  color: orange;
+  background-color: #fff;
+  border: 1px solid orange;
+}
+
+.wo-event, .wo-event-blue, .wo-event-red, .wo-event-green {
+  margin: 2px 0px;
+  margin-right: 2px;
+  padding: 2px 4px;
+  border: 1px solid black;
+  color: #fff;
+  font-size: 10px;
+  cursor: move;
+  border-radius: 2px;
+  overflow: hidden;
+  white-space: normal;
+  word-break: break-all;
+}
+
+
+.wo-event-complete {
+  background-color: grey
+}
+
+.wo-event-mechanical {
+  background-color: #570a28
+}
+
+.wo-event-subd{
+  background-color: #4b749c
+}
+
+.wo-event-bd-o1 {
+  background-color: #a15524
+}
+
+.wo-event-bd-s6 {
+  background-color: #bd5d8c
+}
+
+.wo-event-bd-s20 {
+  background-color: #20965c
+}
+
+.wo-event-service {
+  background-color: #995122
+}
+
+.wo-event-show {
+  background-color: #457026
+}
+
+.wo-event-green {
+  background-color: green
+}
+
+.wo-event-blue {
+  background-color: #4B749C
+}
+
+.wo-event-red {
+  background-color: red
+}
+
+
+.snow-job {
+  margin: 3px;
+  padding: 3px;
+  border: 1px solid black;
+  display: block;
+  background-color: #ACD0F5;
+  cursor: move;
+  width: 80%;
+  height: 15px;
+}
+
+.snow-qp {
+  background-color: #F6AE96;
+}
+
+
+/* css for timepicker */
+.ui-timepicker-div .ui-widget-header{ margin-bottom: 8px; }
+.ui-timepicker-div dl{ text-align: left; }
+.ui-timepicker-div dl dt{ height: 25px; }
+.ui-timepicker-div dl dd{ margin: -25px 0 10px 65px; }
+.ui-timepicker-div td { font-size: 90%; }

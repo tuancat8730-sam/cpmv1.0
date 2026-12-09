@@ -1,0 +1,12 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% endblock %}
+{% block content %}
+<font class="page-title">Login</font><br><br>
+<form method="post" action="">{% csrf_token %}
+  <table class="field_container">
+    {{ form.as_table }}
+  </table>
+  <input type="hidden" name="next" value="{{ next }}">
+  <input type="submit" value="Login">
+</form>
+{% endblock %}

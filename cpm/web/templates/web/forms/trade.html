@@ -1,0 +1,30 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}               
+               
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<h4>Trade Details</h4>
+
+
+<form action="" method="POST">
+  <div style='display:none'>{% csrf_token %}</div>
+
+
+  <table class="field_container">
+    <tr>
+      <td width=150 align=right><b>Trade Title:</b></td>
+      <td width=150 align=left>{% w14 obj 'tradeDescription' meta=True %} </td>
+    </tr>
+  </table>
+  
+  <input type="submit" value="Save Changes"><input type="button" value="Cancel" onclick="window.location.href='/systems/trades/'">
+</form>
+
+
+
+        
+{% endblock %}

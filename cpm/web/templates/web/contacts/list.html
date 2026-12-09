@@ -1,0 +1,35 @@
+{% extends "web/base.html" %}
+{% block content %}
+  <font class="page-title">{{ title }}</font><br>
+<br>
+<br>
+<br>
+<br>
+{% if archived %}<font class="section-heading" style="color:red;">Note that these are Archived Contacts</font><br><br>
+{% endif %}<div class="grid_16 alpha omega">
+  <table class="field_container dt full-border" style="width: 100%">
+    <thead>
+      <th align=left>Last Name / Company Name</th>
+      <th align=left>First Name</th>
+      <th>Bus/Indv</th>
+      <th>Main Trade</th>
+      <th>Main Phone</th>
+      <th>Cell Phone</th>
+      <th>Office Phone</th>
+    </thead>
+    <tbody>
+{% for c in cs %}      <tr onclick="window.location.href='/contacts/contact-details/{% if c.isCompany %}C{% else %}P{% endif %}/{{ c.id }}/'">
+          <td>{{ c.lastName|default_if_none:"" }}</td>
+          <td>{% if not c.isCompany %}{{ c.firstName|default_if_none:"" }}{% endif %}</td>
+          <td>{% if c.isCompany %}Bus{% else %}Indv{% endif %}</td>
+          <td>
+            {{ c.trade|default_if_none:"" }}
+          </td>
+          <td>{{ c.mainPhone|default_if_none:"" }}</td>
+          <td>{{ c.cellPhone|default_if_none:"" }}</td>
+          <td>{{ c.officePhone|default_if_none:"" }}</td>
+        </tr>
+{% endfor %}      </tbody>
+    </table>
+  </div>
+{% endblock %}

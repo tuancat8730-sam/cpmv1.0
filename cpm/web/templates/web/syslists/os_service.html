@@ -1,0 +1,38 @@
+{% extends "web/base.html" %}
+{% load cpm_compat %}
+{% block subnav %}{% include "web/subnav/systems.html" %}
+<tr>
+  <td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/controllers/new/?=next/systems/controllers/">Add New Controller</a>
+    </ul>	
+  </td>	
+</tr>
+{% endblock %}
+{% block content %}
+<font class="page-title">All Outstanding Service Issues</font><br>
+<br>
+<br>
+<br>
+<br>
+<table class="field_container dt full-border" style="width:100%">
+  <thead>
+    <tr><th align=left width=120>Date Created</th><th>Systems</th><th>Issue Noted</th><th align=center width=75>Archived?</th><th align=center width=75>Options</th></tr>
+  </thead>
+  <tbody>
+{% for o in os %}{% with s=o.s %}  <tr>
+    <td>{{ o.dateAdded|date:"N j, Y" }}</td>
+    <td>{% include "web/wos/inc_sysname.html" %}</td>
+    <td title="{{ o.osService|default_if_none:"" }}">{{ o.osService|default_if_none:""|truncatewords:10 }}</td>
+    <td align=center>
+        {% if o.isArchived %}Archived{% else %}Not Archived{% endif %}
+    </td>
+    <td align=center>
+    <a href="/systems/archive-service-issues/{{ o.id }}/">
+        {% if o.isArchived %}UN-Archive{% else %}Archive{% endif %}
+    </a>
+    </td>
+  </tr>
+{% endwith %}{% endfor %}  </tbody>
+</table>
+{% endblock %}

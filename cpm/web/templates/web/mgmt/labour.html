@@ -1,0 +1,31 @@
+{% extends "web/base.html" %}
+{% block content %}
+<h4>Labour</h4>
+<h4 style="color: red">Please have all the bill rates the same.<br> The CPM would incorrectly invoice someone if there<br> are two different labour types on the same invoice with differing rates</h4>
+<table class="field_container dt" width=100%>
+  <thead>
+    <tr>
+      <th width=100 align=left>ID</th>
+      <th width=150 align=left>Type</th>
+      <th>Unit</th>
+      <th>Notes</th>
+      <th width=75>Est. Only?</th>
+      <th with=75 align=right>Price/Unit</th>
+      <th width=100>Options</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for l in ls %}    <tr class="hh tr_{% cycle 'even' 'odd' %}"  onclick="window.location.href='/management/labour/details/{{ l.id }}/'">
+      <td align=left>{{ l.labourID }}</td>
+      <td align=left>{{ l.labourType }}</td>
+      <td align=center>{{ l.unit }}</td>
+      <td align=center>{{ l.notes|default_if_none:"" }}</td>
+      <td align=center>{{ l.estimateOnly }}</td>
+      <td align=right>{{ l.price }}</td>
+      <td align=center>
+	<a href="/management/labour/details/{{ l.id }}/">Edit</a>
+      </td>
+    </tr>
+{% endfor %}  </tbody>
+</table>
+{% endblock %}

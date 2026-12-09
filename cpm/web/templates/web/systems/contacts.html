@@ -1,0 +1,132 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/systems/inc/detail_subnav.html" %}{% endblock %}
+{% block content %}
+{% include "web/systems/inc/header.html" %}
+  
+
+
+<!------- Contacts Div ------->
+<br>
+<br>
+<br>
+<font class="section-heading">Contacts</font>
+<!-- Billing Contact -->
+<div class="grid_16 alpha omega top-border ">
+  <div class="grid_8 alpha right-border" style="width:459px; min-height: 170px;">
+    <br>
+    <font class="div-heading">Owner/Billing Contact</font> 
+    <br>
+    {% include "web/systems/inc/role_links.html" with c=s.billingContact role="Owner/Billing Contact" code="B" %}
+    <br>
+      <table class="field_container">
+      {% if s.billingContact %}{% include "web/systems/inc/contact_rows2.html" with c=s.billingContact billing=True %}{% else %}<tr><td><br>No billing contact set...</td></tr>{% endif %}
+      </table>
+  </div>
+  <!-- End Billing Contact -->
+  
+
+  <!-- Install Contact -->
+  <div class="grid_8 omega">
+    <br>
+    <font class="div-heading">Install Contact </font><br> 
+    {% include "web/systems/inc/role_links.html" with c=s.installContact role="Install Contact" code="I" %}
+    <br>
+    <table class="field_container">
+    {% if not s.installContact_id %}<tr><td><br>No install contact set...</td></tr>
+    {% elif s.installContact_id == s.billingContact_id %}<tr><td><br>Same as Owner/Billing Contact...</td></tr>
+    {% else %}{% include "web/systems/inc/contact_rows2.html" with c=s.installContact billing=True %}{% endif %}
+    </table>
+  </div>
+  <!-- End Install Contact -->
+</div>
+  <div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+  
+<div class="grid_16 alpha omega top-border ">
+
+
+  <!-- Primary Service Contact -->
+  <div class="grid_8 alpha right-border" style="width:459px; min-height:170px;">
+    <br>
+    <font class="div-heading">Service Contact </font><br>
+    {% include "web/systems/inc/role_links.html" with c=s.primaryContact role="Service Contact" code="P" %}
+    <br>
+    <table class="field_container">
+    {% if not s.primaryContact_id %}<tr><td><br>No service contact set...</td></tr>
+    {% elif s.primaryContact_id == s.installContact_id %}<tr><td><br>Same as Install Contact...</td></tr>
+    {% elif s.primaryContact_id == s.billingContact_id %}<tr><td><br>Same as Billing/Owner Contact...</td></tr>
+    {% else %}{% include "web/systems/inc/contact_rows2.html" with c=s.primaryContact %}{% endif %}
+    </table>
+  </div>
+  <!-- End Primary Service Contact -->
+
+
+  <!-- Secondary Service Contact -->
+  <div class="grid_8 omega">
+    <br>
+    <font class="div-heading">Secondary Service Contact </font><br>
+    {% include "web/systems/inc/role_links.html" with c=s.secondaryContact role="Secondary Service Contact" code="S" %}
+    <br>
+    <table class="field_container">
+    {% if not s.secondaryContact_id %}<tr><td><br>No secondary contact set...</td></tr>
+    {% else %}{% include "web/systems/inc/contact_rows2.html" with c=s.secondaryContact faxlabel="Fax/Pager/Other" %}{% endif %}
+    </table>
+  </div>
+  <!-- End Secondary Service Contact -->
+  <div class="clear"><br></div>
+  <br>
+</div>
+
+<div class="clear"></div>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <div class="grid_8 alpha">
+    <font class="div-heading">Notices Contact </font><br>
+    <br>
+     {% if s.noticesContact %}{% if s.noticesContact.isCompany %}{{ s.noticesContact.lastName|default_if_none:"" }}{% else %}{{ s.noticesContact.firstName|default_if_none:"" }} {{ s.noticesContact.lastName|default_if_none:"" }}{% endif %}{% endif %}
+    <br>
+    <br>
+    <br>
+    <i style="color:grey">Note: This contact is set automatically by the CPM. It should always be the same as the contact chosen in the field titled "Who Gets the Notices?" found in the SUBD section.
+      This contact is being shown simply to verify the CPM has the correct person listed as the notices contact.</i>
+    <br>
+    <br>
+  </div>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+
+<!--
+<font class="section-heading">All Contacts for this System |</font> <a href="/systems/system-detail/add-contact/{{ s.systemID }}/?next=/systems/system-detail/contacts/{{ s.systemID }}/">Add Contact to this System</a>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <br>
+  <table class="field_container dt-ns" style="width:100%">
+    <thead>
+      <th align=left>Name</th>
+      <th>Options</th>
+    </thead>
+    <tbody>
+      
+    </tbody>
+  </table>
+</div>
+-->
+
+<script>
+  $(".change_contact").click(function() {
+      alert("After changing this contact, make sure to look at permenant office/client notes in the SUBD section to make sure they are still applicable.\n\n If they relate to the old contact, please edit those fields accordingly.\n\nAlso, if the staging area has been initiated for SUs or BDs, make sure to skip notices as we will have likely already told them what to do.");
+      });
+</script>
+
+
+
+        
+
+{% endblock %}

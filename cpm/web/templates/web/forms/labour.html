@@ -1,0 +1,96 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/">Staff</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/settings/">Settings</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">Notice Builder</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/email-templates/">Email Templates</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/labour/">Labour</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/positions/">Staff Positions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/vehicles/">Vehicles</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/reports/">Reports</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Inventory</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/other/">Other</a href></li>
+    </ul>
+</td></tr>
+
+<!-- no nav here -->
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Edit Labour Details</font>
+<br>
+<br>
+<br>
+<br>
+
+<font class="section-heading"></font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_6">
+    <br>
+    <form action="" method="POST">
+      <div style='display:none'>{% csrf_token %}</div>
+
+      <table class="field_container">
+
+        
+        <tr>
+          <td><label for="id_labourID">ID</label>:</td>
+          <td>{% w14 obj 'labourID' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_labourType">Labour Type</label>:</td>
+          <td>{% w14 obj 'labourType' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_unit">Unit of Measure</label>:</td>
+          <td>{% w14 obj 'unit' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_price">Price per Unit</label>:</td>
+          <td>{% w14 obj 'price' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_estimateOnly">Estimate Only Labour Type?</label>:</td>
+          <td>{% w14 obj 'estimateOnly' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_notes">Item Notes</label>:</td>
+          <td>{% w14 obj 'notes' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr><td colspan=3><br><br></td></tr>
+
+
+        <tr>
+          <td align=right><input type="submit" value="Save"></td>
+          <td align=left><input type="button" value="Cancel" onclick="window.location.href='/management/labour/'"></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+        
+{% endblock %}

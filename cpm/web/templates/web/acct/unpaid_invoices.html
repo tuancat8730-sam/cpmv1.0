@@ -1,0 +1,142 @@
+{% extends "web/base.html" %}
+{% block content %}
+{% include "web/acct/inc_os_box.html" with title="Overdue Invoices" os_label="Overdue OS:" os_value=ovd_os %}
+<!-- Start with the unpaids... -->
+<div class="grid_16 alpha omega top-border">
+<br>
+<table class="field_container dt full-border" id="outstanding" style="width:100%">
+  <thead>
+    <tr>
+      <th align=left width=100>Invoice Number</th>
+      <th align=left width=100>Related WO</th>
+      <th align=left width=80>WO Type</th>
+      <th align=left>Name/System</th>
+      <th align=middle width=120>Actions Taken</th>
+      <th align=left width=100>Date Sent</th>
+      <th align=right width=100>Amt OS &nbsp&nbsp&nbsp&nbsp</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for i in ovd %}
+        <tr onclick="window.location.href='/accounting/view-details/{{ i.invoiceNum }}/'" class='value_me'>
+          <td>{{ i.invoiceNum }}</td>
+          <td>{{ i.wo_label }}</td>
+          <td>{{ i.type_label }}</td>
+          <td>{% include "web/acct/inc_name.html" %}
+          </td>
+          <td align=middle>
+            <font style="color: red;">
+              {% for a in i.acts %}
+               {% if not forloop.first %}| {% endif %}{{ a }} {% endfor %}
+            </font>
+          </td>
+          <td><span style="display:none">{{ i.dateSent|date:"Y m d" }} </span>{{ i.dateSent|date:"N j, Y"|default:"None" }}</td>
+          <td align=right name='this_td' class='inv-value' id='{{ i.invoiceNum }}'></td>
+        </tr>
+{% endfor %}
+  </tbody>
+</table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+{% include "web/acct/inc_os_box.html" with title="Unpaid Invoices" os_label="Unpaid OS:" os_value=unp_os %}
+<!-- Start with the unpaids... -->
+<div class="grid_16 alpha omega top-border">
+<br>
+<table class="field_container dt full-border" id="outstanding" style="width:100%">
+  <thead>
+    <tr>
+      <th align=left width=100>Invoice Number</th>
+      <th align=left width=100>Related WO</th>
+      <th align=left width=80>WO Type</th>
+      <th align=left>Name/System</th>
+      <th align=left width=100>Date Sent</th>
+      <th align=right width=100>Amt OS &nbsp&nbsp&nbsp&nbsp</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for i in unp %}
+        <tr onclick="window.location.href='/accounting/view-details/{{ i.invoiceNum }}/'" class='value_me'>
+          <td>{{ i.invoiceNum }}</td>
+          <td>{{ i.wo_label }}</td>
+          <td>{{ i.type_label }}</td>
+          <td>{% include "web/acct/inc_name.html" %}
+          </td>
+          <td><span style="display:none">{{ i.dateSent|date:"Y m d" }} </span>{{ i.dateSent|date:"N j, Y"|default:"None" }}</td>
+          <td align=right name='this_td' class='inv-value' id='{{ i.invoiceNum }}'></td>
+        </tr>
+{% endfor %}
+  </tbody>
+</table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+{% include "web/acct/inc_os_box.html" with title="Unsent Invoices" os_label="Unsent OS:" os_id="unsent-value" %}
+<!-- Start with the unpaids... -->
+<div class="grid_16 alpha omega top-border">
+<br>
+<table class="field_container dt full-border" id="outstanding" style="width:100%">
+  <thead>
+    <tr>
+      <th align=left width=100>Invoice Number</th>
+      <th align=left width=100>Related WO</th>
+      <th align=left width=80>WO Type</th>
+      <th align=left>Name/System</th>
+      <th align=center width=100>Invoice Value</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for i in uns %}
+        <tr onclick="window.location.href='/accounting/view-details/{{ i.invoiceNum }}/'" class="value_unsent">
+          <td>{{ i.invoiceNum }}</td>
+            <td>{{ i.wo_label }}</td>
+            <td>{{ i.type_label }}</td>
+            <td>{% include "web/acct/inc_name.html" %}
+	    </td>
+          <td align=right name="this_td" class="inv-value" id = "{{ i.invoiceNum }}"></td>
+        </tr>
+{% endfor %}
+  </tbody>
+</table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<script>
+    $("#unsent-value").html("<i>calculating...</i>")
+    $.getJSON("/accounting/get-unsent-value/", function(v) {
+        $("#unsent-value").text(parseFloat(v).toFixed(2))
+    })
+
+    $(".inv-value").html("<i>calculating...</i>")
+    $(".value_me").each(function (i, row) {
+        var row = $(row)
+        var cell = row.find("td.inv-value")
+        var invID = row.find("td.inv-value").attr('id')
+        console.log("invoice number: " + invID)
+        $.getJSON("/accounting/check-inv-overdue-status/" + invID + "/", function(v) {});
+        $.getJSON("/accounting/get-inv-value/" + invID + "/", function(v) {
+            $("#" + invID).text(parseFloat(v).toFixed(2))
+        })
+    })
+    $(".value_unsent").each(function (i, row) {
+        var row = $(row)
+        var cell = row.find("td.inv-value")
+        var invID = row.find("td.inv-value").attr('id')
+        console.log("invoice number: " + invID)
+        $.getJSON("/accounting/get-unsent-value/" + invID + "/", function(v) {
+            $("#" + invID).text(parseFloat(v).toFixed(2))
+        })
+    })
+
+
+</script>
+{% endblock %}

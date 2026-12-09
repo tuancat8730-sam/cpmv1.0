@@ -1,0 +1,431 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/subnav/acct.html" %}
+{% if not i.isPaid %}
+<tr>
+  <td class="sub_nav_td">
+      <ul class="sub_nav">
+          <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/add-invoice-adjustment/{{ i.invoiceNum }}/?next=/accounting/view-details/{{ i.invoiceNum }}/">Add Adjustment</a></li>
+          {% if i.isChild %}
+          <li class="sub_nav_item sub_nav_empty_link">Create Progress Bill</li>
+          {% elif i.isSent %}
+          <li title="Can't create a progress bill on an invoice that has already been sent." class="sub_nav_item sub_nav_empty_link">Create Progress Bill</li>
+          {% else %}
+          <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/create-progress-bill/{{ i.invoiceNum }}/?next=/accounting/view-details/{{ i.invoiceNum }}/">Create Progress Bill</a></li>
+          {% endif %}
+        {% if i.isSent %}
+        <li class="sub_nav_item">
+          {% if i.isArchived %}
+            <a id='rec_payment' class="sub_nav_link" href="/accounting/receive-payment/{{ i.invoiceNum }}/?next=/accounting/unpaid-invoices/">Receive Payment</a>
+          {% else %}
+            <a class="sub_nav_link" href="/accounting/receive-payment/{{ i.invoiceNum }}/?next=/accounting/unpaid-invoices/">Receive Payment</a>
+          {% endif %}
+        </li>
+        {% else %}
+        <li class="sub_nav_item sub_nav_empty_link" title="Invoice must be sent to the client before payment can be received.">Receive Payment</li>
+        {% endif %}
+        {% if i.isOnHold and not i.isSent %}
+          <li class = "sub_nav_item sub_nav_empty_link" title="First resolve notes in Action Tracker, then remove hold">On Hold</li>
+        {% elif bc.snailMailOnly %}
+          <li class="sub_nav_item"><a class="sub_nav_link snail-mail" id="mail_inv" class="confirm_action snail-mail" target='_blank' href="/accounting/snail-mail-invoice/{{ i.invoiceNum }}/Y/N/">{% if i.isSent %}Re-Mail Inv{% else %}Mail Inv{% endif %}</a></li>
+        {% elif bc.emailAddress %}
+          <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/email-invoice/{{ i.invoiceNum }}/">{% if i.isSent %}RE-Email Inv{% else %}Email Inv{% endif %}</a></li>
+        {% else %}
+          <li title="Contact has no email on record." class="sub_nav_item sub_nav_empty_link">{% if i.isSent %}RE-Email Inv{% else %}Email Inv{% endif %}</li>
+        {% endif %}
+    <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/snail-mail-invoice/{{ i.invoiceNum }}/N/N/">Preview Inv</a></li>
+    <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/add-invoice-action/{{ i.invoiceNum }}/N/?next=/accounting/view-details/{{ i.invoiceNum }}/">Add Action</a></li>
+    <li class="sub_nav_item"><a id='toggle_archive' class="sub_nav_link" href="#">
+      {% if i.isArchived %}
+        UN-Archive Invoice
+      {% else %}
+        Archive Invoice
+      {% endif %}
+    </a></li>
+
+  </ul>
+</td>
+</tr>
+<script>
+$(document).ready(function() {
+  var url = "/accounting/snail-mail-invoice/{{ i.invoiceNum }}/Y/N/";
+  var warn = "You must complete these steps:\n\n1) Print the invoice\n2) ACTUALLY MAIL THE INVOICE!\n\n"
+  warn += "The system assumes that you have completed BOTH steps. Failure to do so will NOT be detectible by the system."
+  warn += "\n\nIf you are ready to print and send now, click 'OK'. Otherwise click 'Cancel' to print and mail the invoice at a later time." 
+  $(".confirm_action").click(function(){
+    confirm_popup(warn, url);
+    });
+  var goTo = "/accounting/all-invoices/";
+  $('#mail_inv').click(function(){
+    setTimeout(function() {
+      window.location.refresh();
+    }, 1000);
+  });
+
+
+  /*-- Handling Archiving and UN-Archiving --*/
+  var archive_url = "/accounting/toggle-archive-invoice/{{ i.invoiceNum }}/"
+  var archive_msg = "Has Trevor/Wes authorized this? They need to be aware of this so that they can properly put this into bad debts for accounting purposes."
+
+  $("#toggle_archive").click(function() {
+    var r = confirm(archive_msg)
+    if (r == true) {
+      window.location.href = archive_url
+    }
+  });
+  /*-------------------------*/
+
+  /*-- Handling Receiving Payments for Archived Invoices --*/
+  var rec_pmt_url = "/accounting/receive-payment/{{ i.invoiceNum }}/?next=/accounting/unpaid-invoices/"
+  var rec_pmt_warning = 'Please Tell Trevor/Wes that you are accepting a payment to an invoice that has been declared already as bad debt. Trevor/Wes will need to make the proper adjustment for accounting year end purposes'
+
+  $("#rec_payment").click(function () {
+    alert(rec_pmt_warning)
+    window.location.href = rec_pmt_url
+  })
+
+  $(".snail-mail").on('click', function() {
+    window.location.href = "/accounting/unpaid-invoices/"
+  })
+
+});
+</script>
+{% endif %}
+{% endblock %}
+{% block content %}
+
+
+
+
+<font class="page-title">Invoice Details</font><br>
+
+
+{% if i.isArchived %}
+<br>
+<br>
+<br>
+<br>
+<hr>
+<center>
+  <h1 style='color: red'>THIS IS AN ARCHIVED INVOICE</h1>
+  <h3 style='color: red'>
+    The invoice has been deemed un-collectible by management. <br>You MUST inform Wes or Trevor if you are planning to receive a payment for this invoice.
+  </h3>
+</center>
+<hr>
+<br>
+<br>
+<br>
+<br>
+{% endif %}
+
+{% if i.isOverdue %}
+<div class="grid_9 alpha">
+  <br>
+  <font style="color:red; font-size:22px">Overdue!</font>
+  <br>
+  {% if bc.emailAddress and not bc.snailMailOnly %}
+  <a href="/accounting/email-overdue-reminder/{{ i.invoiceNum }}/">Send Email Reminder</a>
+  {% endif %}
+</div>
+<div class="grid_7 omega">
+  <table width=100%>
+    <tr><td colspan=2 align=middle><h4>Actions</h4></td></tr>
+    {% for n, taken, label in overdue_actions %}
+    <tr>
+      {% if taken %}
+      <td align=right width=50%>
+        {{ label }}
+        | 
+      </td>
+      <td width=50%>
+        <a href="/invoices/take-overdue-action/{{ i.invoiceNum }}/{{ n }}/false/">[Undo This Action]</a>
+      </td>
+      {% else %}
+      <td align=right width=50%>
+        <a {% if n == 1 %}title="Clicking this will NOT send an email. This merely indicates that you have sent an email manually reminding the client of the overdue invoice." {% endif %}href="/invoices/take-overdue-action/{{ i.invoiceNum }}/{{ n }}/true/">{{ label }}</a>
+        | 
+      </td>
+      <td width=50%>
+        [Undo This Action]
+      </td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+    <tr><td align='middle' colspan='2'><a href="/invoices/arrears-letter/{{ i.invoiceNum }}/" target='_blank'>Print Arrears Letter</a></td></tr>
+  </table>
+</div>
+<div class="clear"></div>
+{% endif %}
+
+
+<br>
+<br>
+<br>
+{% if i.isOnHold and not i.isSent %}
+    <font style="font-size: 22px; color: red;">
+        This invoice has been placed on hold. See Action Tracker items for details.
+        <br><br>
+    </font>
+{% endif %}{% for n in banner_notes %}
+    <font style="font-size: 22px; color: red;">
+        {{ n }}
+        <br><br>
+    </font>
+{% endfor %}
+
+<div>
+{% if i.isOnHold %}
+  <button id="toggle-hold">Remove Hold</button>
+{% else %}
+  <button id="toggle-hold">Place On Hold</button>
+{% endif %}
+</div>
+<br><br>
+
+<font class="section-heading">Invoice: {{ i.invoiceNum }}
+  {% if s %}- 
+  {% if not s.isRessy %}{{ s.landDescription|default_if_none:"" }} - {% endif %}
+  {{ s.systemAddress|default_if_none:"" }}, {{ s.systemCity|default_if_none:"" }}
+  {% endif %}
+</font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_6 alpha right-border" style="height:155px;">
+    <br>
+    <font class="div-heading">Basics</font><br>
+    <br>
+    <table class="field_container">
+      {% if w %}
+      <tr>
+        <td>For System</td>
+        <td>
+	  <a href="/systems/system-detail/overview/{{ s.systemID }}/">
+          {% if not s.isRessy %}{{ s.landDescription|default_if_none:"" }} - {% endif %}
+          {{ s.systemAddress|default_if_none:"" }}, {{ s.systemCity|default_if_none:"" }}
+	  </a>
+        </td>
+      </tr>
+      <tr><td>Related WO</td><td><a href="/work-orders/view-details/{{ w.woID }}/">{{ w.woID }}</a></td></tr>
+      {% endif %}
+      {% if i.isSent %}
+      <tr><td>Sent By</td><td>{{ i.SentBy|default_if_none:"" }}</td></tr>
+      <tr><td>Sent On</td><td>{{ i.dateSent|date:"N j, Y" }}</td></tr>
+      {% else %}
+      <tr><td>Sent On</td><td>Invoice Not Sent</td></tr>
+      {% endif %}
+      {% if s.needsPO %}
+      <tr><td>PO Number:</td>
+        {% if i.poNumber is None %}<td><font style="color:red">Missing PO! (It's required)</td>{% else %}<td>{{ i.poNumber }}</td>{% endif %}
+      </tr>
+      {% endif %}
+    </table>
+  </div>
+
+  <div class="grid_9 omega" style="height:155px;">
+      <br>
+      <font class="div-heading">Billing Details</font> | <a href="/accounting/change-bill-to/{{ i.invoiceNum }}/?next={{ request.path }}">Change Who Receives This Invoice</a><br>
+      <br>
+      <table class="field_container">
+        {% if bc %}
+          <tr><td>Bill To</td><td>{% if bc.addressBillsTo %}{{ bc.addressBillsTo }}{% else %}{{ bc.firstName|default_if_none:"" }} {{ bc.lastName|default_if_none:"" }}{% endif %}</td><td>Main Phone:</td><td>{{ bc.mainPhone|default_if_none:"" }}</td></tr>
+          <tr><td>Billing Address</td><td>{{ bc.billingAddress|default_if_none:"" }}</td><td>Cell Phone:</td><td>{{ bc.cellPhone|default_if_none:"" }}</td></tr>
+          <tr><td>Billing City</td><td>{{ bc.billingCity|default_if_none:"" }}</td><td>Office Phone:</td><td>{{ bc.officePhone|default_if_none:"" }}</td></tr>
+          <tr><td>Billing Province</td><td>{{ bc.billingProvince|default_if_none:"" }}</td></tr>
+          <tr><td>Billing Postal Code</td><td>{{ bc.billingPostalCode|default_if_none:"" }}</td></tr>
+          <tr><td>Email Address</td><td>{{ bc.emailAddress|default_if_none:"" }}</td></tr>
+          <tr><td>Snail Mail Only?</td><td>{{ bc.snailMailOnly }}</td></tr>
+        {% endif %}
+      </table>
+    </div>
+    <div class="clear"></div>
+  </div>
+<p id="gst" style="visibility: hidden">{{ i.GSTPercentage }}</p>
+<p id="invNum" style="visibility: hidden">{{ i.invoiceNum }}</p>
+
+<font class="section-heading">Details</font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_8 alpha right-border" style="width: 459px; min-height:200px;">
+    {% if w %}
+        <br>
+        <font class="div-heading">Work Completed</font> | 
+          {% if not i.isSent %}
+          <a href="/work-orders/edit-resolution/{{ i.invoiceNum }}/?next={{ request.path }}">Edit Resolution</a>
+          {% endif %}
+        <br>  
+         <!-- Do not display Labour details if there is no invoice. -->
+          <ul>
+            {% if w.woType == "R" %}
+            <li>Serviced irrigation system at {{ s.systemAddress|default_if_none:"" }}</li>
+            {% endif %}
+            {% if w.woType == "I" %}
+            <li>Installation of irrigation at {{ s.systemAddress|default_if_none:"" }}</li>
+            {% endif %}
+            {% if w.resolution %}
+            <li>{{ w.resolution }}</li>
+            {% endif %}
+          </ul>
+        
+        <br>
+        <font class="div-heading">Date(s) Work Completed</font><br>
+        
+          <ul>
+            {% for l in labour %}
+            <li>{{ l.dateOfWork|date:"N j, Y" }} -- {{ l.taskCompleted|default_if_none:"" }}<br>
+              {{ l.numWorkers }} worker(s)<br>
+              <br>
+            </li>
+            {% endfor %}
+          </ul>
+    {% else %}
+        <br>
+        <table class='field_container' style='width:97%'>
+          <tr>
+            <td><font class='div-heading'>Internal Tracking</font> | <a href="/accounting/add-one-off-item/{{ i.invoiceNum }}/N/?next={{ request.path }}">Add Item</a></td>
+            <td align=right>Invoice Category: <b>{{ cat_label }}</b> | <a href="/accounting/change-category/{{ i.invoiceNum }}/?next={{ request.path }}">Change Cat</a></td>
+          </tr>
+        </table>
+        <br>
+        <table class='field_container' style='width:97%'>
+            <tr>
+                <th align=left>Notes</th>
+                <th align=left>Item Type</th>
+                <th align=right>Cost</th>
+                <th align=right>Options</th>
+            </tr>
+            {% for o in oneoffs %}
+            <tr>
+                <td>{{ o.notes|default_if_none:"" }}</td>
+                <td>{{ o.type_label }}</td>
+                <td align=right>{{ o.cost }}</td>
+                <td align=right><a href="/accounting/remove-one-off-item/{{ o.id }}/">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+  </div>
+
+  <div class="grid_8 omega">
+    <br>
+    <font class="div-heading">Line Item(s)</font><br>
+    <br>
+    <table class="field_container" style="width:100%;">
+      <tr><th align=left>Item</th><th align=right>Price</th></tr>
+      {% for li in lines %}
+        <tr class="hh"><td width=250>{{ li.lineItem|default_if_none:"" }}
+          {% if li.editable %}
+              <a href="/accounting/edit-invoice-adjustment/{{ li.id }}/?next=/accounting/view-details/{{ i.invoiceNum }}/">(Edit)</a>
+          {% endif %}
+        </td><td width=100 align=right class="itemPrice">{{ li.lineItemPrice }}</td></tr>
+      {% endfor %}
+      <tr><td colspan=2><hr></td></tr>
+      <tr>
+        <td class="totals_td" width=75 id="sub_total" style="font-size: 13px;">Sub Total:</td>
+        <td class="totals_td" width=100 id="sub_total_results" align=right></td>
+      </tr>
+      <tr>
+        <td class="totals_td" id="tax" style="font-size: 13px;">Tax:</td>
+        <td class="totals_td"id="tax_results" align=right></td>
+      </tr>
+      <tr><td colspan=2><hr></td></tr>    
+      <tr>
+        <td class="totals_td" id="grand_total" style="font-size: 16px;">TOTAL:</td>
+        <td class="totals_td" id="grand_total_results" align=right style="font-size: 16px;"></td>
+      </tr>
+      {% if i.isPaid %}
+      <tr><td align=right colspan=2><font style="font-size:22px; color:red;"><b>-- PAID --</b></font></td></tr> 
+      {% endif %}
+
+    </table>
+  </div>
+  <div class="clear"></div>
+</div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Payments & Actions</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <font class="div-heading">Payment History</font>
+  {% if i.isSent and not i.isPaid %}
+  | <a href="/accounting/receive-payment/{{ i.invoiceNum }}/?next={{ request.path }}">Rec. Pmt</a>
+  {% endif %}
+  <br>
+  <br>
+  <table class="field_container" style="width:100%">
+    <thead>
+    <tr><th align=left>Date</th><th align=left>Activity Description</th><th align=center>Pmt Type</th><th align=right>Amount</th></tr>
+    </thead>
+    <tbody>
+    {% for t in trans %}
+    <tr class="hh">
+      <td width=100>{{ t.transDate|date:"N j, Y" }}</td>
+      <td width=350>{{ t.transNotes|default_if_none:"" }}</td>
+      <td width=100 align=center>{{ t.pmt_label }}</td>
+      <td width=100 align=right class="trans">{{ t.amt }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan=4 width=650>No payments yet...</td></tr>
+    {% endfor %}
+    <tr><td colspan=4><hr></td></tr>
+    <tr><td colspan=4 align=right id="amtOS"><b>Amount OS: ${{ amt_os }}</b></td></tr>
+    {% if i.isPaid %}
+    <tr><td align=right colspan=4><font style="font-size:22px; color:red;"><b>-- PAID --</b></font></td></tr> 
+    {% endif %}
+    </tbody>
+  </table>
+  <br>
+  <br>
+  <font class="div-heading">Action Tracker Events</font>
+  | <a href="/accounting/add-invoice-action/{{ i.invoiceNum }}/N/?next={{ request.path }}">Add Action</a><br>
+  <br>
+  <br>
+  <table class="field_container dt" style="width:100%">
+    <thead>
+    <tr><th align=left width=100>Date</th><th align=left width=75>Created By</th><th align=left>Action Notes</th></tr>
+    </thead>
+    <tbody>
+    {% for h in history %}
+    <tr><td>{{ h.actionDate|date:"N j, Y" }}</td><td>{{ h.user|default_if_none:"" }}</td><td>{{ h.action|default_if_none:"" }}</td></tr>
+    {% empty %}
+    <tr><td>No Actions yet...</td><td></td><td></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <br>
+  <br>
+  <br>
+  <br>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    var tot = 0;
+    $("td.itemPrice").each(function() {
+    tot = tot + parseFloat($(this).html());
+      });
+    $("td#sub_total_results").html(tot.toFixed(2));
+    var gst = document.getElementById("gst").innerHTML;
+    var tax = tot * parseFloat(gst);
+    $("td#tax_results").html(tax.toFixed(2));
+    var grand = tot + tax;
+    $("td#grand_total_results").html("$" + grand.toFixed(2));
+
+    $("#fake-send").click(function() {
+        if(confirm("Are you sure you don't want to actually send this invoice to the client?")) {
+            window.location.replace("/accounting/fake-send-invoice/{{ i.invoiceNum }}/");
+        }
+    });
+  
+  
+  });
+
+  $("#toggle-hold").click(function() {
+    $.getJSON("/accounting/toggle-hold/", { invNum: $("#invNum").text() }, function(json) {
+      location.reload();
+    });
+  });
+
+</script>
+{% endblock %}

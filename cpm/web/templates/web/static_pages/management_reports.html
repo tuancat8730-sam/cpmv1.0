@@ -1,0 +1,549 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/">Staff</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/settings/">Settings</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">Notice Builder</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/email-templates/">Email Templates</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/labour/">Labour</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/positions/">Staff Positions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/vehicles/">Vehicles</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/reports/">Reports</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Inventory</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/other/">Other</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<span style='visibility:hidden' id="dont-show-navigate-msg">true</span>
+
+<font class="page-title">Reports</font>
+<br>
+<br>
+<br>
+<br>
+
+<div class="grid_16 alpha omega top-border">
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Account Transaction Report</font> | 
+        <a href="/management/reports/account-transactions/">Account Transaction Report</a>
+        <br>
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Cash Flow</font> | 
+        <a href="/management/reports/cash/N/N/">Create New Cash Report</a>
+        <br>
+        <br>
+        Shows all transactions that are included in statements within the indicated date range<br>
+        including the dates entered (ie: inclusive)<br>
+        Fill out the starting date and ending date and click "Generate Report".<br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">System Contacts</font> | 
+        <a href="/management/reports/system-contacts/">Show Report</a>
+        <br>
+        <br>
+        Shows all contacts of each system
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Accounts Receivable</font>
+        <br>
+        <br>
+        Will show all invoices, with remaining balances, that are still receivable as at a given date.
+        <br>
+        Please note, that this is not based on cash flow but rather on the date received in the CPM.  <br>
+        <br>
+        <b><i>If possible don't deposit stuff after July 31 if you entered it in the CPM before July 31! </i></b>
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td>A/R As At:</td><td align=right><input id="ar-date"></td></tr>
+            <tr><td colspan=2 align=center><button style="width:100%" id="show-ar-report">Show Results</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Predictive Service Hours</font>
+        <br>
+        <br>
+        Tries to gues how many service hours will be booked in the upcoming year
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td colspan=2 align=center><button style="width:100%" id="show-predictive-service-hours">Start Report</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Service Hours Report</font>
+        <br>
+        <br>
+        Shows number of service hours recorded between two dates
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td>From Date:</td><td align=right><input id="shr-start-date"></td></tr>
+            <tr><td>To Date:</td><td align=right><input id="shr-end-date"></td></tr>
+            <tr><td colspan=2 align=center><button style="width:100%" id="show-service-hours-report">Show Results</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Scheduling Considerations WO Report</font>
+        <br>
+        <br>
+        Shows WOs within date range that had scheduling considerations
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td>From Date:</td><td align=right><input id="wo-start-date"></td></tr>
+            <tr><td>To Date:</td><td align=right><input id="wo-end-date"></td></tr>
+            <tr><td colspan=2 align=center><button style="width:100%" id="show-wo-report">Show Results</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Real Data Report</font>
+        <br>
+        <br>
+        Shows Real Data for estimates. Dates are for the date the esimate is sold.
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td>From Date:</td><td align=right><input id="rd-start-date"></td></tr>
+            <tr><td>To Date:</td><td align=right><input id="rd-end-date"></td></tr>
+            <tr><td colspan=2 align=center><button style="width:100%" id="show-real-data-report">Show Results</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Warranty Report</font>
+        <br>
+        <br>
+        Shows all warranty expense between two dates.
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td>Start Date:</td><td align=right><input id="wry-start-date"></td></tr>
+            <tr><td>End Date:</td><td align=right><input id="wry-end-date"></td></tr>
+            <tr><td colspan=2 align=center><button style="width:100%" id="show-wry-report">Show Results</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Non-Warranty Report</font>
+        <br>
+        <br>
+        Shows all non-warranty expenses between two dates.
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td>Start Date:</td><td align=right><input id="non-wry-start-date"></td></tr>
+            <tr><td>End Date:</td><td align=right><input id="non-wry-end-date"></td></tr>
+            <tr><td colspan=2 align=center><button style="width:100%" id="show-non-wry-report">Show Results</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Over/Under Payments on Invoices</font>
+        <br>
+        <br>
+        Shows all invoices considered "Paid" but actually over paid or under paid
+        by a small amount.
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td>Start Date:</td><td align=right><input id="ou-start-date"></td></tr>
+            <tr><td>End Date:</td><td align=right><input id="ou-end-date"></td></tr>
+            <tr><td colspan=2 align=center><button style="width:100%" id="show-over-under-report">Show Results</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Revenue Breakdown</font>
+        <br>
+        <br>
+        Shows a breakdown of revenue, based on a start date and end date.
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td>Start Date:</td><td align=right><input id="start-date"></td></tr>
+            <tr><td>End Date:</td><td align=right><input id="end-date"></td></tr>
+            <tr><td colspan=2 align=center><button style="width:100%" id="show-rev-report">Show Results</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+<div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">SU/BD Revenue</font>
+        <br>
+        <br>
+        Shows the revenue that will be invoiced soon, or has already been invoiced for a specific work order type.<br>
+        <br>
+        This will include:<br>
+        <ul>
+            <li>WOs generated, but not scheduled yet</li>
+            <li>WOs generated and scheduled, but not completed yet</li>
+            <li>Completed WOs, but invoices haven't been sent yet</li>
+            <li>Completed WOs with invoices generated and sent</li>
+            <li>Completed WOs with invoices sent and <strong>paid</strong></li>
+        </ul>
+
+        <br>
+        <br>
+        <div class="grid_4">
+          <table class="field_container" width=100%>
+            <tr><td>Start Date:</td><td align=right><input id="wo-pot-start-date"></td></tr>
+            <tr><td>End Date:</td><td align=right><input id="wo-pot-end-date"></td></tr>
+            <tr>
+                <td>WO Type:</td>
+                <td align=right>
+                    <select id='subd'>
+                        <option value='U'>Startups</option>
+                        <option value='B'>Blowdowns</option>
+                    </select>
+                </td>
+            </tr>
+            <tr><td><br></td><td></td></tr>
+            <tr><td colspan=2 align=center><button style="width:100%" id="wo-pot-rev-report">Show Results</button></td></tr>
+          </table>
+        </div>
+        <div class="clear"><br></div>
+
+
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Route Listing</font> | 
+        <a href="/management/reports/show-routes/">Show Routes</a>
+        <br>
+        <br>
+        <br>
+        Shows a list of all the systems and their currently assigned route number. That's it.
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Client Instructions Report</font> | 
+        <a href ="/management/reports/client-instructions/">Show Report</a><br>
+        <br>
+        <br>
+        A report to see all systems and their corresponding permenant startup or blowdown instructions to the client.
+        <br>
+        <br>
+        <br>
+    </div>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">PS20 Status</font> | 
+        <a href ="/management/reports/ps20-status/">Show Report</a><br>
+        <br>
+        <br>
+        Shows a list of all systems and their PS20 Status
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">All Stickies</font> | 
+        <a href ="/stickies/">Show Report</a><br>
+        <br>
+        <br>
+        Shows all the stickies added to systems.
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">SUBD Prices</font> | 
+        <a href ="/management/reports/subd-prices/">Show Report</a><br>
+        <br>
+        <br>
+        Shows the SU and BD price for each system.
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">All Contacts</font> | 
+        <a href ="/management/reports/all-contacts/">Show Report</a><br>
+        <br>
+        <br>
+        For each system, lists all contacts assigned.
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Notices Contacts</font> | 
+        <a href ="/management/reports/notices-contact/">Show Report</a><br>
+        <br>
+        <br>
+        For each system, lists who is supposed to be receiving the notices and then the 'hidden' Notice contact. 
+        This is simply to ensure that all Notice contacts are using the correct contact for each system.
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Assigned Controllers</font> | 
+        <a href ="/management/reports/system-controllers/">Show Report</a><br>
+        <br>
+        <br>
+        Shows all systems and the controllers assigned to them.
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">SU/BD Authorizations</font> | 
+        <a href ="/management/reports/subd-auth/">Show Report</a><br>
+        <br>
+        <br>
+        List the SU/BD Authorizations, and other details, about all systems on record.
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Route Mapper</font>
+        <br>
+        <br>
+        <div class="grid_5">
+	  The "Route Mapper" is now located under the "Systems" section. 
+          <br><br>
+        </div>
+        <br>
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Notice Contact Emails</font> | 
+        <a href="/management/reports/notice-contact-emails/">Show Report</a>
+        <br>
+        <br>
+        Shows all <strong>notice</strong> contacts, their authorization status for BD and SU, and their email address on file.
+        <br>
+        <br>
+    </div>
+    <br>
+    <br>
+
+
+
+    <div class="clear"><br></div>
+
+</div>
+
+<script>
+$(document).ready(function() {
+    $("#show-real-data-report").click(function() {
+      var s = $("#rd-start-date").val();
+      var e = $("#rd-end-date").val();
+      window.location = ("/management/reports/real-data-report/?" + '&s=' + s + '&e=' + e );
+    });
+    $("#show-wry-report").click(function() {
+      var s = $("#wry-start-date").val();
+      var e = $("#wry-end-date").val();
+      window.location = ("/management/reports/warranty-report/?" + '&s=' + s + '&e=' + e );
+    });
+    $("#show-non-wry-report").click(function() {
+      var s = $("#non-wry-start-date").val();
+      var e = $("#non-wry-end-date").val();
+      window.location = ("/management/reports/non-warranty-report/?" + '&s=' + s + '&e=' + e );
+    });
+    $("#show-rev-report").click(function() {
+      var s = $("#start-date").val();
+      var e = $("#end-date").val();
+      window.location = ("/management/reports/revenue-breakdown/?" + '&s=' + s + '&e=' + e );
+    });
+    $("#show-wo-report").click(function() {
+      var s = $("#wo-start-date").val();
+      var e = $("#wo-end-date").val();
+      window.location = ("/management/reports/wo-report/?" + '&s=' + s + '&e=' + e );
+    });
+    $("#wo-pot-rev-report").click(function() {
+      var s = $("#wo-pot-start-date").val();
+      var e = $("#wo-pot-end-date").val();
+      var subd = $('#subd').val()
+      window.location = ("/management/reports/wo-pot-revenue/?" + '&s=' + s + '&e=' + e + '&subd=' + subd);
+    });
+    $("#show-over-under-report").click(function() {
+      var s = $("#ou-start-date").val();
+      var e = $("#ou-end-date").val();
+      window.location = ("/management/reports/over-under-report/?" + '&s=' + s + '&e=' + e );
+    });
+    $("#show-ar-report").click(function() {
+      var s = $("#ar-date").val();
+      window.location = ("/management/reports/ar-report/?" + '&s=' + s );
+    });
+    $("#show-service-hours-report").click(function() {
+      var s = $("#shr-start-date").val();
+      var e = $("#shr-end-date").val();
+      window.location = ("/management/reports/service-hours-report/?" + '&s=' + s + '&e=' + e);
+    });
+    $("#show-predictive-service-hours").click(function() {
+      window.location = ("/management/reports/predictive-service-hours/");
+    });
+
+  });
+  
+
+</script>
+
+
+
+        
+{% endblock %}

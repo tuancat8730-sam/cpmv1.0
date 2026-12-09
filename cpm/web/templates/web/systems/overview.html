@@ -1,0 +1,298 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/systems/inc/detail_subnav.html" %}{% endblock %}
+{% block content %}
+
+<div class="grid_16 alpha omega">
+  <br>
+  <table width=100%>
+    <tr>
+      <td align=left>
+        <font class="page-title">
+          Overview
+        </font>
+        <br>
+        <a href="/work-orders/create-wo/R/{{ s.systemID }}/?next=/systems/system-detail/overview/{{ s.systemID }}/">Create Service Call</a>
+        <br>
+        <br>
+        <br>
+      </td>
+      <td align=right>
+        <font class="page-title" style="color:grey;">
+          {% if s.isRessy %}{{ s.billingContact.lastName|default_if_none:"" }} - {{ s.systemAddress|default_if_none:"" }}{% else %}{{ s.landDescription|default_if_none:"" }} - {{ s.systemAddress|default_if_none:"" }}{% endif %}
+        </font>
+        <br>
+        <br>
+        <br>
+        <br>
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="clear"></div>
+
+<div class="grid_16 alpha bottom-border">
+  <br>
+  <br>
+  <font class="section-heading">Basics</font><br>
+</div>
+<div class="clear"></div>
+<br>
+<div class="grid_4 alpha">
+  <table class="field_container">
+    <tr><td>System ID</td><td id="sysID">{{ s.systemID }}</td></tr>
+    <tr><td>Proposal Number</td><td>{{ s.proposalNumber|default_if_none:"" }}</td></tr>
+    <tr><td>Install Date</td><td>{{ s.installDate|date:"N j, Y"|default:"None" }}</td></tr>
+    {% if not s.isRessy %}<tr><td>Land Description</td><td>{{ s.landDescription|default_if_none:"" }}</td></tr>{% endif %}
+    <tr><td>Asbuilt File</td>
+        {% if s.asbuiltFile and s.asbuiltFile.docfile %}
+        <td><a href="/static_media/{{ s.asbuiltFile.docfile }}">{{ s.asbuilt_name }}</a></td>
+        {% else %}
+        <td>No asubilt!</td>
+        {% endif %}
+    </tr>
+  </table>
+</div>
+<div class="grid_4">
+  <table class="field_container">
+    <tr><td>System Address</td><td>{{ s.systemAddress|default_if_none:"" }}</td></tr>
+    <tr><td>System City</td><td>{{ s.systemCity|default_if_none:"" }}</td></tr>
+    <tr><td>System Province</td><td>{{ s.systemProvince|default_if_none:"" }}</td></tr>
+    <tr><td>System Postal Code</td><td>{{ s.systemPostalCode|default_if_none:"" }}</td></tr>
+  </table>
+</div>
+<div class="grid_4"><br></div>
+<div class="grid_4 omega" style="text-align: center;">
+  <button style="width:150px;" id="new-homeowner">New Homeowner</button><br>
+  <br>
+  <a href='/systems/system-detail/new-homeowner-letter/{{ s.systemID }}/' target='_blank'>Print New Homeowner Letter</a>
+</div>
+<div class="clear"></div>
+<div class="grid_16 alpha omega"><br></div>
+
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Contacts</font>
+<!-- Billing Contact -->
+<div class="top-border">
+<div class="grid_8 alpha right-border" style="width:459px; min-height: 170px;">
+    <br>
+    <font class="div-heading">Owner/Billing Contact</font><br>
+    <br>
+    <table class="field_container">
+    {% if s.billingContact %}{% if s.isRessy %}{% include "web/systems/inc/contact_rows.html" with c=s.billingContact billing=True %}{% else %}{% include "web/systems/inc/contact_rows.html" with c=s.billingContact names_only=True %}{% endif %}{% else %}<tr><td><br>No billing contact set...</td></tr>{% endif %}
+    </table>
+</div>
+<!-- End Billing Contact -->
+
+<!-- Install Contact -->
+<div class="grid_8 omega" style="width:439px; min-height:170px;">
+    <br>
+    <font class="div-heading">Install Contact</font><br>
+    <br>
+    <table class="field_container">
+    {% if not s.installContact_id %}<tr><td><br>No install contact set...</td></tr>
+    {% elif s.installContact_id == s.billingContact_id %}<tr><td><br>Same as Owner/Billing Contact...</td></tr>
+    {% else %}{% include "web/systems/inc/contact_rows.html" with c=s.installContact billing=True %}{% endif %}
+    </table>
+</div>
+<!-- End Install Contact -->
+<div class="clear"><br><br><br><br></div>
+</div>
+<br><br><br><br>
+
+<div class="top-border">
+<!-- Primary Service Contact -->
+<div class="grid_8 alpha right-border" style="width:459px; min-height:170px;">
+    <br>
+    <font class="div-heading">Service Contact</font><br>
+    <br>
+    <table class="field_container">
+    {% if not s.primaryContact_id %}<tr><td><br>No service contact set...</td></tr>
+    {% elif s.primaryContact_id == s.billingContact_id %}<tr><td><br>Same as Owner/Billing Contact...</td></tr>
+    {% else %}{% include "web/systems/inc/contact_rows.html" with c=s.primaryContact %}{% endif %}
+    </table>
+</div>
+<!-- End Primary Service Contact -->
+
+<!-- Secondary Service Contact -->
+<div class="grid_8 omega">
+    <br>
+    <font class="div-heading">Secondary Service Contact</font><br>
+    <br>
+    <table class="field_container">
+    {% if not s.secondaryContact_id %}<tr><td><br>No secondary service contact set...</td></tr>
+    {% elif s.secondaryContact_id == s.billingContact_id %}<tr><td><br>Same as Owner/Billing Contact...</td></tr>
+    {% else %}{% include "web/systems/inc/contact_rows.html" with c=s.secondaryContact %}{% endif %}
+    </table>
+</div>
+<!-- End Secondary Service Contact -->
+<div class="clear"><br></div>
+<br>
+</div>
+<div class="clear"></div>
+
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Open Work Orders and Invoices</font>
+<div class="grid_16 alpha omega top-border"><br>
+    <div class="grid_8 alpha">
+        <br>
+        <font class="div-heading">Outstanding Service Issues | </font><a href="/systems/system-detail/os-service/{{ s.systemID }}/N/">Add OS Service Issue</a><br>
+        <br>
+        <table class="field_container dt-ns full-border" style="width:100%">
+            <thead>
+                <tr><th align=left>Date Added</th><th align=left>Issue</th><th width=60 align=right>Est. Time</th>
+            </thead>
+            <tbody>
+            {% for o in os_issues %}
+            <tr onclick="window.location.href='/systems/system-detail/os-service/{{ s.systemID }}/{{ o.id }}/'" title="{{ o.osService|default_if_none:"" }}">
+                <td align=left>{{ o.dateAdded|date:"N j, Y" }}</td>
+                <td>{{ o.osService|default_if_none:""|truncatewords:5 }}</td>
+                <td align=right>{{ o.estTime|default_if_none:"" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td>No outstanding service issues...</td><td></td><td></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid_8 omega"> 
+        <br>
+        <font class="div-heading">Open Work Orders</font><br>
+        <br>
+        <table class="field_container dt-ns full-border" style="width:100%">
+            <thead>
+                <tr><th align=left>Type</th><th align=left>Problem</th>
+            </thead>
+            <tbody>
+            {% for w in open_wos %}
+            <tr onclick="window.location.href='/work-orders/view-details/{{ w.woID }}/?=next/systems/system-detail/overview/{{ s.systemID }}/'" title="{{ w.problemDescription|default_if_none:"" }}">
+                <td>{{ w.type_label }}</td>
+                <td>{{ w.problemDescription|default_if_none:""|truncatewords:4 }}</td>
+            </tr>
+            {% empty %}
+            <tr><td>No work orders on record...</td><td></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="clear"></div>
+    <br>
+    <BR>
+    <BR>
+    <BR>
+</div>
+
+<div class="grid_16 alpha omega"><br>
+    <div class="grid_8 alpha">
+        <br>
+        <font class="div-heading">Unpaid Invoices</font><br>
+        <br>
+        <table class="field_container dt-ns full-border" style="width:100%;">
+            <thead>
+                <th>Inv#</th>
+                <th>Amt OS</th>
+            </thead>
+            <tbody>
+            {% for i in unpaid %}
+            <tr onclick="window.location.href='/accounting/view-details/{{ i.invoiceNum }}/'">
+                <td>{{ i.invoiceNum }}</td>
+                <td align=right>{{ i.amtOS|default_if_none:"" }}</td>
+            </tr>
+            {% empty %}
+            <tr><td>No invoices on record...</td><td></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="grid_8 omega">
+        <br>
+        <font class="div-heading">Sticky Notes</font> | 
+        <a href="/systems/system-detail/sticky-note/{{ s.systemID }}/N/">New Sticky Note</a><br>
+        <br>
+        <table class="field_container dt-ns full-border" style="width:100%;">
+            <thead>
+                <th>Date</th>
+                <th>By</th>
+                <th>Note</th>
+                <th>TS?</th>
+                <th>Delete</th>
+            </thead>
+            <tbody>
+            {% for n in stickies %}
+            <tr>
+                <td>{{ n.dateCreated|date:"N j, Y" }}</td>
+                <td>{{ n.createdBy.username|default_if_none:"" }}</td>
+                <td>{{ n.note|default_if_none:"" }}</td>
+                <td>{{ n.isTimeSensitive }}</td>
+                <td><a href="/systems/system-detail/delete-sticky/{{ n.id }}/">Delete</a></td>
+            </tr>
+            {% empty %}
+            <tr><td>No sticky notes on record...</td><td></td><td></td><td></td><td></td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        <small style='color: grey'>TS = "Time Sensitive"</small>
+    </div>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Action Tracker |</font> <a href="/systems/add-action/{{ s.systemID }}/N/">Add Action</a> <b>|</b> <a href="/systems/system-detail/at-history/{{ s.systemID }}/">Full History</a>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table id="at-table" class="field_container full-border" style="width:100%;">
+    <thead>
+      <th width=80>Date</th>
+      <th width=90>Completed By</th>
+      <th>Action Taken</th>
+      <th width=100>Related Invoice</th>
+      <th width=100>Related WO</th>
+    </thead>
+    <tbody>
+    {% for a in actions %}
+    <tr>
+      <td>{{ a.dateOfAction|date:"N j, Y" }}</td>
+      <td align=center>{{ a.user|default_if_none:"" }}</td>
+      <td>{{ a.notes|default_if_none:"" }}</td>
+      <td align=center><a href="/accounting/view-details/{{ a.inv_id|default_if_none:"" }}/">{{ a.inv_id|default_if_none:"" }}</a></td>
+      <td align=center><a href="/work-orders/view-details/{{ a.wo_id|default_if_none:"" }}/">{{ a.wo_id|default_if_none:"" }}</a></td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td>No actions in history...</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div id="confirm-new-homeowner" title="Confirm New Homeowner">
+  <p>Are you sure?</p><br>
+  <p>By clicking "Confirm" below, you will reset all contacts for
+  this system to be "New Homeowner". If this is not your intention,
+  simply click "Cancel"</p>
+</div>
+<script>
+  $(document).ready(function() {
+    $('#at-table').dataTable({
+      "bJQuery":false,
+      "bPaginate":false,
+      "bLengthChange": false,
+      "bInfo": false,
+      "bAutoWidth": true,
+      "bProcessing":true,
+    });
+  });
+</script>
+{% endblock %}

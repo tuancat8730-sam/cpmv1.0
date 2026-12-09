@@ -1,0 +1,62 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Products</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/product-details/N/">Add New Product</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/other-items/">Other Estimate Items</a href></li>
+
+    </ul>
+</td></tr>
+
+
+
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Products</font><br>
+<Br>
+<br>
+<br>
+<br>
+<div class="grid_16 alpha omega top-border">
+
+<br>
+<table style="width:100%" class="field_container dt full-border" id="products">
+  <thead>
+  <tr>
+    <th align=left width=50>CID</th>
+    <th align=left>Common Name</th>
+    <th align=center width=75>App Ordering</th>
+    <th align=right width=75>Est. Price</th>
+    <th align=right width=75>Serv. Price</th>
+    <th align=right width=75>Cap. Price</th>
+    <th align=center width=75>Options</th>
+  </tr>
+  </thead>
+
+  <tbody>
+{% for p in ps %}  <tr onclick="window.location.href='/management/inventory/product-details/{{ p.CID }}/'">
+    <td>{{ p.CID }}</td>
+    <td>{{ p.commonName }}</td>
+    <td>{{ p.appOrder }}</td>
+    <td align=right>{{ p.estimatePrice }}</td>
+    <td align=right>{{ p.servicePrice }}</td>
+    <td align=right>{{ p.capitalCost }}</td>
+    <td align=center><a href="/management/inventory/product-details/{{ p.CID }}/?next=/management/inventory/">Edit</a></td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+</div>
+
+
+
+        
+{% endblock %}

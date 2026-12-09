@@ -1,0 +1,23 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">All Contacts Report</font>
+<br><br><br><br>
+<div class="grid_16 alpha top-border">
+  <br>
+  <table class="field_container dt" id='table_set'>
+    <thead>
+      <th>System</th>
+      <th>Owner Contact</th>
+      <th>Install Contact</th>
+      <th>Service Contact</th>
+      <th>Secondary Service Contact</th>
+    </thead>
+    <tbody>
+{% for s in ss %}      <tr>
+          <td>{{ s.label }}</td>
+{% for c in s.cells %}          <td>{{ c }}</td>
+{% endfor %}        </tr>
+{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

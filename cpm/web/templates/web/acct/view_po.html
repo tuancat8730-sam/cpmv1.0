@@ -1,0 +1,38 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+               
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+<h2>PO #{{ p.id }} Details:</h2>
+<table class="field_container">
+  <tr><td class="td_left_label" width=150>Division</td><td width=125 align=right>{{ p.div }}</td></tr>
+  <tr><td class="td_left_label" width=125>Main Category</td><td width=125 align=right>{{ p.c1 }}</td></tr>
+  <tr><td class="td_left_label" width=125>Sub Category</td><td width=125 align=right>{{ p.c2 }}</td></tr>
+  <tr><td class="td_left_label" width=125>Sub Sub Category</td><td width=125 align=right>{{ p.c3 }}</td></tr>
+  <tr><td class="td_left_label" width=125>Budgeted Amount</td><td width=125 align=right><b>{{ p.budgetAmount }}</b></td></tr>
+  <tr><td colspan=2><hr></td></tr>
+  <tr><td class="td_left_label" width=170>Budget Date</td><td width=125 align=right>{{ p.creationDate }}</td></tr>
+  <tr><td class="td_left_label" width=170>Useage Date</td><td width=125 align=right>{{ p.transDate }}</td></tr>
+  <tr><td class="td_left_label" >Purchased By</td><td  align=right>{{ p.purchasedBy.firstName }} {{ p.purchasedBy.lastName }}</td></tr>
+  <tr><td class="td_left_label" >Business Name</td><td align=right >{{ p.businessName }}</td></tr>
+  <tr><td class="td_left_label" >PO Number (if used)</td><td  align=right>{{ p.poNumber }}</td></tr>
+  <tr><td class="td_left_label" >Paid With</td><td align=right >{{ p.paid_label }}</td></tr>
+  <tr><td class="td_left_label" >Chq# (if applicable)</td><td align=right >{{ p.chqNum }}</td></tr>
+  <tr><td colspan=2><br><hr><br></td></tr>
+  <tr><td class="td_left_label" >Budget Notes</td><td  align=right>{{ p.notes }}</td></tr>  
+  <tr><td class="td_left_label" >Usage Notes</td><td  align=right>{{ p.usageNotes }}</td></tr>  
+  <tr><td colspan=2><br><hr><br></td></tr>
+  <tr><td class="td_left_label" >GST Portion (if any)</td><td  align=right>{{ p.gstAmount }}</td></tr>  
+  <tr><td class="td_left_label" >Amount (with any GST)</td><td align=right ><b>{{ p.amt }}</b></td></tr>  
+</table>
+
+
+
+
+        
+{% endblock %}

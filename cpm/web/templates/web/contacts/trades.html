@@ -1,0 +1,29 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/subnav/contacts_main.html" %}
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/trade-details/N/">New Trade</a href></li>
+    </ul>
+</td></tr>
+{% endblock %}
+{% block content %}
+<font class="page-title">All Trades</font><br>
+<br>
+<br>
+<br>
+<br>
+<div class="grid_16 alpha omega">
+  <table class="field_container dt full-border" style="width: 100%">
+    <thead>
+      <th align=left>Trade</th>
+    </thead>
+    <tbody>
+{% for t in ts %}{% if t.tradeDescription == "Landscaper" %}      <tr title = "The Landscaper trade type cannot be modified since it is relied upon in other areas of the CPM.">
+{% else %}      <tr onclick="window.location.href='/contacts/trade-details/{{ t.id }}/'">
+{% endif %}        <td>{{ t.tradeDescription }}</td>
+      </tr>
+{% endfor %}    </tbody>
+  </table>
+</div>
+{% endblock %}

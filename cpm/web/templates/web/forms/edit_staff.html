@@ -1,0 +1,162 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/">Staff</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/settings/">Settings</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">Notice Builder</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/email-templates/">Email Templates</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/labour/">Labour</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/positions/">Staff Positions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/vehicles/">Vehicles</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/reports/">Reports</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Inventory</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/other/">Other</a href></li>
+    </ul>
+</td></tr>
+
+<!-- no nav here -->
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Edit Staff Details</font>
+<br>
+<br>
+<br>
+<br>
+
+<font class="section-heading">{{ obj.firstName }} {{ obj.lastName }}</font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_6">
+    <br>
+    <form action="" method="POST">
+      <div style='display:none'>{% csrf_token %}</div>
+
+      <table class="field_container">
+
+        
+        <tr>
+          <td><label for="id_firstName">First Name</label>:</td>
+          <td>{% w14 obj 'firstName' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_lastName">Last Name</label>:</td>
+          <td>{% w14 obj 'lastName' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_address">Address</label>:</td>
+          <td>{% w14 obj 'address' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_city">City</label>:</td>
+          <td>{% w14 obj 'city' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_postal_code">Postal Code</label>:</td>
+          <td>{% w14 obj 'postal_code' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_province">Province</label>:</td>
+          <td>{% w14 obj 'province' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_positionHeld">Position</label>:</td>
+          <td>{% w14 obj 'positionHeld' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_canBeLead">Can They Be a Lead?</label>:</td>
+          <td>{% w14 obj 'canBeLead' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_phoneNumber">Phone Number</label>:</td>
+          <td>{% w14 obj 'phoneNumber' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_cellNumber">Cell Number</label>:</td>
+          <td>{% w14 obj 'cellNumber' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_faxNumber">Fax Number</label>:</td>
+          <td>{% w14 obj 'faxNumber' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_email">Email</label>:</td>
+          <td>{% w14 obj 'email' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_sin">SIN</label>:</td>
+          <td>{% w14 obj 'sin' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_drivers_license">Driver&#39;s License</label>:</td>
+          <td>{% w14 obj 'drivers_license' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_hireDate">Hire Date</label>:</td>
+          <td>{% w14 obj 'hireDate' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_birth_date">Birth Date</label>:</td>
+          <td>{% w14 obj 'birth_date' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_currentlyEmployed">Currently Employed?</label>:</td>
+          <td>{% w14 obj 'currentlyEmployed' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr><td colspan=3><br><br></td></tr>
+
+
+        <tr>
+          <td align=right><input type="submit" value="Save"></td>
+          <td align=left><input type="button" value="Cancel" onclick="window.location.href='/management/'"></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+        
+{% endblock %}

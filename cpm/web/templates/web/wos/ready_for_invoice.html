@@ -1,0 +1,39 @@
+{% extends "web/base.html" %}
+{% block content %}
+
+<font class="page-title">Ready for Invoicing</font><br>
+<br>
+<br>
+<br>
+<br>
+
+<div class="grid_16 alpha omega top-border">
+<br>
+<table id="wo_list" style="width:100%" class="field_container dt full-border">
+
+  <thead>
+    <tr>
+      <th align=left>Date Completed</th>
+      <th align=left>Type</th>
+      <th align=left>WOID</th>
+      <th align=left>System</th>
+      <th align=left>Issue</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for w in wos %}{% with s=w.systemID %}
+    <tr class="hh {% cycle 'tr_even' 'tr_odd' %}"  onclick="window.location.href='/work-orders/view-details/{{ w.woID }}/'">
+      <td width=85>{{ w.dateCompleted|date:"N j, Y" }}</td>
+      <td width=75>{{ w.type_label }}</td>
+      <td width=100> {{ w.woID }} </td>
+      <td width=300> {% include "web/wos/inc_sysname.html" %} </td>
+      <td> {{ w.problemDescription|default_if_none:"" }} </td>
+    </tr>
+    {% endwith %}{% endfor %}
+  </tbody>
+
+</table>
+</div>
+
+{% endblock %}

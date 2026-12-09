@@ -1,0 +1,45 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">{{ title }}</font><br>
+<br>
+<br>
+<br>
+<br>
+<div class="grid_16 alpha omega top-border">
+<br>
+<table class="field_container dt full-border" id="outstanding" style="width:100%">
+  <thead>
+    <tr>
+      <th align=left width=100>Invoice Number</th>
+      <th align=left width=100>Related WO</th>
+      <th align=left width=80>WO Type</th>
+      <th align=left>Name/System</th>
+      <th align=middle width=100>Actions Taken</th>
+      <th align=left width=100>Date Sent</th>
+      <th align=right width=100>Amt OS &nbsp&nbsp&nbsp&nbsp</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for i in invs %}        <tr class="tr_{% if warn and i.isOverdue %}warn_{% endif %}{% cycle 'even' 'odd' %}"  onclick="window.location.href='/accounting/view-details/{{ i.invoiceNum }}/'">
+        <td>{{ i.invoiceNum }}</td>
+          <td>{{ i.wo_label }}</td>
+          <td>{{ i.type_label }}</td>
+          <td>{{ i.name }}</td>
+          <td>
+            <font style="color: red;">
+              {% for a in i.acts %}
+               {% if not forloop.first %}| {% endif %}{{ a }} {% endfor %}
+            </font>
+          </td>
+          <td><span style="display:none">{{ i.dateSent|date:"Y m d" }} </span>{{ i.dateSent|date:"N j, Y"|default:"None" }}</td>
+        <td align=right>{{ i.amt }}</td>
+      </tr>
+{% endfor %}  </tbody>
+</table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+{% endblock %}

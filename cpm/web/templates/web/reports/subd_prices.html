@@ -1,0 +1,25 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">SUBD Pricing Report</font>
+<br><br><br><br>
+<div class="grid_16 alpha bottom-border">
+  <br>
+  <table class="field_container dt" id='table_set'>
+    <thead>
+      <th>System</th>
+      <th>SU Price</th>
+      <th>BD Price</th>
+    </thead>
+    <tbody>
+{% for s in ss %}      <tr>
+        <td>{{ s.label }}</td>
+        <td>
+            {{ s.su }}
+        </td>
+        <td>
+            {{ s.bd }}
+        </td>
+{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

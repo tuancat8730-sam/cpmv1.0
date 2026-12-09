@@ -1,0 +1,29 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/subnav/acct.html" %}{% include "web/subnav/acct_statements_extra.html" %}{% endblock %}
+{% block content %}
+<H3>Statements</h3>
+<table class="field_container dt" width=100%>
+  <thead>
+    <tr>
+      <th width=400 align=left>Title</th>
+      <th width=150>From</th>
+      <th width=150>To</th>
+      <th width=150>Locked?</th>
+      <th width=150>Type</th>
+      <th width=150>Options</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for s in sts %}      <tr class="hh" onclick="window.location.href='/accounting/statement/{{ s.id }}/'">
+	<td>{{ s.title }}</td>
+	<td align=center>{{ s.start_date|date:"N j, Y" }}</td>
+	<td align=center>{{ s.end_date|date:"N j, Y" }}</td>
+	<td align=center>{{ s.is_locked }}</td>
+	<td align=center>{{ s.type_label }}</td>
+	<td align=center>
+            <a href="/accounting/toggle-statement-archive/{{ s.id }}/?next=/accounting/{% if archived %}archived-{% endif %}statements/">{% if archived %}UN-Archive{% else %}Archive{% endif %}</a>
+        </td>
+      </tr>
+{% endfor %}  </tbody>
+</table>
+{% endblock %}

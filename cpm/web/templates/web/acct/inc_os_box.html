@@ -1,0 +1,23 @@
+<font class="page-title">{{ title }}</font><br>
+<br>
+<br>
+<br>
+<br>
+<table class="field_container" style="width:100%">
+    <tr>
+        <td>
+            <table class="field_container">
+                <tr>
+                    <td valign=bottom><font class="section-heading">{{ title }}</font></td>
+                </tr>
+            </table>
+        </td>
+        <td align=right width=220>
+            <table class="field_container top-border left-border right-border" cellpadding=4>
+                <tr>
+                    <td align=left>{{ os_label }}</td><td align=right{% if os_id %} id="{{ os_id }}"{% endif %}>{% if not os_id %} {{ os_value }}{% endif %}</td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>

@@ -1,0 +1,60 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/">Staff</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/settings/">Settings</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">Notice Builder</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/email-templates/">Email Templates</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/labour/">Labour</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/positions/">Staff Positions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/vehicles/">Vehicles</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/reports/">Reports</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Inventory</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/other/">Other</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+
+<font class="page-title">Action Logger</font>
+<br><br><br><br>
+
+
+Show all actions taken by every user on the CPM.
+<br>
+<br>
+<table width=100% class="dt">
+    <thead>
+        <th>User</th>
+        <th>Path</th>
+	<th>GET data</th>
+	<th>POST data</th>
+        <th>When</th>
+    </thead>
+
+    <tbody>
+{% for a in rows %}        <tr>
+            <td>{{ a.usr|default_if_none:'' }}</td>
+            <td>{{ a.path }}</td>
+	    <td>{{ a.getParams }}</td>
+	    <td>{{ a.postParams }}</td>
+            <td>{{ a.when }}</td>
+        </tr>
+{% endfor %}
+</tbody>
+</table>
+
+
+
+
+
+        
+{% endblock %}

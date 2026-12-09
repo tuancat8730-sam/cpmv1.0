@@ -1,0 +1,93 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/unpaid-invoices/">Invoices</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/">POs</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">PO Budget</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/">Financials</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statements/">Statements</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/transfer-funds/">Transfer Funds</a></li>
+<!-- <a href="/accounting/financials/get-rev-stats/">Stats</a href> -->
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statement/3/">Overview</a href></li>
+      
+      <li class="sub_nav_item sub_nav_empty_link">Add/Remove Transactions</li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/lock-statement/3/">Unlock</a href></li>
+      
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+<font style="font-size: 14px;"><b>Statement Details: {{ s.title }}</b></font> | 
+
+  {% if s.is_locked %}Edit Basics{% else %}<a href="/accounting/statement-details/{{ s.id }}/">Edit Basics</a>{% endif %}
+
+<br><br>
+
+
+
+<table class="field_container">
+  <tr><td width=175><b>Title:</b></td><td width=150 align=right>{{ s.title }}</td></tr>
+  <tr><td ><b>Account:</b></td><td width=150 align=right>{{ acct }}</td></tr>
+  <tr><td><b>From:</b></td><td width=150 align=right>{{ s.start_date }}</td></tr>
+  <tr><td><b>End:</b></td><td width=150 align=right>{{ s.end_date }}</td></tr>
+  <tr><td><b>Opening Balance:</b></td><td align=right>${{ opening }}</td></tr>
+  <tr><td><b>Closing Balance:</b></td><td align=right>${{ closing }}</td></tr>
+  <tr><td><b>Total Deposits:</b></td><td align=right>${{ deposits }}</td></tr>
+  <tr><td><b>Total Credits:</b></td><td align=right>${{ credits }}</td></tr>
+</table>
+
+<br>
+
+
+<h3>Transactions</h3>
+<table id='transaction_table' class="field_container dt" width=100%>
+  <thead>
+    <tr>
+      <th align=left>Date Posted</th>
+      <th align=left>Notes</th>
+      <th>Invoice/PO</th>
+      <th>Created By</th>
+      <th align=right>Amount</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    {% for t in trans %}
+      <tr>
+	<td>{{ t.transDate }}</td>
+	<td>{{ t.transNotes }}</td>
+	<td align=center>
+    {% if t.inv_id %}
+      INV: <a href='/invoices/view-invoice/{{ t.inv_id }}/'>{{ t.inv_id }}</a>
+    {% endif %}
+    {% if t.PO_id %}
+      PO: <a href='/accounting/po/budget/po-item/{{ t.po_str|iriencode|safe }}/'>Open PO</a>
+    {% endif %}
+  </td>
+	<td align=center>{{ t.createdBy }}</td>
+	<td align=right>{{ t.amt }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+      
+
+
+
+        
+{% endblock %}

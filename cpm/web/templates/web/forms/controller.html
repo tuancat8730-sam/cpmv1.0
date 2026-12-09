@@ -1,0 +1,64 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/">All Systems</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/tiers/">SUBD Tiers</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/controllers/">Controllers</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/needs-po/">Needs SU/BD PO</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/os-service-issues/">All OS Service</a href></li>
+      <!-- <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/all-perm-notes/">All Perm Notes</a href></li> -->
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/all-notes/">All Notes</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/descriptions/S/">Shutoff Locations</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/descriptions/C/">Controller Locations</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/route-mapper-selection/">Route Mapper</a href></li>
+    </ul>
+</td></tr>
+
+<tr>
+  <td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/controllers/new/?=next/systems/controller-details/{{ pk }}/">Add New Controller</a>
+    </ul>	
+  </td>	
+</tr>
+
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Controller Details</font>
+<br>
+<br>
+<br>
+<br>
+<div class="grid_16 alpha omega top-border">
+<form action="" method="POST">
+<!-- The csrf_token is used for security and is REQUIRED for all forms with a POST method -->
+  <div style='display:none'>{% csrf_token %}</div>
+<br>
+
+<table class="field_container">
+  
+  <tr><td class="td_label" width=250><label for="id_controllerType">Controller Type</label></td><td class="td_input" width=300>{% w14 obj 'controllerType' meta=True %}</td><td class="td_error"></td></tr>
+  
+  <tr><td class="td_label" width=250><label for="id_onInstructions">Turn On Instructions</label></td><td class="td_input" width=300>{% w14 obj 'onInstructions' meta=True %}</td><td class="td_error"></td></tr>
+  
+  <tr><td class="td_label" width=250><label for="id_offInstructions">Turn Off Instructions</label></td><td class="td_input" width=300>{% w14 obj 'offInstructions' meta=True %}</td><td class="td_error"></td></tr>
+  
+</table>
+
+
+
+  <input type="submit" value="Save Changes"><input type="button" value="Cancel Changes" onclick="window.location.href='/systems/controllers/'">
+</form>
+</div>
+
+
+
+        
+{% endblock %}

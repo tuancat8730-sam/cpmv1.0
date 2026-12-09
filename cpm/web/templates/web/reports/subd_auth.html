@@ -1,0 +1,45 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">Startup/Blowdown Authorization Report</font>
+<br>
+<br>
+<br>
+  <br>
+<div class="alpha omega grid_16 top-border">
+  <br>
+  <table class="dt" width=100%>
+    <thead>
+      <th>System</th>
+      <th>Ressy/Comm</th>
+      <th>Year Installed</th>
+      <th>SU Auth?</th>
+      <th>BD Auth?</th>
+      <th>NWR</th>
+      <th>HB/PL</th>
+      <th>Email/SM</th>
+    </thead>
+    <tbody>
+{% for s in ss %}    <tr>
+        <td>{{ s.label }}</td>
+        <td>
+          {% if s.isRessy %}Ressy{% else %}Comm{% endif %}
+        </td>
+        <td>{{ s.installDate|date:"Y-m-d" }}</td>
+        <td>{{ s.SUAuthorized }}</td>
+        <td>{{ s.BDAuthorized }}</td>
+        <td>{{ s.noWorkRequired }}</td>
+        <td>
+            {% if s.isHoseBibb %}HoseBibb{% else %}Plumb/Stack{% endif %}
+        </td>
+        <td>
+            {% if s.c_noticesContact.snailMailOnly %}Snailmail{% else %}Email{% endif %}
+        </td>
+      </tr>
+{% endfor %}</tbody>
+  </table>
+  <br>
+  <br>
+  <br>
+  <br>
+</div>
+{% endblock %}

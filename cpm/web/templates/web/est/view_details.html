@@ -1,0 +1,296 @@
+{% extends "web/base.html" %}
+{% block subnav %}
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/estimates/">Irrigation</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="#">Service</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="#">Snow</a href></li>
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+{% if e.archived %}
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/estimates/archive/{{ pid }}/undo/">Un-Archive</a></li>
+{% else %}
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/estimates/view-details/{{ pid }}/">Details</a>
+        <li class="sub_nav_item"><a class="sub_nav_link" target="blank" href="/estimates/view-estimate/{{ pid }}/">Print</a></li>
+{% if not e.isSold %}
+{% if e.sysType == 'C' %}
+            <li class="sub_nav_item"><a class="sub_nav_link" href="/estimates/commercial/{{ pid }}/"> Edit Estimate </a></li>
+{% else %}
+            <li class="sub_nav_item"><a class="sub_nav_link" href="/estimates/residential/{{ pid }}/"> Edit Estimate</a></li>
+            <li class="sub_nav_item"><a class="sub_nav_link" href="/estimates/edit-printout/{{ pid }}/"> Edit Printout</a></li>
+{% endif %}
+{% if e.routeNum and e.estSketch_id %}
+              <li class="sub_nav_item"><a class="sub_nav_link" href="/estimates/sell/{{ pid }}/">Sell</a></li>
+{% else %}
+              <li class="sub_nav_item sub_nav_empty_link" title="Still needs either a route number or a sketch added (or both) before you can sell">Sell</li>
+{% endif %}
+          <li class="sub_nav_item"><a class="sub_nav_link" href="/estimates/archive/{{ pid }}/do/">Archive</a></li>
+{% endif %}
+{% endif %}
+    </ul>
+</td></tr>
+{% endblock %}
+{% block content %}
+{% if e.archived %}
+<h3 style="color:red;"><i>** Estimate Is Archived **</i></h3>
+{% endif %}
+<div class="grid_16 alpha omega">
+    <table style="width:100%;">
+        <tr>
+            <td valign=top>
+                <font class="page-title">Estimate Details</font>
+            </td>
+            <td align=right>
+                <font class="page-title">
+                    {{ e.estimateName|default_if_none:'' }}
+                    <br>
+                    ${{ quote }}
+                </font>
+            </td>
+        </tr>
+    </table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<font style="color:red"><b><i>Don't hit the back button if you've just created this estimate!!</i></b></font>
+<br>
+<br>
+<font class="section-heading">Basics</font><br>
+<div class="grid_16 alpha omega top-border">
+    <div class="grid_5 alpha right-border" style="width:279px">
+        <br>
+        <table class="field_container">
+            <tr><td>Proposal ID:</td><td id="proposal-id">{{ pid }}</td></tr>
+            <tr><td>Date of Estimate:</td><td>{{ e.estimateDate|date:"N j, Y" }}</td></tr>
+            <tr><td>Estimate Name:</td><td>{{ e.estimateName|default_if_none:'' }}</td></tr>
+            <tr><td>Estimate Source:</td><td>{{ source|default_if_none:'' }}</td></tr>
+{% if e.estimateSource == 'LSC' %}
+            <tr><td>Landscaper:</td><td>{{ landscaper }}</td></tr>
+{% endif %}
+        </table>
+    </div>
+    <div class="grid_5 right-border" style="width:279px;">
+        <br>
+        <table class="field_container">
+{% if e.sysType == 'C' %}
+            <tr><td>Land Description:</td><td>{{ e.landDescription|default_if_none:'' }}</td></tr>
+{% endif %}
+            <tr><td>Site Address:</td><td>{{ e.siteAddress|default_if_none:'' }}</td></tr>
+            <tr><td>Site City:</td><td>{{ e.siteCity|default_if_none:'' }}</td></tr>
+            <tr><td>Site Province:</td><td>{{ e.siteProvince|default_if_none:'' }}</td></tr>
+            <tr><td>Site Postal Code:</td><td>{{ e.sitePostalCode|default_if_none:'' }}</td></tr>
+        </table>
+    </div>
+    <div class="grid_6 omega">
+        <br>
+        <font class="div-heading" style="color:red;">Required to Sell Estimate</font><br>
+        <br>
+{% if e.routeNum and e.estSketch_id %}
+        <table class="field_container" style="width:100%">
+{% else %}
+        <table class="field_container"  style="width:100%" class="required-field">
+{% endif %}
+            <tr>
+              <td width=90>Original Route Number</td>
+              <td align=left>
+{% if e.routeNum %}
+                <font id="route-num">{{ e.routeNum }}</font>{% if not e.isSold %} | <a id="remove-route-number" href="#">Remove</a>{% endif %}
+{% else %}
+                <a href="/estimates/set-route-nume/{{ pid }}/N/N/" title="DO NOT set this, unless you will immediately sell the estimate">Set Route Num</a>
+{% endif %}
+              </td>
+            </tr>
+{% if not e.sitePostalCode %}
+            <tr>
+              <td align=left></td>
+              <td>
+                Please Set Postal Code
+              </td>
+            </tr>
+{% endif %}
+{% if e.estSketch_id %}
+            <tr><td>Schematic</td><td><a href="/static_media/{{ e.estSketch.docfile }}">{{ sketch_name }}</a>{% if not e.isSold %} | <a href="#" id="remove-sketch">(Remove)</a>{% endif %}</td></tr>
+{% else %}
+            <tr><td>Sketch Required!</td><td><a href="/estimates/upload-sketch/{{ pid }}/?next=/estimates/view-details/{{ pid }}/">Upload Sketch</a></td></tr>
+{% endif %}
+{% if e.estMap_id %}
+            <tr><td>Map</td><td><a href="/static_media/{{ e.map_file }}">{{ map_name }}</a>{% if not e.isSold %} | <A href="#" id="remove-map">(Remove)</a>{% endif %}</td></tr>
+{% elif e.mapRequired %}
+            <tr><td>Map Required!</td><td><a href="/estimates/upload-map/{{ pid }}/?next=/estimates/view-details/{{ pid }}/">Upload Map</a></td></tr>
+{% endif %}
+        </table>
+    </div>
+    <div class="clear"></div>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Contacts</font><br>
+<div class="grid_16 alpha omega top-border">
+    <div class="alpha grid_4 alpha right-border">
+        <br>
+        <font class="div-heading">Owner/Billing Contact</font><br>
+{% if e.whoGetsNotice == 'O' %}
+        <font style="color:red">(This Contact Receives Notices)</font>
+{% endif %}
+{% if not e.ic_gets_bill %}
+        <font style="color:red">(This Contact Receives Install Invoice)</font>
+{% endif %}
+        <br>
+        <table class="field_container">
+{% with c=owner %}{% include "web/est/_contact.html" %}{% endwith %}
+        </table>
+    </div>
+    <div class="alpha grid_4 right-border">
+        <br>
+        <font class="div-heading">Install Contact</font><br>
+{% if e.ic_gets_bill %}
+        <font style="color:red">(This Contact Receives Install Invoice)</font>
+{% endif %}
+        <br>
+        <table class="field_container">
+{% with c=ic %}{% include "web/est/_contact.html" %}{% endwith %}
+        </table>
+    </div>
+    <div class="alpha grid_4 right-border">
+        <br>
+        <font class="div-heading">Service Contact</font><br>
+{% if e.whoGetsNotice == 'P' %}
+        <font style="color:red">(This Contact Receives Notices)</font>
+{% endif %}
+        <br>
+        <table class="field_container">
+{% with c=mc %}{% include "web/est/_contact.html" %}{% endwith %}
+        </table>
+    </div>
+    <div class="alpha grid_4 omega">
+        <br>
+        <font class="div-heading">Secondary Service Contact</font><br>
+{% if e.whoGetsNotice == 'S' %}
+        <font style="color:red">(This Contact Receives Notices)</font>
+{% endif %}
+        <br>
+        <table class="field_container">
+{% with c=sc %}{% include "web/est/_contact.html" %}{% endwith %}
+        </table>
+    </div>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Estimate Details</font><br>
+<div class="grid_16 alpha omega top-border">
+    <div class="grid_5 alpha right-border" style="width: 279px;">
+        <br>
+        <font class="div-heading">Products</font><br>
+        <br>
+        <table class="field_container">
+{% for p in prods %}
+            <tr><td>{{ p.name }}</td><td align=right>{{ p.qty }}</td></tr>
+{% endfor %}
+        </table>
+    </div>
+    <div class="grid_5 right-border" style="width: 279px;">
+        <br>
+        <font class="div-heading">Labour</font><br>
+        <br>
+        <table class="field_container">
+{% for l in labs %}
+            <tr><td>{{ l.name }}</td><td align=right>{{ l.qty }}</td></tr>
+{% endfor %}
+        </table>
+        <br>
+        <br>
+        <hr style="width:95%; align:left;">
+        <br>
+        <font class="div-heading">Other Costs</font><br>
+        <br>
+        <table class="field_container">
+{% for o in others %}
+            <tr><td>{{ o.name }}</td><td align=right>{{ o.price }}</td></tr>
+{% endfor %}
+        </table>
+    </div>
+    <div class="grid_6 omega">
+        <br>
+        <font class="div-heading">Other Details</font><br>
+        <br>
+        <table class="field_container">
+            <tr><td>Controller Installed in: </td><td>{{ e.controllerLocation|default_if_none:'' }}</td></tr>
+            <tr><td>Stack comes out on: </td><td>{{ mechSide|default_if_none:'' }}</td></tr>
+            <tr><td>Mechanical Work Included: </td><td>{{ mechWork|default_if_none:'' }}</td></tr>
+            <tr><td>Full Automation: </td><td>{{ fullAuto|default_if_none:'' }}</td></tr>
+            <tr><td>Wireless Rainsensor: </td><td>{{ wireless|default_if_none:'' }}</td></tr>
+            <tr><td>Charged line for Water Feature: </td><td>{{ e.chargedFeature }}</td></tr>
+            <tr><td>Charged line for Tap: </td><td>{{ e.chargedTap }}</td></tr>
+            <tr><td>Will Install Crew need to Call In numbers? </td><td>{{ e.adjustInvoice }}</td></tr>
+        </table>
+    </div>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Options & Margins</font><br>
+<div class="grid_16 alpha omega top-border">
+    <div class="grid_5 alpha right-border" style="width:279px;">
+        <br>
+        <font class="div-heading">Normal Options</font><br>
+        <table class="field_container">
+{% for o in opts %}
+            <tr><td>{{ o.0 }}</td><td>{{ o.1 }}</td></tr>
+{% endfor %}
+        </table>
+        <br>
+        <br>
+        <hr style="width:95%; align:left;">
+        <br>
+        <font class="div-heading">Misc. Options</font><br>
+        <table class="field_container">
+{% for m in misc %}
+            <tr><td>{{ m.0 }}</td><td>{{ m.1 }}</td></tr>
+{% endfor %}
+        </table>
+        <br>
+    </div>
+    <div class="grid_5 right-border" style="width:279px;">
+        <br>
+        <font class="div-heading">Notes</font><br>
+        <br>
+        <table class="field_container">
+            <tr><td>Mechanical Notes To Crew</td><td>{{ e.mechanicalNotes|default:'(none)' }}</td></tr>
+            <tr><td>Install Notes to Crew</td><td>{{ e.installNotes|default:'(none)' }}</td></tr>
+            <tr><td>Mechanical Scheduling Considerations</td><td>{{ e.mechSchedCons|default:'(none)' }}</td></tr>
+            <tr><td>Install Scheduling Considerations</td><td>{{ e.scheduleNotes|default:'(none)' }}</td></tr>
+        </table>
+    </div>
+    <div class="grid_6 omega">
+        <br>
+        <font class="div-heading">The Numbers</font><br>
+        <br>
+        <table class="field_container">
+            <tr><td>Estimated Tier:</td><td align=right>{{ tier|default_if_none:'' }}</td></tr>
+            <tr><td>Customer Tier Price (if any):</td><td align=right>{{ e.customTierPrice }}</td></tr>
+            <tr><td>Place Install Invoice on Hold?:</td><td align=right>{{ e.holdInvoice }}</td></tr>
+            <tr><td>Why Place Invoice on Hold?:</td><td align=right>{{ e.holdInvoiceReason|default_if_none:'' }}</td></tr>
+            <tr><td><br></td><td></td></tr>
+            <tr><td><b>Quoted Price:</b></td><td align=right><b>${{ quote }}</b></td></tr>
+        </table>
+        <br>
+    </div>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+{% endblock %}

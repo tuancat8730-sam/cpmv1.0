@@ -1,0 +1,19 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% endblock %}
+{% block content %}
+<h4 id="ressy">All Systems, All Fields</h4>
+<table class="field_container dt" id="all_systems">
+  <thead>
+    <tr>
+{% for n in names %}      <th>{{ n }}</th>
+{% endfor %}    </tr>
+  </thead>
+  <tbody>
+{% for row in rows %}  <tr class="hh">
+{% for v in row %}      <td>{{ v }}</td>
+{% endfor %}  </tr>
+{% endfor %}</tbody>
+</table>
+
+<br>
+{% endblock %}

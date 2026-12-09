@@ -1,0 +1,26 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">System Routes Report</font>
+<br><br><br><br>
+<div class="grid_16 alpha bottom-border">
+  <br>
+  <table class="field_container dt">
+    <thead>
+      <th>System</th>
+      <th>Owner</th>
+      <th>Latitude</th>
+      <th>Route Base</th>
+      <th>Route Index</th>
+    </thead>
+    <tbody>
+{% for s in ss %}      <tr>
+          <td>{{ s.systemAddress }}</td>
+          <td>{{ s.owner }}</td>
+          <td>{{ s.sysLat }}</td>
+          <td align=center>{{ s.route_base }}</td>
+          <td align=center>{{ s.route_index }}</td>
+        </tr>
+{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

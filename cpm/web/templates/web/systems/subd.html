@@ -1,0 +1,324 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/systems/inc/detail_subnav.html" %}{% endblock %}
+{% block content %}
+{% include "web/systems/inc/header.html" %}
+  
+
+
+<form action="" method="POST">
+  {% csrf_token %}
+  <span id="sysID" style="visibility:hidden">{{ s.systemID }}</span>
+
+  <br>
+  <font class="section-heading">SUBD Details</font><br>
+  <div class="grid_16 alpha omega top-border">
+    <div class="grid_5 alpha right-border" style="height:130px;">
+      <br>
+      <font class="div-heading">Basics</font><br>
+      <br>
+      <table>
+        <tr><td>Is a key needed for the SU/BD?</td><td>{% w14 s "needsKey" %}</td></tr>
+        <tr><td>Is a PO needed for the SU/BD?</td><td>{% w14 s "needsPO" %}</td></tr>
+        <tr><td><br><br></td><td></td></tr>
+        <!-- 
+        These two rows were showing incorrect information when the user hit "save". However, 
+        reloading that page brought the information back to the correct info. Perhaps we'll
+        leave this out of this section since it's not a permenantion bit of information, but rather
+        is showing annual data (which is out of place herE)
+        <tr>
+            <td>2021 SU Approved?</td>
+            <td>
+                
+                <b></b>
+                
+        
+            </td>
+        </tr>
+        <tr>
+            <td>2021 BD Approved?</td>
+            <td>
+                
+                <b></b>
+                
+            </td>
+        <tr><td></td><td></br></td></tr>
+        -->
+      </table>
+
+    </div>
+    <div class="grid_5 right-border" style="min-height:130px;">
+      <br>
+      <font class="div-heading">Who receives the Notice(s)?</font><br>
+      <br>
+      {% w14 s "whoGetsNotice" choices=WHO blank=False %}<br>
+      <br>
+      <br>
+      <span id='notice_contact_info'>
+      </span>
+      <br>
+      <br>
+      <font class="div-heading">Who receives the Invoices(s)?</font><br>
+      <br>
+      {% w14 s "whoGetsInvoice" choices=WHO blank=False %}<br>
+      <br>
+      <br>
+    </div>
+    <div class="grid_5" style="min-height:160px;">
+      <br>
+      <font class="div-heading">Contacts Quick Ref.</font><br>
+      <br>
+      <table class="field_container">
+        <tr class="bottom-border top-border"><td>Owner:</td><td>{% qr s.billingContact s.isRessy|yesno:",1" %}</td></tr>
+        <tr class="bottom-border"><td>Install Contact:</td><td>{% qr s.installContact %}</td></tr>
+        <tr class="bottom-border"><td>Primary Service<br>Contact:</td><td>{% qr s.primaryContact %}</td></tr>
+        <tr class="bottom-border"><td>Secondary Service Contact:</td><td>{% qr s.secondaryContact %}</td></tr>
+      </table>
+    </div>
+    <div class="clear"><br><br><br></div>
+    <br><br><br>
+  </div>
+  <div class="grid_16 alpha omega top-border">
+    <div class="grid_5 alpha right-border" style="min-height: 180px;">
+      <br>
+      <font class="div-heading">Authorizations</font><br>
+      <br>
+      <table class="field_container">
+        <tr><td width=160>No work required?</td><td align=center>{% w14 s "noWorkRequired" %}</td></tr>
+        <tr><td>Ongoing SU Authorized</td><td align=center>{% w14 s "SUAuthorized" %}</td></tr>
+        <tr><td>Ongiong BD Authorized</td><td align=center>{% w14 s "BDAuthorized" %}</td></tr>
+        {% if s.isRessy %}
+        <tr>
+          <td>BD PS20?</td><td align=center>{{ s.postSeptBD }}</td></tr>
+          <td>Can this system have the BM8 options?</td><td align=center>{% w14 s "canHaveMS8" %}</td></tr>
+          <td>Can this system receive Snow service?</td><td align=center>{% w14 s "canHaveSnow" %}</td></tr>
+        {% else %}
+        <tr>
+          <td>BD PS20 (residential type commercial)</td>
+          <td title="Set this to <b>Checked</b> for BDs that will start <i>after</i> Sept. 20.<br><br>Set this to <b>Unchecked</b> for BDs that will start <i>before</i> Sept 20 (ie: will start after Sept <b>6</b>)<br><br><br><b><u>Note:</u></b><br>Commercials are default <b>Unchecked</b>" align=center>
+            {% w14 s "postSeptBD" %}</td>
+        </tr>
+        {% endif %}
+      </table>
+      <br><br>
+      
+          
+            
+          
+        
+    </div>
+    <div class="grid_5 right-border" style="min-height: 180px;">
+      <br>
+      <font class="div-heading">Tiers</font><br>
+      <br>
+      <table class="field_container">
+          <tr><td width=160>SubdTier</td><td align=left >{% w14 s "subdTier" %}</td></tr>
+      </table>
+      <table id="custom-tier" class="field_container">
+        <tr><td width=160>Custom SU Price ($)</td><td align=left >{% w14 s "customSUPrice" %} </td></tr>
+        <tr><td>Custom BD Price ($)</td><td align=left>{% w14 s "customBDPrice" %} </td></tr>
+        <tr colspan=2><td colspan=2><br></td></tr>
+        <tr><td>Custom SU Time (mins)</td><td align=left>{% w14 s "customSUTime" %} </td></tr>
+        <tr><td>Custom BD Time (mins)</td><td align=left>{% w14 s "customBDTime" %} </td></tr>
+      </table>
+    </div>
+    <div class="grid_5 alpha" id="customTierExplaination" style="min-height: 180px;">
+      <br>
+      <font class="div-heading">Custom Tier Explaination</font><br>
+      <br>
+      <br>
+      {% w14 s "customTierExplaination" 7 40 %}<br>
+    </div>
+  </div>
+    <div class="clear"></div>
+  <br>
+  <br>
+  <br>
+  <br>
+  <div class="gird_16 alpha omega bottom-border">
+      <table>
+          <td align=right><input type="submit" value="Save Changes"></td>
+          <td><input type="button" value="Cancel Changes" onclick="window.location.href='/systems/'"></td>
+      </table>
+      <br>
+  </div>
+  <br>
+  <br>
+  <br>
+  <br>
+  <font class="section-heading">Permanent Instructions</font>
+  <div class="grid_16 alpha omega top-border">
+    <div class="grid_4 alpha right-border" style="width:219px">
+      <br>
+      <font class="div-heading">Office - Scheduling</font></br>
+      <br><br>
+      Office SU Instructions - Permanent<br>
+      {% w14 s "SUInstrPermOffice" 10 35 %}<br>
+      <br>
+      <br>
+      Office BD Instructions - Permanent<br>
+      {% w14 s "BDInstrPermOffice" 10 40 %}<br>
+      <br>
+    </div>
+    <div class="grid_4 right-border" style="width:219px">
+      <br>
+      <font class="div-heading">Client</font></br>
+      SU Special Instructions to Client<br>
+      <font style="color:red; font-size:9px;"><i>Please make this a full sentance ending<br>with a period and two spaces</i></font><br>
+      {% w14 s "SUInstrPermClient" 10 35 %}<br>
+      <br>
+      BD Special Instructions to Client<br>
+      <font style="color:red; font-size:9px;"><i>Please make this a full sentance ending<br>with a period and two spaces</i></font><br>
+      {% w14 s "BDInstrPermClient" 10 35 %}<br>
+      <br>
+    </div>
+
+    <div class="grid_4">
+      <br>
+      <font class="div-heading">Field</font></br>
+      <br><br>
+      Field SU Instructions<br>
+      {% w14 s "SUInstrField" 10 35 %}<br>
+      <br><br>
+      Field BD Instructions<br>
+      {% w14 s "BDInstrField" 10 35 %}<br>
+      <br>
+    </div>
+
+    <div class="grid_4 omega" style="width:219px">
+    </div>
+    
+    <div class="clear"></div>
+  </div>
+  <div class="clear"></div>
+
+  <div class="gird_16 alpha omega bottom-border">
+      <br>
+      <br>
+      <table>
+          <td align=right><input type="submit" value="Save Changes"></td>
+          <td><input type="button" value="Cancel Changes" onclick="window.location.href='/systems/'"></td>
+      </table>
+      <br>
+  </div>
+<br>
+<br>
+<br>
+<br>
+</form>
+<font class="section-heading">Notes and Actions</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <br>
+  <br>
+  <br>
+  <div class="grid_16 alpha omega">
+    <div class="grid_8 alpha right-border" style="width:459px;">
+      <font class="div-heading">One Time SU Notes</font> | <a href="/systems/su-note/{{ s.systemID }}/N/"> Add Note</a><br>
+      <br>
+      <table class="dt-ns field_container">
+        <thead>
+          <th width=50>Year</th><th width=100>Type</th><th align=left>Note</th><th width=60>Options</th>
+        </thead>
+        <tbody>
+        {% for n in su_notes %}
+          <tr><td>{{ n.noteYear|default_if_none:"" }}<td>{{ n.type_label }}</td><td>{{ n.note|default_if_none:"" }}</td>
+            <td align=center>
+              <a href="#" onclick='del_note("{{ s.systemID }}", "{{ n.noteID }}", "U")'>Del</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <br><br><br>
+    </div>
+    <div class="grid_8 alpha">
+        <font class="div-heading">One Time BD Notes</font> | <a href="/systems/bd-note/{{ s.systemID }}/N/"> Add Note</a><br>
+      <br>
+      <table class="dt-ns field_container">
+        <thead>
+          <th width=50>Year</th><th width=100>Type</th><th align=left>Note</th><th width=60>Options</th>
+        </thead>
+        <tbody>
+        {% for n in bd_notes %}
+          <tr><td>{{ n.noteYear|default_if_none:"" }}<td>{{ n.type_label }}</td><td>{{ n.note|default_if_none:"" }}</td>
+            <td align=center>
+              <a href="#" onclick="del_note('{{ s.systemID }}', '{{ n.noteID }}', 'B')">Del</a>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+        </table>
+        <br><br><br>
+      </div>
+      <div class="clear"><br><br><br><br></div>
+
+    </div>
+    <div class="grid_16 alpha omega">
+      <font class="div-heading">Current & Past SU/BD Actions Taken</font><br>
+      <br>
+    <div class="grid_16 alpha omega">
+        <table class="field_container dt-ns" style="width:100%">
+            <thead>
+                <tr>
+                    <th width=75 align=center>Date</th>
+                    <th width=75 align=center>By</th>
+                    <th width=75 align=center>SU/BD</th>
+                    <th align=left>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+        {% for a in actions %}
+            <td>{{ a.actionDate|date:"N j, Y" }}</td>
+            <td align=center>{{ a.usr|default_if_none:"" }}</td>
+            <td align=center>
+                {% if a.subd == "U" %}
+                Startup
+                {% else %}
+                Blowdown
+                {% endif %}
+            </td>
+            <td>{{ a.action|default_if_none:"" }}</td>
+
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+
+
+
+
+
+<script>
+  $(document).ready(function() {
+    $('#fade_msg').fadeOut(3000, "linear");
+    $('#id_subdTier').focus(function() {
+        previous = this.value;
+        }).change(function(){
+          if (previous == 0){
+            alert("You just changed the SUBD to NOT be custom. This has deleted the custom pricing and times. If you don't want to loose those custom values, close this window and hit 'Cancel Changes' on the bottom.");
+          }
+          previous = this.value;
+        });
+    $("#id_canHaveMS8").click(function() {
+        alert("You are sure? It is pretty rare for this to change once it has been set.\n\nTo cancel this, close this window and click\n'Cancel Changes'");
+      });
+    $("#id_canHaveSnow").click(function() {
+        alert("You are sure? It is pretty rare for this to change once it has been set.\n\nTo cancel this, close this window and click\n'Cancel Changes'");
+      });
+
+});
+
+function del_note(systemID, notePK, subd) {
+  if(confirm("Are you sure you want to delete this note?\n\n")){
+    window.location.href='/systems/delete-subd-note/' + systemID + '/' + notePK + '/' + subd + '/'
+  }
+}
+
+
+</script>
+{% endblock %}

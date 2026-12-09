@@ -1,0 +1,90 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/service/">Service</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/installs/">Installs</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/follow-ups/">Follow Ups</a href></li>
+      
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/work-orders/">Startups</a href></li>
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/blowdowns/work-orders/">Blowdowns</a href></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/ready-for-invoice/">Ready for Office to Complete</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/need-pos/">WOs Needing PO</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/completed-wos/">Completed WOs</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/archived/">Archived WOs</a href></li>
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/staging-area/">Staging</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/staging-area/all/">All Locations</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/work-orders/">SU WOs</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/stats/">Stats</a></li>
+    </ul>
+</td></tr>
+
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<table width=100% cellpadding=5>
+  <tr>
+    <td valign=top width=280>
+
+
+      <b>Quick SU Stats</b><br>
+      <table class="field_container">
+	<tr><th></th><th width=60 align=right>Qty</th><th width=60 align=right>$</th></tr>
+	<tr class="hh"><td algin=left width=125><b>Number Completed: </b></td><td align=right width=60>0</td><td align=right width=60>0.00</td></tr>
+	<tr class="hh"><td algin=left ><b>Total Approved: </b></td><td align=right width=60>1228</td><td align=right width=60>154271.25</td></tr>
+	<tr class="hh"><td algin=left ><b>Left to do: </b></td><td align=right width=60>1228 </td><td align=right width=60>154271.25</td></tr>
+	<tr class="hh"><td algin=left ><b>Hours Left: </b> (EBR=255)</td><td align=right width=60>604.99 </td><td align=right width=60></td></tr>
+	<tr class="hh"><td algin=left ><b>Hrs Doable in a Day: </b></td><td align=right width=60> 8 </td><td align=right width=60></td></tr>
+	<tr class="hh"><td algin=left ><b>Days Left: </b></td><td align=right width=60> 75.62</td><td align=right width=60></td></tr>
+	<tr class="hh"><td algin=left ><b> </b></td><td align=right width=60> </td><td align=right width=60></td></tr>
+      </table>
+      <br><br>
+    </td>
+    <td valign=top>
+      <b>SU Budget Time vs. Actual Time</b> -- Green = Budg., Red = Act.<br>
+      <div id="my-timeplot" style="height: 150px;"></div>
+	  <br><br>
+    </td>
+  </tr>
+
+  <tr>
+    <td valign=top>
+      <b>Daily & Cumulative Hours</b><br>
+      <table class="field_container">
+	<tr><th align=left width=75>Date</th><th align=center width=60>Day</th><th align=center width=60>Cumulative</th></tr>
+	
+	<tr class="hh"><td>Dec. 31, 2021</td><td align=center>0.00</td><td align=center>0.00</td></tr>
+	
+      </table>
+    </td>
+    
+    <td valign=top>
+      <b>Per SU Stats</b><br>
+      <table class="field_container">
+	<tr><th width=100 align=left>System</th><th width=150 align=left>Address</th><th align = right width=120>Date WO Completed</th><th width=20></th><th align=center width=75>Budg. Time</th><th align=center width=75>Act. Time</th><th width=75>Over/(Under)</th></tr>
+	
+      </table>
+    </td>
+  </tr>
+</table>
+
+
+
+<script type="text/javascript" src="/static_media/js/wo/su_chart.js"></script>
+
+
+
+
+        
+{% endblock %}

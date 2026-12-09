@@ -1,0 +1,55 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/subnav/wos.html" %}{% if sub %}{% include "web/subnav/"|add:sub|add:".html" %}{% endif %}{% if extra_nav %}{% include "web/subnav/extra_row.html" %}{% endif %}{% endblock %}
+{% block content %}
+
+<font class="page-title">{{ title }}</font><br>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Outstanding Work Orders | </font> {{ rev_label }}: <b>${{ rev }}{% if show_left %} | #WOs Left: {{ wos|length }}{% endif %}</b>
+<div class="gird_16 alpha omega top-border">
+    <br>
+
+    <table class="field_container dt" style="width:100%;">
+        <thead>
+            <th align=left width=75>Type</th>
+            <th align=left width=125>WOID</th>
+            <th align=center width=75>PO Req?</th>
+            <th align=left>System</th>
+            {% if show_reason %}<th>Incomplete Reason</th>
+            {% endif %}<th align=center>Ressy/Comm</th>
+            <th align=center width=75>{% if timeline_label %}{{ timeline_label }}{% else %}Timeline{% endif %}</th>
+        </thead>
+
+        <tbody>
+            {% for w in wos %}{% with s=w.systemID %}
+                <tr onclick="window.location.href='/work-orders/view-details/{{ w.woID }}/?=next{{ request.path }}'">
+                <td> {{ w.type_label }} </td>
+                <td> {{ w.woID }} </td>
+                <td> 
+                  {% if s.needsPO %}Yes{% endif %}
+                  
+                </td>
+                <td> 
+                  
+                  {% include "web/wos/inc_sysname.html" %} </td>
+                {% if show_reason %}<td>{% if w.notesToOffice %}<b>{{ w.notesToOffice }}</b>{% endif %}</td>
+                {% endif %}<td align=center>
+                  {% if s.isRessy %}Ressy{% else %}Comm{% endif %}
+                </td>
+                <td align=center> 
+                  {% if w.woType == "U" and w.ms8 %}BM8{% elif w.woType == "B" and w.postOctBD %}Post Oct 1{% endif %}
+                </td>
+                </tr>
+            {% endwith %}{% endfor %}
+        </tbody>
+    </table>
+</div>
+<br><br><br>
+
+<br>
+<br>
+<br>
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">Notices Contact Report</font>
+<br><br><br><br>
+<div class="grid_16 alpha bottom-border">
+  <br>
+  <table class="field_container dt" id='table_set'>
+    <thead>
+      <th>Who Should Receive the Notice</th>
+      <th>Chosen Contact</th>
+      <th>Notices Contact</th>
+      <th>Discrepency?</th>
+      <th>Go To System</th>
+    </thead>
+    <tbody>
+{% for s in ss %}      <tr>
+          <td>{{ s.who }}</td>
+            <td class='set'>{{ s.chosen }}</td>
+          <td class='notice'>{{ s.notice }}</td>
+          <td class='result'></td>
+          <td><a href="/systems/system-detail/contacts/{{ s.systemID }}/">Open System</a></td>
+        </tr>
+{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

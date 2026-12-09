@@ -1,0 +1,72 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">WOs That Need PO</font><br>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">All Work Orders Needing POs</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table class="field_container dt full-border" style="width:100%" id="outstanding">
+    <thead>
+      <th align=left width=75>Type</th>
+      <th align=left>Name</th>
+      <th align=center>System</th>
+      <th align=left>Service Contact Email (if avail.)</th>
+      <th align=center>SU Auth?</th>
+      <th align=center>SU Price</th>
+      <th align=center>BD Auth?</th>
+      <th align=center>BD Price</th>
+
+      <th align=center>PO Number</th>
+    </thead>
+
+    <tbody>
+
+    {% for w in wos %}{% with s=w.systemID %}
+      <tr onclick="window.location.href='/work-orders/edit-po/{{ w.woID }}/?next=/work-orders/need-pos/'">
+        <td> {{ w.type_label }} </td>
+        {% if s.isRessy %}
+        <td> {{ s.billingContact.lastName|default_if_none:"" }} </td>
+        {% else %}
+        <td> {{ s.landDescription|default_if_none:"" }} -  {{ s.billingContact.lastName|default_if_none:"" }} </td>
+        {% endif %}
+        <td> {{ s.systemAddress|default_if_none:"" }}, {{ s.systemCity|default_if_none:"" }}</td>
+
+        <td><a href="mailto:{{ s.primaryContact.emailAddress|default_if_none:"" }}">{{ s.primaryContact.emailAddress|default_if_none:"" }}</td>
+        <td align=center>{{ s.SUAuthorized }}</td>
+        <td align=right>
+          {% if s.subdTier_id == "0" %}
+            * {{ s.customSUPrice }}
+          {% else %}
+            {{ s.subdTier.suPrice }}
+          {% endif %}
+        </td>
+        <td align=center>{{ s.BDAuthorized }}</td>
+        <td align=right>
+          {% if s.subdTier_id == "0" %}
+            * {{ s.customBDPrice }}
+          {% else %}
+            {{ s.subdTier.bdPrice }}
+          {% endif %}
+
+        </td>
+
+        <td>
+          {% if w.poNumber %}
+            {{ w.poNumber }}
+          {% else %}
+            <font style="color:red">Needs PO!</font>
+          {% endif %}
+        </td>
+      </tr>
+      {% endwith %}{% endfor %}
+      </tbody>
+    </table>
+    <br>
+    <strong><i>Prices with an asterix * are custom prices</i></strong>
+  </div>
+  <br><br><br>
+
+{% endblock %}

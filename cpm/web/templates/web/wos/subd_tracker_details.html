@@ -1,0 +1,70 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/subnav/wos.html" %}
+{% if t.subd == "B" %}{% include "web/subnav/blowdowns.html" %}{% else %}{% include "web/subnav/startups.html" %}{% endif %}
+{% endblock %}
+{% block content %}
+
+
+<font class="page-title">{% if t.subd == "B" %}Blowdown{% else %}Startup{% endif %} Details</font><br>
+
+<br>
+<br>
+<br>
+<br>
+
+{% if s.isRessy %}
+<font class="section-heading">Time Frame</font><br>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <div class="grid_5 alpha">
+    <table class="field_container">
+      {% if t.subd == "U" and t.approved and not t.wo_generated %}
+      <tr>
+        <td>SU Before May 8 (BM8) for Fee?</td>
+        <td align=center>
+          {% if t.ms8 %}True | <a href="/work-orders/startups/change-ms8/{{ t.id }}/">Set to "False"</a>{% else %}False | <a href="/work-orders/startups/change-ms8/{{ t.id }}/">Set to "True"</a>{% endif %}
+        </td>
+      </tr>
+      {% endif %}
+    </table>
+  </div>
+</div>
+<div class="clear"></div>
+<br><br><br><br>
+{% endif %}
+
+<font class="section-heading">System Details</font><br>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <b>{% if c %}{% if c.firstName %}{{ c.firstName }}, {% endif %}{{ c.lastName|default_if_none:"" }}{% else %}{{ s.landDescription|default_if_none:"" }}{% endif %}</b><br>
+  {{ s.systemAddress|default_if_none:"" }}<br>
+  {{ s.systemCity|default_if_none:"" }}, {{ s.systemProvince|default_if_none:"" }}<br>
+  {{ s.systemPostalCode|default_if_none:"" }}
+</div>
+
+<div class="clear"></div>
+<br><br><br><br>
+<font class="div-heading">Actions Taken | </font><a href="/work-orders/subd-tracker/action/N/{{ t.id }}/">Add Action</a><br>
+<div class="grid_16 alpha omeag top-border">
+  <table class="field_container dt" style="width:100%">
+    <thead>
+      <tr>
+        <th width=75 align=center>Date</th>
+        <th width=75 align=center>By</th>
+        <th align=left>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for a in actions %}
+      <tr onclick="window.location.href='/work-orders/subd-tracker/action/{{ a.id }}/{{ t.id }}/'">
+        <td>{{ a.actionDate|date:"N j, Y" }}</td>
+        <td>{{ a.usr|default_if_none:"" }}</td>
+        <td>{{ a.action|default_if_none:"" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

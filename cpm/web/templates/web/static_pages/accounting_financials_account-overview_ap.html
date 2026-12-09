@@ -1,0 +1,45 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/unpaid-invoices/">Invoices</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/">POs</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">PO Budget</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/">Financials</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statements/">Statements</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/transfer-funds/">Transfer Funds</a></li>
+<!-- <a href="/accounting/financials/get-rev-stats/">Stats</a href> -->
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+<h4>Accounts Payable Overview</h4>
+
+<table class="field_container">
+  <tr>
+    <th width=150 align=left>Business</th>
+    <th width=125 align=left>Main Cat.</th>
+    <th width=125 align=left>Sub Cat.</th>
+    <th width=125 align=left>Sub Sub Cat.</th>
+    <th width=100 align=right>Amt O/S</th>
+  </tr>
+  
+</table>
+<br>
+<a href="/accounting/financials/view-account-trans/Accounts%20Payable/">View Line by Line Details</a>
+
+
+
+
+
+        
+{% endblock %}

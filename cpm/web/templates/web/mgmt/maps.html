@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Minimal Django File Upload Example</title>   
+    </head>
+    <body>
+    <!-- List of uploaded documents -->
+    
+        <ul>
+        {% for m in maps %}
+            <li><a href="/static_media/{{ m.docfile }}">{{ m.name|default_if_none:'' }}</a></li>
+        {% endfor %}
+        </ul>
+    
+
+        <!-- Upload form. Note enctype attribute! -->
+        <form action="/management/maps/" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <p></p>
+            <p><label for="id_docfile">Please choose a map to link to this system</label> </p>
+            <p>
+                
+                <input type="file" name="docfile" id="id_docfile" />
+            </p>
+            <p><input type="submit" value="Upload" /></p>
+        </form>
+    </body>
+</html> 

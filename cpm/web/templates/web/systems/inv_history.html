@@ -1,0 +1,31 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/systems/inc/detail_subnav.html" %}{% endblock %}
+{% block content %}
+{% include "web/systems/inc/header.html" %}
+<font class="section-heading">Invoice History</font><br>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table class="field_container dt-ns" style="width:100%">
+    <thead>
+      <th align=left>Date Due</th>
+      <th>Inv Number</th>
+      <th>WO Reference</th>
+      <th align=left>Original WO Problem</th>
+      <th>Amount OS</th>
+    </thead>
+    <tbody>
+      {% for i in invs %}
+      <tr onclick="window.location.href='/accounting/view-details/{{ i.invoiceNum }}/'">
+        <td>{{ i.dateDue|date:"N j, Y"|default:"None" }}</td>
+        <td>{{ i.invoiceNum }}</td>
+        <td align=center>{{ i.woID_id }}</td>
+        <td>{{ i.woID.problemDescription|truncatewords:10 }}</td>
+        <td align=center>{{ i.amtOS }}</td>
+      </tr>
+      {% empty %}
+      <tr><td>No invoices in history...</td><td></td><td></td><td></td><td></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

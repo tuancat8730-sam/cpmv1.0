@@ -1,0 +1,116 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/production/">Production</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/service/">Service</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/snow-route/0/">Snow</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/lawn-route/0/">Lawn</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/recurring-events/">Recurring Events</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/add-misc-event/N/">Add Misc Event</a></li>
+    </ul>
+</td></tr>
+
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<span id="dont-show-navigate-msg" style="visibility:hidden">true</span>
+<font class="page-title">Installs</font>
+<br>
+<br>
+<br>
+<br>
+
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_4 alpha right-border" style="width:219px; height:590px;">
+    <br>
+    
+    <div style="width:214px;">
+      <br>
+      <br>
+      <select class="select" id="sch-option" style="width:207px">
+        <option value="0">No Filters (all installs)</option>
+        <option value="1">Installs not scheduled</option>
+      </select>
+      <br>
+      <br>
+    </div>
+
+    
+    <div style="width:100%; overflow-y:auto; overflow-x:hidden; height: 510px;">
+      <div id="loader">
+        <br>
+        <br><br>
+        <center><img src="/static_media/img/large_loader.gif"></center>
+      </div>
+      <div id="wo-list">
+      </div>
+    </div>
+  </div>
+  <br><br>
+  <div style="height: 800px; overflow-y:scroll;">
+    <div class="grid_12 alpha omega" id="calendar"></div>
+  </div>
+
+</div>
+
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+
+<div id='color-codes' title="Work Order Color Codes">
+  General Color Codes:<br><br>
+  <div class="wo-event reg-wo"><font style="color:white;"><center>Install / SU / BD / Service</center></font></div>
+  <div class="wo-event show"><font style="color:white;"><center>Show</center></font></div>
+  <div class="wo-event mech"><font style="color:white;"><center>Mechanical</center></font></div>
+  <div class="wo-event sch-cons"><font style="color:white;"><center>WO with Scheduling Considerations</center></font></div>
+  <br>
+  Startup Specific Color Codes:<br><br>
+  <div class="wo-event ms8"><font style="color:white;"><center>Before May 8 SU</center></font></div>
+  <div class="wo-event sch-cons-and-ms8"><font style="color:white;"><center>Sch. Considerations AND Before May 8 SU</font></div>
+  <br>
+  Blowdown Specific Color Codes:<br><br>
+  <div class="wo-event postSept6"><font style="color:white;"><center>Post Sept 6 BD</center></font></div>
+  <div class="wo-event postSept20"><font style="color:white;"><center>Post Sept 20 BD</center></font></div>
+  <div class="wo-event postOct1"><font style="color:white;"><center>Post Oct 1 BD</center></font></div>
+  <div class="wo-event sch-cons-and-oct1"><font style="color:white;"><center>Sch. Considerations AND Post Oct 1 BD</font></div>
+  <br>
+  In the Calendar:<br><br>
+  <div class="wo-event in-route"><font style="color:black;"><center>WO Added to a Route</center></font></div>
+  <div class="wo-event wo-event-complete"><font style="color:white;"><center>WO Completed</center></font></div>
+</div>
+
+
+<script>
+  $("#color-codes").dialog({
+    autoOpen: false,
+    height: 500,
+    width: 250,
+  });
+
+  $("#show-color-codes").on('click', function() {
+    $("#color-codes").dialog("open");
+  });
+
+  $('#map-remaining').on('click', function () {
+    var selection = 'Selected options are: \n'
+    var route = $('#selected-route-group').val()
+    var woType = $('#wo-type').val()
+    // var URL = '/schedule/plot-remaining///'
+    var URL = '/schedule/plot-remaining/?route=' + route + '&woType=' + woType
+    window.open(URL, '_blank')
+  })
+</script>
+
+
+
+
+        
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "web/base.html" %}
+{% block content %}
+  <font class="page-title">All Contacts</font><br>
+<br>
+<br>
+<h4 style="color:red;">Before you archive a contact, make sure you look at all the contacts with the same name and make sure the contact that we keep has all the correct phone numbers. (because the contacts may not have all the same info).</h4>
+<br>
+<br>
+If there's no name, it is a contact with no name (still technically a contact). This will have been a result of the original import when the CPM was 'urned on'.
+<div class="grid_16 alpha omega">
+  <table class="dt" style="width: 100%">
+    <thead>
+      <th>Name</th>
+      <th>Connected Systems</th>
+      <th>Option</th>
+    </thead>
+    <tbody>
+{% for c in cs %}			<tr>
+				<td>
+          {% if c.isCompany %} {{ c.lastName }}{% else %}{{ c.firstName }} {{ c.lastName }}{% endif %}<br>
+        </td>
+        <td width=400><ul id="systems_{{ c.id }}"></ul></td>
+        <td><a onclick="get_systems({{ c.id }})"><font style="color: #4B749C">Show Connected Systems</font></a></td>
+      </tr>
+{% endfor %}    </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,226 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/systems/inc/detail_subnav.html" %}{% endblock %}
+{% block content %}
+{% include "web/systems/inc/header.html" %}
+  
+
+
+<form action="" method="POST">
+  {% csrf_token %}
+
+
+<br>
+
+<font class="section-heading">Address & System Details</font><br>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_5 alpha right-border" style="min-height: 180px;">
+    <br>
+    <table class="field_container" style="width:100%;">
+      <tr><td>System ID</td><td id="sysID">{{ s.systemID }}</td></tr>
+      <tr><td>Proposal Number</td><td>{% w14 s "proposalNumber" %}</td></tr>
+      <tr><td>Install Date</td><td>{% w14 s "installDate" %} </td></tr>
+      
+      {% if not s.isRessy %}<tr><td class="req">Land Description*</td><td>{% w14 s "landDescription" %} </td></tr>
+      {% endif %}<tr><td class="req">System Address*</td><td>{% w14 s "systemAddress" %} </td></tr>
+      <tr><td class="req">System City*</td><td>{% w14 s "systemCity" %} </td></tr>
+      <tr><td class="req">System Province*</td><td>{% w14 s "systemProvince" %} </td></tr>
+      <tr><td>System Postal Code</td><td>{% w14 s "systemPostalCode" %} </td></tr>
+      <tr><td>System Latitude</td><td>{% w14 s "sysLat" %} </td></tr>
+      <tr><td>System Longitude</td><td>{% w14 s "sysLong" %} </td></tr>
+      <!--
+      <tr><td colspan=2><br><br></td></tr>
+      <tr><td></td><td> </td></tr>
+      <tr><td colspan=2><br><i>The land description field is only needed on commercial sites, and residential sites connected to a HOA. When in doubt, leave this blank for residential sites</i></td></tr>
+      -->
+    </table>
+  </div>
+
+  <div class="grid_6 right-border" style="min-height: 180px;">
+    <br>
+    <table class="field_container" style="width:100%;">
+      <tr><td width=150>System run off Hosebib?</td><td>{% w14 s "isHoseBibb" %} </td></tr>
+      <tr><td>Charged line to Hosebib?</td><td>{% w14 s "hasChargedHosebibb" %} </td></tr>
+      <tr><td>Charged line to Water Feature?</td><td>{% w14 s "hasChargedFeature" %} </td></tr>
+      <tr><td>Number of Zones</td><td>{% w14 s "numZones" %} </td></tr>
+      <tr><td>Number of Heads</td><td>{% w14 s "numHeads" %} </td></tr>
+      <tr><td>ControllerType</td><td>{% w14 s "controllerType" %} </td></tr>
+      <!--<tr><td></td><td> </td></tr>-->
+      <tr><td>Route Number</td>
+            
+            {% if s.routeNum %}<td><font id="route-num">{{ s.routeNum|default_if_none:"" }}</font> | <a href="#" id="remove-route-num">Delete Route Number</a></td></tr>{% else %}<td><a href="/systems/set-route-nume/{{ s.systemID }}/N/N/">Assign Route Number</a></td></tr>{% endif %}
+            
+      <tr><td>Asbuilt File</td>
+        {% if s.asbuiltFile_id and s.asbuiltFile.docfile %}<td><a href="/static_media/{{ s.asbuiltFile.docfile }}">{{ s.asbuiltFile.docfile|basename }}</a> | 
+          <a href="#" id="delete-asbuilt">(delete asbuilt)</a>
+        </td>{% else %}<td><a href="/systems/system-detail/upload-asbuilt/{{ s.systemID }}/?next=/systems/system-detail/details/{{ s.systemID }}/">Upload Asbuilt</a>
+        </td>{% endif %}
+      </tr>
+      <tr><td>Sketch File</td>
+        {% if s.sketch_id and s.sketch.docfile %}<td><a href="/static_media/{{ s.sketch.docfile }}">{{ s.sketch.docfile|basename }}</a> | 
+          <a href="#" id="delete-sketch">(delete sketch)</a>
+        </td>{% else %}<td><a href="/systems/system-detail/upload-sketch/{{ s.systemID }}/?next=/systems/system-detail/details/{{ s.systemID }}/">Upload Sketch</a>
+        </td>{% endif %}
+      </tr>
+      <tr><td>First Call Ticket</td>
+        {% if s.firstCall_id and s.firstCall.docfile %}<td><a href="/static_media/{{ s.firstCall.docfile }}">{{ s.firstCall.docfile|basename }}</a> | 
+          <a href="/systems/system-detail/remove-first-call/{{ s.systemID }}/">(delete first call ticket)</a>
+        </td>{% else %}<td><a href="/systems/system-detail/upload-first-call/{{ s.systemID }}/?next=/systems/system-detail/details/{{ s.systemID }}/">Upload First Call Ticket</a>
+        </td>{% endif %}
+      </tr>
+      
+    </table>
+  </div>
+
+  <div class="grid_4 omega" style="min-height: 180px;">
+    <br>
+    <strong>Flow Test:</strong><br>
+    <i>seconds to fill 5 gallon bucket</i><br>
+    {% w14 s "flowRate" %} <br>
+    <i>90% Flow Rate at 35PSI:</i> <strong id='gpm'></strong>
+    <br>
+    <br>
+    <strong>Low Flow Notes:</strong><br>
+    <i>Will show on phones</i><br>
+    {% w14 s "lowFlowNotes" 7 40 %} 
+    <br>
+    <br>
+  </div>
+
+  <div class="clear"><br><br><br><br></div>
+  <br><br><br><br>
+</div>
+
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Controller and Shuttoff Locations</font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_5 alpha right-border">
+    <br>
+    Controller Location<br>
+    <i style="color: red">(don't end with a period or any spaces after last word)</i>
+    <br>
+    {% w14 s "controllerLocation" %}
+  </div>
+  <div class="grid_5 right-border">
+    <br>
+    Shutoff Location<br>
+    <i style="color: red">(don't end with a period or any spaces after last word)</i>
+    <br>
+    {% w14 s "shutoffLocation" %} 
+  </div>
+  <div class="grid_5">
+  </div>
+  <div class="clear"></div>
+  <br>
+  <br>
+</div>
+
+<div class="grid_16 alpha omega top-border" style="text-align:center;">
+    <br>
+    <input type="submit" value="Save Changes"><input type="button" value="Cancel Changes" onclick="window.location.href='/systems/'">
+  </div>
+</form>
+
+
+
+<script>
+  $(document).ready(function() {
+    $('#fade_msg').fadeOut(3000, "linear");
+    $("#delete-asbuilt").click(function(){
+      $.getJSON("/systems/system-detail/remove-asbuilt/", { syspk: $("#sysID").text() }, function(json){
+        window.location.reload();
+      });
+    });
+    $("#delete-map").click(function(){
+      $.getJSON("/systems/system-detail/remove-map/", { syspk: $("#sysID").text() }, function(json){
+        window.location.reload();
+      });
+    });
+    $("#delete-sketch").click(function(){
+      $.getJSON("/systems/system-detail/remove-sketch/", { syspk: $("#sysID").text() }, function(json){
+        window.location.reload();
+      });
+    });
+});
+</script>
+
+<script type="text/javascript">document.getElementById("id_numZones").focus();</script>
+<script>
+$(function() {
+  $( "#dialog-confirm" ).dialog({
+    autoOpen:false,
+    resizable: false,
+    height: 200,
+    width: 450,
+    draggable: false,
+    modal: true,
+    buttons: {
+      "OK": function() {
+         $( this ).dialog( "close" );
+       }
+    }
+  });
+
+
+  $("#id_noWorkRequired").click(function(){
+    $("#dialog-confirm").dialog("open");
+  });
+});
+</script>
+
+
+
+
+<script>
+  $(function() {
+  $( "#dialog" ).dialog({ autoOpen:false});
+  });
+</script>
+
+
+<div id="dialog-confirm" title="Carfeul!">
+  <p>
+    <span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;"></span>
+    Whoa, wait a minute!!<br>
+    <br>
+    Changing this setting can have some pretty dire consequences. Please make sure you REALLY want to change this!<br>
+    <br>
+    When in doubt, click 'Cancel Changes' to take you back to safety. Or click 'Save Changes' to keep the change you just made.
+  </p>
+</div>
+
+
+
+<script type="text/javascript">
+
+$(document).ready(function() {
+    var field = null;
+    org = $("#id_proposalNumber").val();
+    $("#id_proposalNumber").keyup(function() {
+        $("#id_proposalNumber").val(org);
+    });
+    GPM()
+    $("#id_flowRate").keyup(function() {
+      GPM()
+    })
+});
+
+function GPM() {
+  var f = $("#id_flowRate").val()
+  if (f !== '' && f !== '0') {
+    var gpm = parseFloat(60) / parseFloat(f)
+    gpm = parseFloat(gpm * 5 *.9)
+    $("#gpm").text(gpm.toFixed(1) + ' GPM')
+  } else {
+    $("#gpm").text('-- GPM')
+  }
+}
+</script>
+
+
+
+        
+
+{% endblock %}

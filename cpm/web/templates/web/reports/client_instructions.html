@@ -1,0 +1,25 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">Client Instructions Report</font>
+<br><br><br><br>
+Shows all systems and their permenant customer insctructions for startups and blowdowns.<br>
+If a cell is empty, then that client has no instructions.<br>
+<br>
+<br>
+<div class="grid_16 top-border alpha omega">
+  <table class="field_container dt" style="width:100%;">
+    <thead>
+      <th width=340>System</th>
+      <th>SU Instructions</th>
+      <th>BD Instructions</th>
+    </thead>
+    <tbody>
+{% for s in ss %}    <tr>
+        <td>{{ s.label }}</td>
+        <td>{{ s.SUInstrPermClient|default_if_none:"" }}</td>
+        <td>{{ s.BDInstrPermClient|default_if_none:"" }}</td>
+      </tr>
+{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

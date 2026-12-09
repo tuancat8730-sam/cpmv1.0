@@ -1,0 +1,41 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/subnav/systems.html" %}
+<tr>
+  <td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/tiers/new/?=next/systems/tiers/">Add New Tier</a>
+    </ul>	
+  </td>	
+</tr>
+{% endblock %}
+{% block content %}
+<font class="page-title">Startup/Blowdown Tiers</font><br>
+<br>
+<br>
+<br>
+<br>
+<table class="field_container dt full-border" style="width:100%">
+  <thead>
+    <tr>
+      <th width=100>Tier</th>
+      <th>Description</th>
+      <th width=150>SU Price</th>
+      <th width=150>BD Price</th>
+      <th width=150>SU Time</th>
+      <th width=150>BD Time</th>
+      <th>Options</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for t in ts %}    <tr class="hh"  onclick="window.location.href='/systems/tiers/{{ t.tierNumber }}/'">
+      <td align=center>{{ t.tierNumber }}</td>
+      <td>{{ t.description }}</td>
+      <td align=center>{{ t.suPrice }}</td>
+      <td align=center>{{ t.bdPrice }}</td>
+      <td align=center>{{ t.estSUTime }}</td>
+      <td align=center>{{ t.estBDTime }}</td>
+      <td align=center><a href="/systems/tiers/{{ t.tierNumber }}/">Edit</a></td>
+    </tr>
+{% endfor %}  </tbody>
+</table>
+{% endblock %}

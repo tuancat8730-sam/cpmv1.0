@@ -1,0 +1,59 @@
+{% extends "web/base.html" %}
+{% block content %}
+<div class="grid_16 alpha omega">
+  <font class="page-title">Systems that Need POs for SU/BD</font>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table style="width:100%;" class="field_container dt full-border">
+    <thead>
+      <tr>
+        <th align=left>Land Description</th>
+        <th align=center>System ID</th>
+        <th align=left>System Address</th>
+        <th align=left>Service Contact Email (if avail.)</th>
+        <th align=center>SU Auth?</th>
+        <th align=center>SU Price</th>
+        <th align=center>BD Auth?</th>
+        <th align=center>BD Price</th>
+      </tr>
+    </thead>
+    <tbody>
+{% for s in ss %}      <tr>
+        <td>{{ s.landDescription|default_if_none:"" }}</td>
+        <td align=center>{{ s.systemID }}</td>
+        <td>{{ s.systemAddress|default_if_none:"" }}, {{ s.systemCity|default_if_none:"" }}</td>
+        <td><a href="mailto:{{ s.primaryContact.emailAddress|default_if_none:"" }}">{{ s.primaryContact.emailAddress|default_if_none:"" }}</td>
+        <td align=center>{{ s.SUAuthorized }}</td>
+        <td align=right>
+          {% if s.subdTier_id == "0" %}
+            * {{ s.customSUPrice }}
+          {% else %}
+            {{ s.subdTier.suPrice }}
+          {% endif %}
+        </td>
+        <td align=center>{{ s.BDAuthorized }}</td>
+        <td align=right>
+          {% if s.subdTier_id == "0" %}
+            * {{ s.customBDPrice }}
+          {% else %}
+            {{ s.subdTier.bdPrice }}
+          {% endif %}
+        </td>
+      </tr>
+{% endfor %}    </tbody>
+  </table>
+  <strong><i>Prices with an asterix * are custom prices</i></strong>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+{% endblock %}

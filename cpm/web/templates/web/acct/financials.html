@@ -1,0 +1,78 @@
+{% extends "web/base.html" %}
+{% load cpm_compat %}
+{% block content %}
+<table class="field_container">
+  <tr>
+    <td width=300 align=left colspan=3><b>Assets</b></td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/Cash/">Cash</a></td>
+    <td align=right>{{ bal|getkey:"Cash" }}</td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/account-overview/ar/">Accounts Receivable</a></td>
+    <td align=right>{{ bal|getkey:"ar" }}</td>
+  </tr>
+  <tr><td colspan=3><br></td></tr>
+  <tr>
+    <td align=left colspan=3><b>Liabilities</b></td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/VISA/">VISA</a></td>
+    <td align=right>{{ bal|getkey:"VISA" }}</td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/Operating%20Line/">Operating Line</a></td>
+    <td align=right>{{ bal|getkey:"Operating Line" }}</td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/account-overview/ap/">Accounts Payable</a></td>
+    <td align=right>{{ bal|getkey:"ap" }}</td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/GST/">GST</a></td>
+    <td align=right>{{ bal|getkey:"GST" }}</td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/LTD/">Long Term Debt</a></td>
+    <td align=right>{{ bal|getkey:"LTD" }}</td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/WarrantyL/">Warranty Liability</a></td>
+    <td align=right>{{ bal|getkey:"WarrantyL" }}</td>
+  </tr>
+  <tr><td colspan=3><br></td></tr>
+  <tr>
+    <td align=left colspan=3><b>Rev/Exp</b></td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/Revenue/">Revenue</a></td>
+    <td align=right>{{ bal|getkey:"Revenue" }}</td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/Expense/">Expenses</a></td>
+    <td align=right>{{ bal|getkey:"Expense" }}</td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/Warranty/">Warranty Expense</a></td>
+    <td align=right>{{ bal|getkey:"Warranty" }}</td>
+  </tr>
+  <tr class="hh">
+    <td width=15> </td>
+    <td align=left><a href="/accounting/financials/view-account-trans/Shareholder Loan/">Shareholders' Loan</a></td>
+    <td align=right>{{ bal|getkey:"Shareholder Loan" }}</td>
+  </tr>
+  <tr><td colspan=3><br></td></tr>
+</table>
+{% endblock %}

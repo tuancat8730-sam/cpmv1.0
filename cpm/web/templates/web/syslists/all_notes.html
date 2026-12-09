@@ -1,0 +1,60 @@
+{% extends "web/base.html" %}
+{% block content %}
+<h4 id="ressy">All systems, all notes - {{ season }}</h4>
+<br>
+<br>
+<br>
+<table class="field_container dt" width='100%'>
+  <thead>
+    <tr>
+      <th width=250>System</th>
+      <th>SU Notes</th>
+      <th>BD Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for s in ss %}    <tr>
+      <td>
+        <a href="/systems/system-detail/overview/{{ s.systemID }}/">{% include "web/wos/inc_sysname.html" %}</a>
+      </td>
+      <td>
+        <table width='100%'>
+          <tr>
+            <td width=100>SU Perm Off</td>
+            <td align='left'>{{ s.SUInstrPermOffice }}</td>
+          </tr>
+          <tr>
+            <td>SU Perm Client</td>
+            <td align='left'>{{ s.SUInstrPermClient }}</td>
+          </tr>
+          <tr>
+            <td>SU - One Time(s)</td>
+            <td>
+{% for n in s.su_once %}                {{ n.note|default_if_none:"" }}<br>
+{% endfor %}            </td>
+          </tr>
+        </table>
+      </td>
+      <td>
+        <table width='100%'>
+          <tr>
+            <td width=100>BD Perm Off</td>
+            <td align='left'>{{ s.BDInstrPermOffice }}</td>
+          </tr>
+          <tr>
+            <td>BD Perm Client</td>
+            <td align='left'>{{ s.BDInstrPermClient }}</td>
+          </tr>
+          <tr>
+            <td>BD - One Time(s)</td>
+            <td>
+{% for n in s.bd_once %}                {{ n.note|default_if_none:"" }}<br>
+{% endfor %}            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+{% endfor %}  </tbody>
+</table>
+<br>
+{% endblock %}

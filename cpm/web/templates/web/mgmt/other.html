@@ -1,0 +1,65 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/">Staff</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/settings/">Settings</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">Notice Builder</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/email-templates/">Email Templates</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/labour/">Labour</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/positions/">Staff Positions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/vehicles/">Vehicles</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/reports/">Reports</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Inventory</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/other/">Other</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Other</font>
+<br>
+<br>
+<br>
+<br>
+
+<div class="grid_16 alpha omega top-border">
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <font class="div-heading">Estimates that Need Adjustments to Actual</font>
+        <br>
+        <br>
+        This list of Estimates were originally created with the flag that they would need<br>
+        adjusting after the installation was complete. The crew should call in the actual <br>
+        numbers to the office, then the estimate can be updated to reflect the numbers<br>
+        called in. Click on an estimate below to make the necessary adjustments.
+        <br>
+        <br>
+        <table class="dt field_container" style="width:400px">
+          <thead>
+            <tr><th align=left>Estimate</th></tr>
+          </thead>
+          <tbody>
+{% for e in ests %}            <tr onclick="window.location.href='/estimates/residential/{{ e.proposalID }}/'"><td>{{ e.proposalID }} -- {{ e.siteAddress }} ({{ e.estimateDate|date:"Y-m-d" }})</td></tr>
+{% endfor %}
+</tbody>
+          </table>
+          <br>
+          <br>
+
+    </div>
+    <br>
+    <br>
+
+
+</div>
+
+
+
+        
+{% endblock %}

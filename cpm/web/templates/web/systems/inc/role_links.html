@@ -1,0 +1,4 @@
+{% if c %}          <a title="Open this contact's details page for editing." href="/contacts/contact-details/C/{{ c.pk }}/?next=/systems/system-detail/contacts/{{ s.systemID }}/">Edit</a> | 
+      <a title="Change who holds the role of '{{ role }}'." class="change_contact" href="/systems/system-detail/change-contact/{{ c.pk }}/{{ code }}/{{ s.systemID }}/">Change</a><br>
+{% else %}        <a title="Choose someone to hold the role of '{{ role }}'." class="change_contact" href="/systems/system-detail/change-contact/N/{{ code }}/{{ s.systemID }}/">Select Contact</a><br>
+{% endif %}

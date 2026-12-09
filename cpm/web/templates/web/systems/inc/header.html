@@ -1,0 +1,27 @@
+<div class="grid_16 alpha omega">
+  <br>
+  <table width=100%>
+    <tr>
+      <td align=left>
+        <font class="page-title">
+          {{ tab_title }}
+        </font>
+        <br>
+        <a href="/work-orders/create-wo/R/{{ s.systemID }}/?next=/systems/system-detail/overview/{{ s.systemID }}/">Create Service Call</a>
+        <br>
+        <br>
+        <br>
+      </td>
+      <td align=right>
+        <font class="page-title" style="color:grey;">
+          {% if s.isRessy %}{{ s.billingContact.lastName|default_if_none:"" }} - {{ s.systemAddress|default_if_none:"" }}{% else %}{{ s.landDescription|default_if_none:"" }} - {{ s.systemAddress|default_if_none:"" }}{% endif %}
+        </font>
+        <br>
+        <br>
+        <br>
+        <br>
+      </td>
+    </tr>
+  </table>
+</div>
+<div class="clear"></div>

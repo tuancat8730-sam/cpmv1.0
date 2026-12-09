@@ -1,0 +1,30 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/subnav/systems.html" %}
+<tr>
+  <td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/controllers/new/?=next/systems/controllers/">Add New Controller</a>
+    </ul>	
+  </td>	
+</tr>
+{% endblock %}
+{% block content %}
+<font class="page-title">Controllers</font><br>
+<br>
+<br>
+<br>
+<br>
+<table class="field_container dt full-border" style="width:100%">
+  <thead>
+    <tr><th align=left width=200>Controller</th><th>On Instructions</th><th>Off Instructions</th><th align=center width=75>Options</th></tr>
+  </thead>
+  <tbody>
+{% for c in cs %}  <tr class="hh tr_{% cycle 'even' 'odd' %}"  onclick="window.location.href='/systems/controller-details/{{ c.id }}/?=next/systems/controllers/'">
+    <td>{{ c.controllerType }}</td>
+    <td>{{ c.onInstructions|default_if_none:"" }}</td>
+    <td>{{ c.offInstructions|default_if_none:"" }}</td>
+    <td align=center><a href="/systems/controller-details/{{ c.id }}/?=next/systems/controllers/">Edit</a></td>
+  </tr>
+{% endfor %}  </tbody>
+</table>
+{% endblock %}

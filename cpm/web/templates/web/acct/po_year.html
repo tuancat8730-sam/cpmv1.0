@@ -1,0 +1,123 @@
+{% extends "web/base.html" %}
+{% load cpm_compat %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/unpaid-invoices/">Invoices</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/">POs</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">PO Budget</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/">Financials</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statements/">Statements</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/transfer-funds/">Transfer Funds</a></li>
+<!-- <a href="/accounting/financials/get-rev-stats/">Stats</a href> -->
+    </ul>
+</td></tr>
+
+<!-- 
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/enter-new-po/">Create Unbudgeted PO</a href></li>
+    </ul>
+</td></tr>
+-->
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<h2>POs for Year: <font style="color:red;">{{ year }}</font></h2>
+<b><a href="/accounting/po/">Current POs</a></b><br>
+<b><a href="/accounting/po/{{ year|add:"-1" }}/">See {{ year|add:"-1" }} POs</a></b><br>
+<b><a href="/accounting/po/{{ year|add:"1" }}/">See {{ year|add:"1" }} POs</a></b><br>
+<hr>
+<br>
+
+<h4>Open POs</h4>
+<table class="field_container dt" id="pos" width=100%>
+  <thead>
+  <tr>
+    <th width=100 align=left>Division</th>
+    <th width=150 align=left>Main Category</th>
+    <th width=150 align=left>Sub Cat</th>
+    <th width=150 align=left>Sub Sub Cat</th>
+    <th width=100 align=right>Budget &nbsp&nbsp&nbsp&nbsp</th>
+    <th width=100 align=right>Actual &nbsp&nbsp&nbsp&nbsp</th>
+    <th width=150 align=center>Budget Notes</th>
+    <th width=175>Options</th>
+  </tr>
+  </thead>
+
+  <tbody>
+{% for p in open_pos %}
+  <tr class="hh">
+    <td>{{ p.div }}</td>
+    <td>{{ p.c1 }}</td>
+    <td>{{ p.c2 }}</td>
+    <td>{{ p.c3 }}</td>
+    <td align=right>{{ p.budgetAmount }}</td>
+    <td align=right>{{ p.amt }}</td>
+    <td align=center title="{{ p.notes }}">{{ p.notes|truncatewords:4 }}</td>
+    <td align=center>
+      <a href="/accounting/po/view-po/{{ p.id }}/">Details</a> | 
+	<a href="/accounting/po/enter-po/{{ p.id }}/">Use PO</a>
+    </td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+
+<br><br>
+
+
+<h4>Closed POs</h4>
+<table class="field_container dt" id="pos" width=100%>
+  <thead>
+  <tr>
+    <th width=100 align=left>Division</th>
+    <th width=150 align=left>Main Category</th>
+    <th width=150 align=left>Sub Cat</th>
+    <th width=150 align=left>Sub Sub Cat</th>
+    <th width=100 align=right>Budget &nbsp&nbsp&nbsp&nbsp</th>
+    <th width=100 align=right>Actual &nbsp&nbsp&nbsp&nbsp</th>
+    <th width=150 align=center>Budget Notes</th>
+    <th width=150 align=center>Usage Notes</th>
+    <th width=150 align=center>Date Used</th>
+    <th width=175>Options</th>
+  </tr>
+  </thead>
+
+  <tbody>
+{% for p in closed_pos %}
+      <tr class="hh {% cycle 'tr_even' 'tr_odd' %}"  onclick="window.location.href='/accounting/po/view-po/{{ p.id }}/?=next/accounting/po/{{ year }}/'">
+    <td>{{ p.div }}</td>
+    <td>{{ p.c1 }}</td>
+    <td>{{ p.c2 }}</td>
+    <td>{{ p.c3 }}</td>
+    <td align=right>{{ p.budgetAmount }}</td>
+    <td align=right>{{ p.amt }}</td>
+    <td align=center title="{{ p.notes }}">{{ p.notes|truncatewords:4 }}</td>
+    <td align=center title="{{ p.usageNotes }}">{{ p.usageNotes|truncatewords:4 }}</td>
+    <td align=center>{{ p.transDate }}</td>
+    <td align=center>
+      <a href="/accounting/po/view-po/{{ p.id }}/">Details</a> | 
+	  Closed
+	{% if p.commitTrans == 'N' %}| <a href="/accounting/po/approve-po/{{ p.id }}/">Approve</a>{% endif %}
+    </td>
+  </tr>
+{% endfor %}
+</tbody>
+</table>
+
+
+
+
+
+
+        
+{% endblock %}

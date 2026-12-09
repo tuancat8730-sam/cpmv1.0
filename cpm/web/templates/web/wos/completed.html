@@ -1,0 +1,54 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/service/">Service</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/installs/">Installs</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/follow-ups/">Follow Ups</a href></li>
+      
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/work-orders/">Startups</a href></li>
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/blowdowns/work-orders/">Blowdowns</a href></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/ready-for-invoice/">Ready for Office to Complete</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/need-pos/">WOs Needing PO</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/completed-wos/">Completed WOs</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/archived/">Archived WOs</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+<font class="page-title">{{ title }}</font><br>
+<br>
+<br>
+<br>
+<br>
+<div class="grid_16 alpha omega top-border">
+<br>
+<table id="wo_list" style="width:100%" class="field_container dt full-border">
+  <thead>
+    <tr>
+      <th align=left>Type</th>
+      <th align=left>WOID</th>
+      <th align=left>System</th>
+{% if full %}      <th align=left>Issue</th>
+      <th align=center>Date Created</th>
+      <th align=center>Date Completed</th>
+{% endif %}    </tr>
+  </thead>
+  <tbody>
+{% for w in wos %}{% with s=w.systemID %}    <tr onclick="window.location.href='/work-orders/view-details/{{ w.woID }}/'">
+      <td width=75>{{ w.type_label }}</td>
+      <td width=100> {{ w.woID }} </td>
+{% if full %}      <td width=300> {% include "web/wos/inc_sysname.html" %} </td>
+      <td> {{ w.problemDescription }} </td>
+      <td width=100 align=center> {{ w.dateWOCreated|date:"N j, Y" }} </td>
+      <td width=100 align=center> {{ w.dateCompleted|date:"N j, Y"|default:"None" }} </td>
+{% else %}      <td> {% include "web/wos/inc_sysname.html" %} </td>
+{% endif %}    </tr>
+{% endwith %}{% endfor %}  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Products</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/product-details/N/">Add New Product</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/other-items/">Other Estimate Items</a href></li>
+
+    </ul>
+</td></tr>
+
+
+
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/other-items/new/">Add New Other Item</a></li>
+    </ul>
+</td>
+</tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+<h4>Other Items</h4>
+
+<table class="field_container dt">
+  <thead>
+    <tr>
+      <th width=150 align=left>Item</th>
+      <th width=100>Options</th>
+    </tr>
+  </thead>
+
+  <tbody>
+  
+  <tr class="hh tr_even"  onclick="window.location.href='/management/inventory/other-item-details/1/'">
+    <td align=left>Trenching</td>
+    <td align=center>
+      <a href="/management/inventory/other-item-details/1/">Edit</a>
+    </td>
+  </tr>
+  
+  <tr class="hh tr_odd"  onclick="window.location.href='/management/inventory/other-item-details/2/'">
+    <td align=left>Directional Drilling</td>
+    <td align=center>
+      <a href="/management/inventory/other-item-details/2/">Edit</a>
+    </td>
+  </tr>
+  
+  <tr class="hh tr_even"  onclick="window.location.href='/management/inventory/other-item-details/3/'">
+    <td align=left>Mechanical Work</td>
+    <td align=center>
+      <a href="/management/inventory/other-item-details/3/">Edit</a>
+    </td>
+  </tr>
+  
+  <tr class="hh tr_odd"  onclick="window.location.href='/management/inventory/other-item-details/4/'">
+    <td align=left>Anything else not covered by MIL</td>
+    <td align=center>
+      <a href="/management/inventory/other-item-details/4/">Edit</a>
+    </td>
+  </tr>
+  
+  <tr class="hh tr_even"  onclick="window.location.href='/management/inventory/other-item-details/5/'">
+    <td align=left>Coring</td>
+    <td align=center>
+      <a href="/management/inventory/other-item-details/5/">Edit</a>
+    </td>
+  </tr>
+  
+  <tr class="hh tr_odd"  onclick="window.location.href='/management/inventory/other-item-details/6/'">
+    <td align=left>Our own Equipment</td>
+    <td align=center>
+      <a href="/management/inventory/other-item-details/6/">Edit</a>
+    </td>
+  </tr>
+  
+  <tr class="hh tr_even"  onclick="window.location.href='/management/inventory/other-item-details/7/'">
+    <td align=left>Accomodations and Food</td>
+    <td align=center>
+      <a href="/management/inventory/other-item-details/7/">Edit</a>
+    </td>
+  </tr>
+  
+  <tr class="hh tr_odd"  onclick="window.location.href='/management/inventory/other-item-details/8/'">
+    <td align=left>Kilometers</td>
+    <td align=center>
+      <a href="/management/inventory/other-item-details/8/">Edit</a>
+    </td>
+  </tr>
+  
+  </tbody>
+</table>
+
+
+
+
+
+        
+{% endblock %}

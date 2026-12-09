@@ -1,0 +1,17 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/subnav/systems.html" %}
+<p style="margin: 0px 0px 0px 20px;">
+<a href="/systems/trades/new/?=next/systems/trades/">Add New Trade</a>
+</p>
+<hr>
+{% endblock %}
+{% block content %}
+<h4>Trades</h4>
+<table class="field_container">
+  <tr><th align=left width=125>Trade</th><th align=center width=75>Option</th></tr>
+{% for t in ts %}  <tr class="hh tr_{% cycle 'even' 'odd' %}" onclick="window.location.href='/systems/trade-details/{{ t.id }}/?=next/systems/trades/'">
+    <td align=left>{{ t.tradeDescription }}</td>
+    <td align=center><a href="/systems/trade-details/{{ t.id }}/?=next/systems/trades/">Edit</a></td>
+  </tr>
+{% endfor %}</table>
+{% endblock %}

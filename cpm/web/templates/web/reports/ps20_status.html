@@ -1,0 +1,26 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">PS20 Status</font><br>
+<br>
+<br>
+<br>
+<br>
+<div class="grid_16 alpha omega">
+  <table style="width:100%" class="field_container dt full-border">
+    <thead>
+      <tr>
+        <th align=left>System</th>
+        <th align=center width=200>Type</th>
+        <th with=200>PS20?</th>
+      </tr>
+    </thead>
+    <tbody>
+{% for s in ss %}    <tr>
+        <td>{{ s.label }}</td>
+          <td align=center>{% if s.isRessy %}Residential{% else %}Commercial{% endif %}</td>
+        <td align=center>{% if s.isRessy %}True{% else %}{{ s.postSeptBD }}{% endif %}</td>
+      </tr>
+{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

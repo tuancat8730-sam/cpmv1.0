@@ -1,0 +1,66 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/">Staff</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/settings/">Settings</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">Notice Builder</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/email-templates/">Email Templates</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/labour/">Labour</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/positions/">Staff Positions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/vehicles/">Vehicles</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/reports/">Reports</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Inventory</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/other/">Other</a href></li>
+    </ul>
+</td></tr>
+
+<!-- no nav here -->
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Edit Vehicle Details</font>
+<br>
+<br>
+<br>
+<br>
+
+<font class="section-heading">{{ obj.name }}</font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_6">
+    <br>
+    <form action="" method="POST">
+      <div style='display:none'>{% csrf_token %}</div>
+
+      <table class="field_container">
+
+        
+        <tr>
+          <td><label for="id_name">Vehicle</label>:</td>
+          <td>{% w14 obj 'name' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr><td colspan=3><br><br></td></tr>
+
+
+        <tr>
+          <td align=right><input type="submit" value="Save"></td>
+          <td align=left><input type="button" value="Cancel" onclick="window.location.href='/management/vehicles'"></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+        
+{% endblock %}

@@ -1,0 +1,405 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/service/">Service</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/installs/">Installs</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/follow-ups/">Follow Ups</a href></li>
+      
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/work-orders/">Startups</a href></li>
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/blowdowns/work-orders/">Blowdowns</a href></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/ready-for-invoice/">Ready for Office to Complete</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/need-pos/">WOs Needing PO</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/completed-wos/">Completed WOs</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/archived/">Archived WOs</a href></li>
+    </ul>
+</td></tr>
+
+
+  <tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/staging-area/">Staging</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/staging-area/all/">All Locations</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/work-orders/">SU WOs</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/stats/">Stats</a></li>
+    </ul>
+</td></tr>
+
+
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<span id="dont-show-navigate-msg" style="visibility:hidden">true</span>
+<span id="subd" style="visibility:hidden">U</span>
+
+<div id="legend" style="overflow:scroll">
+  <br>
+  <table class="field_container dt">
+    <thead>
+      <th>Abreviation</th><th>Meaning</th>
+    </thead>
+
+    <tbody>
+    <tr><td>NSB </td><td>NoWorkRequired/SU Auth/BD Auth --- ALL unchecked</td></tr>
+    <tr><td>SM/E </td><td> Snail Mail & Email conflict</td></tr>
+    <tr><td>I </td><td> Install not complete</td></tr>
+    <tr><td>NHO </td><td> New Homeowner</td></tr>
+    <tr><td>SA </td><td> Site Address Missing</td></tr>
+    <tr><td>SPC </td><td>  Postal Code Missing</td></tr>
+    <tr><td>SC </td><td> Site City Missing</td></tr>
+    <tr><td>SP </td><td> Site Province Missing</td></tr>
+    <tr><td>RN </td><td> Route Number Missing</td></tr>
+    <tr><td>AB </td><td> Asbuilt Missing</td></tr>
+    <tr><td>ID </td><td> Install Date Missing</td></tr>
+    <tr><td>ZK </td><td> Number of Zones not entered</td></tr>
+    <tr><td>CT </td><td> Controller Type not selected</td></tr>
+    <tr><td>CL </td><td> Controller Location not entered</td></tr>
+    <tr><td>SL </td><td> Shutoff Location not entered</td></tr>
+    <tr><td>SUT </td><td> Startup Time not selected/entered (for custom tiers)</td></tr>
+    <tr><td>SUP </td><td> Startup price not selected/entered (for custom tiers)</td></tr>
+    <tr><td>BDT </td><td> Blowdown Time not selected/entered (for custom tiers)</td></tr>
+    <tr><td>BDP </td><td> Blowdown price not select/entered (for custom tiers)</td></tr>
+    <tr><td>LD </td><td> Land description not entered (commercial only)</td></tr>
+    <tr><td>BN </td><td> Billing Name missing for billing contact</td></tr>
+    <tr><td>BA </td><td> Billing Address missing for billing contact</td></tr>
+    <tr><td>BC </td><td> Billing City missing for billing contact</td></tr>
+    <tr><td>BP </td><td> Billing Province missing for billing contact</td></tr>
+    <tr><td>BPC </td><td> Billing Postal Code missing for billing contact</td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- <a href="/management/show-query/33/True/">Here</a> -->
+
+<div class="alpha omega grid_16">
+  <div class="alpha grid_8">
+    <font class="page-title">Startups Staging Area</font><br>
+    <br>
+    <table width=100%>
+      <tr>
+        <td width=170>
+          <select id="location-selector">
+            [&lt;SUBD_Location: Cancelled/Declined&gt;, &lt;SUBD_Location: Staging&gt;, &lt;SUBD_Location: Snail Mail&gt;, &lt;SUBD_Location: 1st Email&gt;, &lt;SUBD_Location: 2nd Email&gt;, &lt;SUBD_Location: 3rd Email&gt;, &lt;SUBD_Location: Ready for WO&gt;]
+            
+              
+                <option value=1>Cancelled/Declined</option>
+              
+            
+              
+                <option value=2>Staging</option>
+              
+            
+              
+                <option value=3>Snail Mail</option>
+              
+            
+              
+                <option value=4>1st Email</option>
+              
+            
+              
+                <option value=5>2nd Email</option>
+              
+            
+              
+                <option value=6>3rd Email</option>
+              
+            
+              
+                <option value=7>Ready for WO</option>
+              
+            
+          </select>
+        </td>
+        <td>
+          <div id="progressbar"></div>
+          <font style="font-size: 14px; color:red"><b>
+          
+            Email Settings are set to 'LIVE' - any email notices <b>will go to clients!</b><br><br>
+            Has the customer service email password changed and, if so, has that been updated in the CPM?
+          
+      </b></font>
+        </td>
+      </tr>
+    </table>
+    <font id="locID"></font>
+    <center><p id="loading"></p></center>
+    <font class="section-heading" id="page-title"></font><br><br>
+    <span id="staging-note"></span>
+  </div>
+  <div class="omega grid_4">
+  <!-- 
+    <table class="field_countainer" style="border-collapse: collapse; float: right;">
+      <tr><td class="staging-count" colspan=2>Notices for This Location</td></tr>
+      <tr><td class="staging-line" colspan=2></td></tr>
+      <tr><td class="staging-count">Total Notices for This Section:</td><td class="staging-totals" id="notices-tot"></td></tr>
+    </table>
+  -->
+  <br>
+  </div>
+  <div class="omega grid_4">
+    <table class="field_countainer" style="border-collapse: collapse; float: right;">
+      <tr><td class="staging-count">Cancelled:</td><td class="staging-totals" id="1"></td></tr>
+      <tr><td class="staging-count">Staging:</td><td class="staging-totals" id="2"></td></tr>
+      <tr><td class="staging-count">Snail Mail:</td><td class="staging-totals" id="3"></td></tr>
+      <tr><td class="staging-count">1st Email:</td><td class="staging-totals" id="4"></td></tr>
+      <tr><td class="staging-count">2nd Email:</td><td class="staging-totals" id="5"></td></tr>
+      <tr><td class="staging-count">3rd Email:</td><td class="staging-totals" id="6"></td></tr>
+      <tr><td class="staging-count">Ready for WO:</td><td class="staging-totals" id="7"></td></tr>
+      <tr><td class="staging-line" colspan=2></td></tr>
+      <tr><td class="staging-count">Total Still processing:</td><td class="staging-totals" id="proc-count"></td></tr>
+      <tr><td class="staging-count">WO Generated:</td><td class="staging-totals" id="8"></td></tr>
+      <tr><td class="staging-count">Lost Systems:</td><td class="staging-totals" id="lost"></td></tr>
+      <tr><td class="staging-line" colspan=2></td></tr>
+      <tr><td class="staging-count">Total Systems in CPM:</td><td class="staging-totals" id="9"></td></tr>
+      <tr><td class="staging-count" colspan=2 align=center id="save-lost-systems"></td></tr>
+    </table>
+  </div>
+  <div class="clear"></div>
+  <br><br>
+</div>
+
+<div class="grid_16 alpha omega">
+  <div class="grid_6 alpha">
+    <font class="section-heading" id="location-link"></font>
+  </div>
+  <div class="grid_10 omega" style="text-align:right;">
+    <a href="#" id="show-legend">Conflict Legend</a>
+  </div>
+  <div class="clear"></div>
+</div>
+<div class="grid_16 alpha omega top-border">
+  <table id="slist-table" class="field_container staging-main-table" style="width:100%">
+    <thead>
+      <tr><th align=left>System</th><th>Conflicts</th><th width=75>Timeline</td><th width=310>Options</th></tr>
+    </thead>
+    <tbody id="slist-table-body">
+    </tbody>
+  </table>
+</div>
+
+
+
+<script>
+$(document).ready(function() {
+
+  var target = document.getElementById('progressbar');
+  var spinner = new Spinner().spin();
+  var subd = $("#subd").text();
+  target.appendChild(spinner.el);
+  $("#progressbar").hide();
+
+
+
+
+  $("#legend").dialog({
+    title: "Staging Area Legend",
+    autoOpen: false,
+    width: 450,
+  });
+  $("#show-legend").click(function(){
+    $("#legend").dialog("open");
+  });
+
+
+  // Set the initial page to be option 2 - Staging Area
+  $("#location-selector").val('2');
+
+  // Set the main, bold, title to be whatever is selected.
+  // Makes it a bit easier to know which area you're in
+  var pt = $("#location-selector option:selected").text();
+  $("#page-title").text(pt);
+
+  // Add the red note for the staging area
+  var p = $('<p id=staging-note" style="color:red"><b><u>NOTE:</u></b> Once the staging area is initiated, all these systems <i>will</i> go forward to the notices section, even after resolving any issues.<br>Specifically, if a system becomes "No Work Required" don\'t forget to cancel the <i>current</i> year\'s work order!</p><br><br>Also if we find out who a new homeowner is, don\'t forget to skip notices as we will have likely already told them what to do');
+  $("#staging-note").html(p);
+  
+
+  $("#location-selector").change(function() {
+    // First we empty the table
+    $("#slist-table-body").empty();
+
+    $("#progressbar").show();
+
+    var pt = $("#location-selector option:selected").text();
+    $("#page-title").text(pt);
+
+    if ($("#location-selector").val() != '2'){
+      $("#show-legend").hide();
+      $("#staging-note").html("<br><br><br><br>");
+    }
+    else {
+      $("#show-legend").show();
+      // p is defined a few lines up
+      $("#staging-note").html(p);
+    }
+    load_rows();
+    load_location_link();
+    update_count_nums(subd);
+  });
+
+  load_notice_rows();
+  load_location_link();
+  load_rows();
+  update_count_nums(subd);
+});
+
+
+
+function load_notice_rows() {
+
+  var locID = $("#location-selector").val();
+  locID = parseInt(locID);
+
+
+}
+
+
+function save_the_lost(qty, subd) {
+  if (qty != '0') {
+    var a = "<center><a href='/work-orders/save-lost-systems/" + subd + "/'>Save Lost Systems!</a></center>";
+    $("#save-lost-systems").html(a);
+  }
+  else {
+    $("#save-lost-systems").html("<center>No Lost Systems</center>");
+  }
+}
+
+
+// Loads the link to be displayed, depending on the area of the staging area
+// Cancel gets nothing, staging gets the "Update", the rest get "Send Notices"
+function load_location_link() {
+
+  var subd = $("#subd").text();
+
+  $("#location-link").text("");
+  var locID = $("#location-selector").val();
+
+  if(locID == '1') {
+    $("#location-link").html("<br>");
+  }
+  else if(locID == '2') {
+    $("#progressbar").show();
+    if ($("#subd").text() == 'U') {
+      $("#location-link").html('<a id="update-list" href="/work-orders/startups/update-su-list/U/">Update Staging List/Add New Systems</a>');
+    }
+    else {
+      $("#location-link").html('<a id="update-list" href="/work-orders/blowdowns/update-bd-list/U/">Update Staging List/Add New Systems</a>');
+    }
+  }
+  // Snail mail are handled differently than email notices
+  else if(locID == '3'){
+    $("#location-link").html('<a href="/work-orders/send-notices/' + locID + '/' + subd + '/?next=/work-orders/startups/staging-area/">Send Notices</a>');
+  }
+  // 7 is Ready for WO
+  else if(locID != '7'){
+    // $("#location-link").html('<a href="/work-orders/send-notices/' + locID + '/?next=/work-orders/startups/staging-area/">Send Notices</a>');
+    $("#location-link").html('<a href="#" onclick="send_notices(' + locID + ',\'' + subd + '\')">Send Notices</a>');
+  }
+  else if (locID == '7'){
+    var a = '<a href="#" onclick="gen_all_wo(' + locID + ',\'' + subd + '\')">Generate All WOs</a>';
+    $("#location-link").html(a);
+    //$("location-link").html('<a href="#" onclick="s_gen_all_wo(' + locID + ',' + subd + ')">Generate All WOs</a>');
+  }
+  else {
+    $("#location-link").html("<br>");
+  }
+
+}
+
+
+function replace_aps(str) {
+  var arr = str.split("");
+  var new_str = "";
+  $.each(arr, function(index, value) {
+      //console.log("processing: -->" + value + "<--");
+    if (value == '\'') {
+      //console.log("we got an apostrophe!");
+      value = '';
+      //console.log("now the value is -->" + value + "<--");
+    }
+    new_str += value;
+  });
+  return new_str
+}
+
+
+// Loads the main table will all the SUBD_Tracker items, based on what
+// is chosen in the 'Location Selector' dropdown
+function load_rows() {
+
+
+  var locID = $("#location-selector").val();
+  locID = parseInt(locID);
+  var subd = $("#subd").text();
+
+  $.get("/work-orders/startups/staging-area/get-location-systems/", { locID: locID, sb:subd }, function(json) {
+    $("#progressbar").show();
+    $.each(json, function(key) {
+      sys_name = replace_aps(json[key].sys);
+      $("#progressbar").show();
+      conflicts = ""
+
+
+      var a = "";
+      a += "<a href='/work-orders/subd-tracker/details/" + json[key].pk + "/'>Details</a> | ";
+
+      if(locID == 1) {
+        // cancelled
+        a += "<a href='#' onclick='un_cancel_subd(\"" + sys_name + "\"," + json[key].pk + ",\"" + subd + "\")'>UN-Cancel (Needs SU/BD done this year only)</a>";
+      }
+      if (locID == 2) {
+        conflicts = json[key].conflicts;
+      }
+      else {
+        conflicts = "";
+      }
+      if(locID == 2 && conflicts == "NSB | "){
+        // Staging -- adding the all powerful "Skip Errors - go straight to Ready for WO" button
+        a += "<a href='#' onclick='skip_errors(\"" + sys_name + "\"," + json[key].pk + ",\"" + subd + "\")'>Ignore Errors This Year Only</a> | ";
+      }
+      if (locID == 2 || locID == 3 || locID == 4 || locID == 5 || locID == 6 || locID == 7){
+        // staging area
+        a += "<a href='#' onclick='cancel_subd(\"" + sys_name + "\"," + json[key].pk + ",\"" + subd + "\")'>Cancel This Year Only</a>";
+      }
+      if (locID == 3 || locID == 4 || locID == 5 || locID == 6) {
+        a += " | <a href='#' onclick='skip_notices(\"" + sys_name+ "\"," + json[key].pk + ",\"" + subd + "\")'>Skip Notices</a>";
+      }
+      if (locID == 7) {
+        if(subd == 'U') {
+          console.log("SUBD: " + subd);
+          console.log("inside the SU side to call WO")
+          a += " | <a href='#' onclick='gen_wo(\"" + sys_name+ "\"," + json[key].pk + ",\"" + subd + "\")'>Generate WO</a>";
+        }
+        else {
+          console.log("SUBD: " + subd);
+          console.log("inside the BD side to call WO")
+          a += " | <a href='#' onclick='gen_bd(\"" + sys_name+ "\"," + json[key].pk + ",\"" + subd + "\")'>Generate WO</a>";
+        }
+      }
+      var ignoreErrors = ""
+      console.log(json[key])
+      if (json[key].errorsIgnored == true) {
+        ignoreErrors = "<font style='color:red'>ERRORS SKIPPED</font>"
+      }
+      var rData = "<tr class='hh' id='" + json[key].pk + "'><td>" + json[key].sys + "</td><td width='250'>" + conflicts + " " + ignoreErrors + "</td><td align=center width=60>" + json[key].timeline + "</td><td align=center width=170>" + a + "</td></tr>";
+      $("#slist-table-body").append(rData);
+    });
+    $("#progressbar").hide();
+  })
+}
+
+</script>
+
+
+
+
+        
+{% endblock %}

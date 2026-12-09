@@ -1,0 +1,82 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+               
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Route Mapper</font>
+
+    <div class="grid_16 alpha omega bottom-border">
+        <br>
+        <br>
+        <br>
+        <div class="grid_5">
+            Plots a specific route group on Google Maps<br><br>
+	    Note: if you see some markers being dropped south of Nigeria (seriously) then 
+	    that system hasn't had its longitude and latitude set yet. <br>
+	    <br>
+	    <br>
+	    <br>
+          <table class="field_container" width=100%>
+            <tr><td>Pick a Route Group:</td>
+            <td align=right>
+            <select id="selected-route-group">
+                <option value="A">Route Group A</option>
+                <option value="B">Route Group B</option>
+                <option value="C">Route Group C</option>
+                <option value="D">Route Group D</option>
+                <option value="E">Route Group E</option>
+                <option value="F">Route Group F</option>
+                <option value="G">Route Group G</option>
+                <option value="H">Route Group H</option>
+                <option value="I">Route Group I</option>
+                <option value="J">Route Group J</option>
+                <option value="K">Route Group K</option>
+                <option value="L">Route Group L</option>
+                <option value="M">Route Group M</option>
+                <option value="N">Route Group N</option>
+                <option value="O">Route Group O</option>
+                <option value="P">Route Group P</option>
+                <option value="Q">Route Group Q</option>
+                <option value="R">Route Group R</option>
+                <option value="S">Route Group S</option>
+                <option value="T">Route Group T</option>
+                <option value="U">Route Group U</option>
+                <option value="V">Route Group V</option>
+                <option value="W">Route Group W</option>
+                <option value="X">Route Group X</option>
+                <option value="Y">Route Group Y</option>
+                <option value="Z">Route Group Z</option>
+                <option value="0">All Routes</option>
+            </select>
+            
+            </td></tr>
+            <tr><td colspan=2 align=center><br><button style="width:100%" id="map-route">Open Google Map</button></td></tr>
+          </table>
+          <br><br>
+        </div>
+        <br>
+        <br>
+        <br>
+    </div>
+
+<script>
+$(document).ready(function() {
+    $("#map-route").click(function() {
+      var rg = $("#selected-route-group").val();
+      window.location = ("/management/reports/route-mapper/" + rg + "/");
+    });
+  });
+  
+
+</script>
+
+
+
+
+
+        
+{% endblock %}

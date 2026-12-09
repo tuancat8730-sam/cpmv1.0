@@ -1,0 +1,35 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">Startup/Blowdown Authorization Report</font>
+<br>
+<br>
+<br>
+  <br>
+<div class="alpha omega grid_16 top-border">
+  <br>
+  <table class="dt" width=100%>
+    <thead>
+      <th>System</th>
+      <th>Ressy/Comm</th>
+      <th>Assigned Controller</th>
+      <th>Controller Location</th>
+      <th>Shutoff Location</th>
+    </thead>
+    <tbody>
+{% for s in ss %}    <tr>
+        <td>{{ s.label }}</td>
+        <td>
+          {% if s.isRessy %}Ressy{% else %}Comm{% endif %}
+        </td>
+        <td>{{ s.ct_label }}</td>
+        <td>{{ s.controllerLocation }}</td>
+        <td>{{ s.shutoffLocation }}</td>
+      </tr>
+{% endfor %}</tbody>
+  </table>
+  <br>
+  <br>
+  <br>
+  <br>
+</div>
+{% endblock %}

@@ -1,0 +1,168 @@
+{% verbatim %}<html>
+  <head>
+    <link type="text/css" href="/static_media/css/css_style.css" rel="Stylesheet" />
+  </head>
+  <title>CPM Change Log</title>
+<body>
+<br>
+<br>
+<br>
+<center>
+  <h2>CPM Change Log</h2>
+    <table width=700 class="field_container" cellpadding=10>
+      <tr>
+	<td>
+	  <br>
+	  This page outlines what changes have taken place within the CPM with the latest update.
+	  The updates are listed from most recent to oldest. Within each update I have listed important changes first
+	  (which you should <u><b>take a moment to read</b></u>) and all other not so import changes listed second.
+	  <br>
+	  <br>
+	  When you are done, you can head on over to the <a href="/systems/">CPM</a>.<br>
+	  <br>
+	  <br>
+	  Happy reading!<br>
+	  
+	  
+	<br><br><br><hr><br><br>
+	<b>Version: Alpha 1.0</b><br>
+	Date: Nov 19,2013<br>
+	<br>
+	<i>Note:
+	This changelog was somewhat abandonded as the changes made to the CPM were so frequent and, sometimes, minimal that maintaining this changelog 
+	required time that was not available. However, now that we are past the first season of true use, I am reviving this changelog and plan to 
+	keep it as current as possible. The changes note from here on out will only document what is being changed from here on out, not all the 
+	changes that have occurred since 0.75. As such, there will be gaps :) </i><br>
+	<br>
+	<br>
+	<i>Changes made...</i>
+	<ul>
+		<li>On the "WO History" page of a system, any work order that is archived is now flagged with a red "Archived" flag. This makes
+		it far easier to see which WOs for a given system are actually open/close/archived.</li>
+		<li>For the schedule, only work orders that are NOT archived will be shown.</li> 
+		<li>Brought back this change log, restarted the numbering at Alpha 1.0. I'm going with Alpha since we've done the first season 
+		of fully using the system (sorta). So, betta testing is done, now into the Alpha stage. Hopefully beginning the 2014 season
+		we will be out of Alpha and into version 2.0</li>
+ 		<li>Confirmed that checking the box at the end of an estimate "Adjust Numbers?" that a big red note shows up on the invoice
+                which informs the user that the invoice cannot be sent until the crew calls in the install numbers to confirm pricing.</li>
+
+	</ul>
+
+
+	  <br>
+	<br>
+	  <br>
+	  <hr>
+	  <br>
+	  <b>Version: 0.75</b><br>
+	  Date???<br>
+	  <br>
+	  <i>Important Changes:</i>
+	  <ul>
+	    <li>
+	      SU/BD Tier system now implemented. Each system has a dropdown in the "details" section from which you can choose
+	      a tier. Each tier has a SU Price, BD Price, SU Time on Site, and a BD Time one Site.
+	    </li>
+	    <li>
+	      Estimates can now be "unsold". When you click "Un-Sell" it will delete the sytem, all work orders for that system
+	      and the install invoice. Be careful when using this!
+	    </li>
+	    <li>
+	      Each system has a new "Has Charged Line?" flag in the 'Details' section. This will be used by the CPM for SUs & BDs as far
+	      as the instructions given to the workers. When the flag is checked, additional instructions will be added to the WO to check 
+	      the charged line. 
+	    </li>
+	    <li>
+	      Invoices that have $10 or less remaining as outstanding will no longer show up in "Outstanding Invoices" section. The outstanding amount will
+	      still actually be in accounts receivable and be included in the balance of the AR account (in the "Financials" section). 
+	    </li>
+	    <li>
+	      Changed how POs work. Now, when someone uses a PO, whatever amount is left <i>unsued</i> in that pool 
+	      is set up as a new budget line item.
+	    </li>
+	    <li>
+	      Added a "notes" section to a schedule item. When you schedule a WO, you have the option (not required) 
+	      to add some notes. These notes will show up within the popup bubble that appears when you click on the
+	      scheduled item within the schedule (ei: not just hovering your mouse over it, you have to click it).
+	    </li>
+	    <li>
+	      The terms on the invoice for installs will now read "Immediately" instead of "Net 30".
+	    </li>
+	    <li>
+	      All Work Orders now have a "Scheduling Considerations" notes field. When creating a work order, you can fill in some info into
+	      this field so that when you are scheduling the WO, you will remember these considerations. This field may also be used when an 
+	      estimate is sold and there are scheduling considerations for the install (see next note). 
+	    </li>
+	    <li>
+	      Estimates have a couple of new 'notes' fields. For commercial estimates there is a new (optional) "Scheduling Notes" field. Any information
+	      entered into this field will be automatically added to the "Scheduling Considerations" field (mentioned above) of the install WO.
+	      Residential estimates also have the Scheduling Notes field, but also have a "Mechanical Notes" field. Any information entered
+	      into this field will be automatically included in the "Notes to Crew" field of the mechanical work order which will be seen by 
+	      whoever completes the mechanical work order. 
+	    </li>
+	  </ul>
+	  <i>Other changes...</i>
+	  <ul>
+	    <li>
+	      Changed how the scheduling inputs look and feel. There are now only two inputs: "From" and "To". In each input you can select the date and the time.
+	      Also, when you are scheduling an install, you only have 1/4 day time choices (8, 10, 12, 2, 5) and with everything else, you only have 15 minute increment
+	      choices.
+	    </li>
+	    <li>
+	      An invoice can be adjusted even after being sent to the customer. Simply click the "add adjustment" link in the top navigation (3rd row)
+	    </li>
+	    <li>
+	      An invoice can be re-sent to the customer even if it has already been sent.
+	    </li>
+	    <li>
+	      When receiving a payment for an invoice, you can now select the date the payment was received, with the current date being the default.
+	    </li>
+	    <li>
+	      Added the ability to change your password. Right beside the "logout" link, there is a new link to change your password. 
+	    </li>
+	    <li>
+	      Added more details to the AR listing. Namely, added the columns: Date Due, Date Sent, and Sent By, as well
+	      as made the invoice number "clickable".
+	    </li>
+	    <li>
+	      When viewing an invoice's detail page, the system to which the invoice is associated is
+	      now "clickable", bringing you to that system's overview page. 
+	    </li>
+	    <li>
+	      Added the billing contact's contact information to the invoice details page in the event a user wants to call the billing
+	      contact to discuss the invoice. This avoids the user from having to go look up the contact's information.
+	    </li>
+	    <li>
+	      Added sorting to almost all tables. If you see an arrow beside the column name,
+	      then you can sort that colum. The currently sorted column is highlighted a slightly
+	      darker blue.
+	    </li>
+	    <li>
+	      Add a "search" box to most tables. Just start typing in this search box and the table will dynamically
+	      removing rows that do not contain the typed text. The search will be done to all data in the whole
+	      table.
+	    </li>
+	  </ul>
+	  
+	  
+	  
+	  
+	  <br>
+	  <br>
+	  <hr>
+	  <br>
+	  <b>Version: 0.70</b><br>
+	  November 8, 2011<br>
+	  <ul>
+	    <li>First release of the CPM!</li>
+	  </ul>
+	  
+	  
+	</td>
+      </tr>
+    </table>
+  </p>
+</center>
+</body>
+</html>
+{% endverbatim %}

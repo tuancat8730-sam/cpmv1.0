@@ -1,0 +1,47 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/">All Systems</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/tiers/">SUBD Tiers</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/controllers/">Controllers</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/needs-po/">Needs SU/BD PO</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/os-service-issues/">All OS Service</a href></li>
+      <!-- <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/all-perm-notes/">All Perm Notes</a href></li> -->
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/all-notes/">All Notes</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/descriptions/S/">Shutoff Locations</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/descriptions/C/">Controller Locations</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/route-mapper-selection/">Route Mapper</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+<font class="page-title">{{ title }}</font>
+<br>
+<bR>
+<br>
+<br>
+<table class="dt">
+  <thead>
+    <th>System</th>
+    <th>Install Year</th>
+    <th>Description</th>
+  </thead>
+  <tbody>
+{% for s in ss %}
+  <tr>
+    <td>{% if s.isRessy %}{{ s.billingContact.lastName|default_if_none:"" }}{% else %}{{ s.landDescription|default_if_none:"" }}{% endif %} -- {{ s.systemAddress|default_if_none:"" }}</td>
+    <td align='center'>{{ s.installDate|date:"Y" }}</td>
+    <td>
+    <a href="/systems/system-detail/details/{{ s.systemID }}/">
+    {{ s.desc }}
+    </a>
+    </td>
+  </tr>
+{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

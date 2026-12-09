@@ -1,0 +1,106 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/unpaid-invoices/">Invoices</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/">POs</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">PO Budget</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/">Financials</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statements/">Statements</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/transfer-funds/">Transfer Funds</a></li>
+<!-- <a href="/accounting/financials/get-rev-stats/">Stats</a href> -->
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statement//">Overview</a href></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/add-remove-transactions//">Add/Remove Transactions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/lock-statement//">Lock Statement</a href></li>
+      
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+
+
+
+<h3>{% if s %}Edit Statement Details{% else %}Create New Statement{% endif %}</h3>
+
+<b> </b>
+
+
+
+
+<br>
+<br>
+<div class="grid_16 alpha omega">
+  <form action="" method="POST">
+    <div style='display:none'>{% csrf_token %}</div>
+
+    <table class="field_container">
+
+      
+      <tr>
+        <td class="form_label"><label for="id_title">Statement Title</label>:</td>
+        <td class="td_input" width=150 valign=top>
+          <input id="id_title" type="text" name="title"{% if s.title %} value="{{ s.title|default_if_none:'' }}"{% endif %} maxlength="200" />
+        </td>
+        <td class="td_error"></td>
+      </tr>
+      
+      <tr>
+        <td class="form_label"><label for="id_start_date">First Day of Statement</label>:</td>
+        <td class="td_input" width=150 valign=top>
+          <input type="text" name="start_date"{% if s.start_date %} value="{{ s.start_date|date:'Y-m-d' }}"{% endif %} id="id_start_date" />
+        </td>
+        <td class="td_error"></td>
+      </tr>
+      
+      <tr>
+        <td class="form_label"><label for="id_end_date">Last Day of Statement</label>:</td>
+        <td class="td_input" width=150 valign=top>
+          <input type="text" name="end_date"{% if s.end_date %} value="{{ s.end_date|date:'Y-m-d' }}"{% endif %} id="id_end_date" />
+        </td>
+        <td class="td_error"></td>
+      </tr>
+      
+      <tr>
+        <td class="form_label"><label for="id_statement_type">Account</label>:</td>
+        <td class="td_input" width=150 valign=top>
+          <select name="statement_type" id="id_statement_type">
+<option value=""{% if not s %} selected="selected"{% endif %}>---------</option>
+{% for o in accts %}<option value="{{ o.id }}"{% if o.id == s.statement_type_id %} selected="selected"{% endif %}>{{ o.acctName }} -- {{ o.aType.acctType }}</option>
+{% endfor %}</select>
+        </td>
+        <td class="td_error"></td>
+      </tr>
+      
+      <tr><td colspan=2><br><br></td></tr>
+
+
+      <tr>
+        <td align=right><input type="submit" value="Save"></td>
+        <td align=left><input type="button" value="Cancel" onclick="window.location.href='{% if s %}/accounting/statement/{{ s.id }}/{% else %}/accounting/statements/{% endif %}'"></td>
+      </tr>
+
+    </table>
+  </form>
+</div>
+
+
+
+
+
+        
+{% endblock %}

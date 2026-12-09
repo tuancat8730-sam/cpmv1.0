@@ -1,0 +1,60 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/">All Contacts</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/trades/">Trades</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/archived/">Archived Contacts</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/show-duplicates/">Show Duplicates</a href></li>
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/trade-details/N/">New Trade</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Edit Trade Type</font><br>
+<br>
+<br>
+<br>
+<br>
+<form id="contactForm" action="" method="POST">
+    <div style='display:none'>{% csrf_token %}</div>
+    <div class="grid_6 alpha omega">
+        <br>
+        <table class="field_container" width=100>
+            <tr>
+                <td align=right width=100>Trade</td><td>{% w14 obj 'tradeDescription' meta=True %} </td>
+            </tr>
+        </table>
+        <br>
+    </div>
+    <br>
+    <br>
+    <div class="clear"></div>
+    <div class="grid_6 alpha omega top-border" style="text-align: center;">
+    	    <br>
+    	    <input type="submit" name="save" value="Save">
+    	    <input type="button" value="Cancel Changes" onclick="window.location.href='/contacts/trades/'">
+    	    <br>
+    	    <br>
+    </div>
+</form>
+
+
+
+
+
+
+
+        
+{% endblock %}

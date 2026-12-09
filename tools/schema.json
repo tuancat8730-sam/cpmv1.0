@@ -1,0 +1,3586 @@
+{
+ "accounting.account_transaction": {
+  "cls": "cpm.accounting.models.Account_Transaction",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "PO",
+    "type": "PO_Budget_Item",
+    "fk": "accounting.po_budget_item"
+   },
+   {
+    "name": "inv",
+    "type": "Invoice",
+    "fk": "invoices.invoice"
+   },
+   {
+    "name": "lineItem",
+    "type": "Invoice_Line_Item",
+    "fk": "invoices.invoice_line_item"
+   },
+   {
+    "name": "debitCredit",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "amt",
+    "type": "Decimal number"
+   },
+   {
+    "name": "transDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "pmtType",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "chqNum",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "account",
+    "type": "Account",
+    "fk": "accounting.account"
+   },
+   {
+    "name": "jeNum",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "poSplitName",
+    "type": "String (up to 256)"
+   },
+   {
+    "name": "fiscalYear",
+    "type": "String (up to 4)"
+   },
+   {
+    "name": "transNotes",
+    "type": "Text"
+   },
+   {
+    "name": "createdBy",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "clearedBank",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "clearedBy",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "dateCleared",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "statement_group",
+    "type": "Statement",
+    "fk": "accounting.statement"
+   },
+   {
+    "name": "statement_locked",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "accounting.account_type": {
+  "cls": "cpm.accounting.models.Account_Type",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "acctType",
+    "type": "String (up to 25)"
+   }
+  ]
+ },
+ "accounting.account": {
+  "cls": "cpm.accounting.models.Account",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "aType",
+    "type": "Account_Type",
+    "fk": "accounting.account_type"
+   },
+   {
+    "name": "acctName",
+    "type": "String (up to 40)"
+   }
+  ]
+ },
+ "accounting.expense_sub_category": {
+  "cls": "cpm.accounting.models.Expense_Sub_Category",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "subCategory",
+    "type": "String (up to 40)"
+   },
+   {
+    "name": "hasGST",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "accounting.expense_sub_sub_category": {
+  "cls": "cpm.accounting.models.Expense_Sub_Sub_Category",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "subSubCategory",
+    "type": "String (up to 40)"
+   },
+   {
+    "name": "hasGST",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "accounting.expense_type": {
+  "cls": "cpm.accounting.models.Expense_Type",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "expenseType",
+    "type": "String (up to 40)"
+   },
+   {
+    "name": "hasGST",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "accounting.po_budget_item": {
+  "cls": "cpm.accounting.models.PO_Budget_Item",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "division",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "eType",
+    "type": "Expense_Type",
+    "fk": "accounting.expense_type"
+   },
+   {
+    "name": "eSubType",
+    "type": "Expense_Sub_Category",
+    "fk": "accounting.expense_sub_category"
+   },
+   {
+    "name": "eSubSubType",
+    "type": "Expense_Sub_Sub_Category",
+    "fk": "accounting.expense_sub_sub_category"
+   },
+   {
+    "name": "budgetAmount",
+    "type": "Decimal number"
+   },
+   {
+    "name": "isUsed",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isSplitEntry",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "splitEntryName",
+    "type": "String (up to 256)"
+   },
+   {
+    "name": "gst",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "budgetYear",
+    "type": "Decimal number"
+   },
+   {
+    "name": "creationDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "transDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "purchasedBy",
+    "type": "Employee",
+    "fk": "staff.employee"
+   },
+   {
+    "name": "businessName",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "poNumber",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "paidWith",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "chqNum",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "gstAmount",
+    "type": "Decimal number"
+   },
+   {
+    "name": "amt",
+    "type": "Decimal number"
+   },
+   {
+    "name": "amtOS",
+    "type": "Decimal number"
+   },
+   {
+    "name": "commitTrans",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "usageNotes",
+    "type": "Text"
+   },
+   {
+    "name": "notes",
+    "type": "Text"
+   },
+   {
+    "name": "colorCode",
+    "type": "String (up to 7)"
+   }
+  ]
+ },
+ "accounting.statement": {
+  "cls": "cpm.accounting.models.Statement",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "title",
+    "type": "String (up to 200)"
+   },
+   {
+    "name": "start_date",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "end_date",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "is_locked",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "locked_by",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "statement_type",
+    "type": "Account",
+    "fk": "accounting.account"
+   },
+   {
+    "name": "is_archived",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "auth.group": {
+  "cls": "django.contrib.auth.models.Group",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "name",
+    "type": "String (up to 80)"
+   }
+  ]
+ },
+ "auth.user": {
+  "cls": "django.contrib.auth.models.User",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "username",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "first_name",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "last_name",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "email",
+    "type": "E-mail address"
+   },
+   {
+    "name": "password",
+    "type": "String (up to 128)"
+   },
+   {
+    "name": "is_staff",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "is_active",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "is_superuser",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "last_login",
+    "type": "Date (with time)"
+   },
+   {
+    "name": "date_joined",
+    "type": "Date (with time)"
+   }
+  ]
+ },
+ "contacts.contact_trade": {
+  "cls": "cpm.contacts.models.Contact_Trade",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "tradeDescription",
+    "type": "String (up to 60)"
+   }
+  ]
+ },
+ "contacts.contact": {
+  "cls": "cpm.contacts.models.Contact",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "firstName",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "lastName",
+    "type": "String (up to 160)"
+   },
+   {
+    "name": "phonetically",
+    "type": "String (up to 100)"
+   },
+   {
+    "name": "addressBillsTo",
+    "type": "String (up to 250)"
+   },
+   {
+    "name": "mainContact",
+    "type": "String (up to 244)"
+   },
+   {
+    "name": "mainPhone",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "cellPhone",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "officePhone",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "fax",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "isArchived",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "worksFor",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "jobTitle",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "isLandscaper",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isCompany",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "tradeType",
+    "type": "Contact_Trade",
+    "fk": "contacts.contact_trade"
+   },
+   {
+    "name": "emailAddress",
+    "type": "E-mail address"
+   },
+   {
+    "name": "billACompany",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "companyToInvoice",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "billingAddress",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "billingCity",
+    "type": "String (up to 90)"
+   },
+   {
+    "name": "billingProvince",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "billingPostalCode",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "snailMailOnly",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "django_mailer.log": {
+  "cls": "django_mailer.models.Log",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "message",
+    "type": "Message",
+    "fk": "django_mailer.message"
+   },
+   {
+    "name": "result",
+    "type": "Positive small integer"
+   },
+   {
+    "name": "date",
+    "type": "Date (with time)"
+   },
+   {
+    "name": "log_message",
+    "type": "Text"
+   }
+  ]
+ },
+ "django_mailer.message": {
+  "cls": "django_mailer.models.Message",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "to_address",
+    "type": "String (up to 200)"
+   },
+   {
+    "name": "from_address",
+    "type": "String (up to 200)"
+   },
+   {
+    "name": "subject",
+    "type": "String (up to 255)"
+   },
+   {
+    "name": "encoded_message",
+    "type": "Text"
+   },
+   {
+    "name": "date_created",
+    "type": "Date (with time)"
+   }
+  ]
+ },
+ "django_mailer.queuedmessage": {
+  "cls": "django_mailer.models.QueuedMessage",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "message",
+    "type": "Message",
+    "fk": "django_mailer.message"
+   },
+   {
+    "name": "priority",
+    "type": "Positive small integer"
+   },
+   {
+    "name": "deferred",
+    "type": "Date (with time)"
+   },
+   {
+    "name": "retries",
+    "type": "Positive integer"
+   },
+   {
+    "name": "date_queued",
+    "type": "Date (with time)"
+   }
+  ]
+ },
+ "estimates.estimate_construction": {
+  "cls": "cpm.estimates.models.Estimate_Construction",
+  "fields": [
+   {
+    "name": "proposalID",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "estimateDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "soldDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "estimateName",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "estimateSource",
+    "type": "String (up to 5)"
+   },
+   {
+    "name": "landscaperSource",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "estimator",
+    "type": "String (up to 100)"
+   },
+   {
+    "name": "routeNum",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "quoteAmount",
+    "type": "Decimal number"
+   },
+   {
+    "name": "adjustInvoice",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "poNumber",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "poNumberNeeded",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "sysType",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "landDescription",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "siteAddress",
+    "type": "String (up to 40)"
+   },
+   {
+    "name": "siteCity",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "siteProvince",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "sitePostalCode",
+    "type": "String (up to 7)"
+   },
+   {
+    "name": "estSketch",
+    "type": "Sketch",
+    "fk": "estimates.sketch"
+   },
+   {
+    "name": "estMap",
+    "type": "Map",
+    "fk": "systems.map"
+   },
+   {
+    "name": "canHaveMS8",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "lastName",
+    "type": "String (up to 80)"
+   },
+   {
+    "name": "firstName",
+    "type": "String (up to 80)"
+   },
+   {
+    "name": "oc_different_billing_name",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "bill_address_to",
+    "type": "String (up to 250)"
+   },
+   {
+    "name": "mainPhone",
+    "type": "String (up to 24)"
+   },
+   {
+    "name": "cellPhone",
+    "type": "String (up to 24)"
+   },
+   {
+    "name": "officePhone",
+    "type": "String (up to 24)"
+   },
+   {
+    "name": "emailAddress",
+    "type": "E-mail address"
+   },
+   {
+    "name": "oc_snailMailOnly",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "oc_billAddyDiffThanSite",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "bill_addy",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "bill_city",
+    "type": "String (up to 100)"
+   },
+   {
+    "name": "bill_province",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "bill_postal",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "owner_is_mc",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "owner_is_ic",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ic_lastName",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "ic_firstName",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "ic_different_billing_name",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ic_bill_address_to",
+    "type": "String (up to 250)"
+   },
+   {
+    "name": "ic_mainPhone",
+    "type": "String (up to 24)"
+   },
+   {
+    "name": "ic_cellPhone",
+    "type": "String (up to 24)"
+   },
+   {
+    "name": "ic_officePhone",
+    "type": "String (up to 24)"
+   },
+   {
+    "name": "ic_email",
+    "type": "E-mail address"
+   },
+   {
+    "name": "ic_snailMailOnly",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ic_billAddyDiffThanSite",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ic_bill_addy",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "ic_bill_city",
+    "type": "String (up to 100)"
+   },
+   {
+    "name": "ic_bill_province",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "ic_bill_postal",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "ic_gets_bill",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "mc_lastName",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "mc_firstName",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "mc_mainPhone",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "mc_cellPhone",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "mc_officePhone",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "mc_email",
+    "type": "E-mail address"
+   },
+   {
+    "name": "mc_snailMailOnly",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "sc_lastName",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "sc_firstName",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "sc_mainPhone",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "sc_cellPhone",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "sc_officePhone",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "sc_email",
+    "type": "E-mail address"
+   },
+   {
+    "name": "sc_snailMailOnly",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "owner",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "install_contact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "main_contact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "secondary_contact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "whoGetsNotice",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "controllerLocation",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "mechanicalSide",
+    "type": "String (up to 7)"
+   },
+   {
+    "name": "mechanicalWork",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "fullAutomation",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "wirelessRainsensor",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "chargedFeature",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "chargedTap",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "miscOption1Selection",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "miscOption2Selection",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "miscOption3Selection",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "miscOption1",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "miscOption2",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "miscOption3",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "parOne",
+    "type": "String (up to 600)"
+   },
+   {
+    "name": "parTwo",
+    "type": "String (up to 600)"
+   },
+   {
+    "name": "mechanicalNotes",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "installNotes",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "scheduleNotes",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "mechSchedCons",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "mapRequired",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "estTierSelection",
+    "type": "SUBD_Tier",
+    "fk": "systems.subd_tier"
+   },
+   {
+    "name": "holdInvoice",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "holdInvoiceReason",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "estTier",
+    "type": "Decimal number"
+   },
+   {
+    "name": "customTierPrice",
+    "type": "Decimal number"
+   },
+   {
+    "name": "option1",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "option1Price",
+    "type": "Decimal number"
+   },
+   {
+    "name": "opt1GoingForward",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "option2",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "option2Price",
+    "type": "Decimal number"
+   },
+   {
+    "name": "opt2GoingForward",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "option3",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "option3Price",
+    "type": "Decimal number"
+   },
+   {
+    "name": "opt3GoingForward",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "newSysID",
+    "type": "System",
+    "fk": "systems.system"
+   },
+   {
+    "name": "isSold",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "archived",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "estimates.estimate_labour_details": {
+  "cls": "cpm.estimates.models.Estimate_Labour_Details",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "proposalID",
+    "type": "Estimate_Construction",
+    "fk": "estimates.estimate_construction"
+   },
+   {
+    "name": "labourType",
+    "type": "Labour_Costs",
+    "fk": "labour.labour_costs"
+   },
+   {
+    "name": "price",
+    "type": "Decimal number"
+   },
+   {
+    "name": "qty",
+    "type": "Decimal number"
+   }
+  ]
+ },
+ "estimates.estimate_other_details": {
+  "cls": "cpm.estimates.models.Estimate_Other_Details",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "proposalID",
+    "type": "Estimate_Construction",
+    "fk": "estimates.estimate_construction"
+   },
+   {
+    "name": "otherItem",
+    "type": "Other_Costs",
+    "fk": "estimates.other_costs"
+   },
+   {
+    "name": "price",
+    "type": "Decimal number"
+   }
+  ]
+ },
+ "estimates.estimate_printout": {
+  "cls": "cpm.estimates.models.Estimate_Printout",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "proposalID",
+    "type": "Estimate_Construction",
+    "fk": "estimates.estimate_construction"
+   },
+   {
+    "name": "general_description",
+    "type": "String (up to 500)"
+   },
+   {
+    "name": "specific_description_1",
+    "type": "String (up to 500)"
+   },
+   {
+    "name": "specific_description_2",
+    "type": "String (up to 500)"
+   },
+   {
+    "name": "specific_description_3",
+    "type": "String (up to 500)"
+   },
+   {
+    "name": "initial_preparation",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "heads",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "pipe",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "controller_1",
+    "type": "String (up to 500)"
+   },
+   {
+    "name": "controller_2",
+    "type": "String (up to 500)"
+   },
+   {
+    "name": "mechanical_1",
+    "type": "String (up to 500)"
+   },
+   {
+    "name": "mechanical_2",
+    "type": "String (up to 500)"
+   },
+   {
+    "name": "finishing_1",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "finishing_2",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "finishing_3",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "special_notes_1",
+    "type": "String (up to 500)"
+   },
+   {
+    "name": "special_notes_2",
+    "type": "String (up to 500)"
+   }
+  ]
+ },
+ "estimates.estimate_product_details": {
+  "cls": "cpm.estimates.models.Estimate_Product_Details",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "proposalID",
+    "type": "Estimate_Construction",
+    "fk": "estimates.estimate_construction"
+   },
+   {
+    "name": "CID",
+    "type": "Product",
+    "fk": "products.product"
+   },
+   {
+    "name": "price",
+    "type": "Decimal number"
+   },
+   {
+    "name": "qty",
+    "type": "Decimal number"
+   }
+  ]
+ },
+ "estimates.other_costs": {
+  "cls": "cpm.estimates.models.Other_Costs",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "otherItem",
+    "type": "String (up to 40)"
+   }
+  ]
+ },
+ "estimates.sketch": {
+  "cls": "cpm.estimates.models.Sketch",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "docfile",
+    "type": "File"
+   }
+  ]
+ },
+ "invoices.invoice_history": {
+  "cls": "cpm.invoices.models.Invoice_History",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "invNum",
+    "type": "Invoice",
+    "fk": "invoices.invoice"
+   },
+   {
+    "name": "user",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "actionDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "action",
+    "type": "Text"
+   }
+  ]
+ },
+ "invoices.invoice_line_item": {
+  "cls": "cpm.invoices.models.Invoice_Line_Item",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "invoiceNumber",
+    "type": "Invoice",
+    "fk": "invoices.invoice"
+   },
+   {
+    "name": "lineItem",
+    "type": "Text"
+   },
+   {
+    "name": "lineItemPrice",
+    "type": "Decimal number"
+   }
+  ]
+ },
+ "invoices.invoice": {
+  "cls": "cpm.invoices.models.Invoice",
+  "fields": [
+   {
+    "name": "invoiceNum",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "cat",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "woID",
+    "type": "Work_Order",
+    "fk": "work_orders.work_order"
+   },
+   {
+    "name": "contact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "dateCreated",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "dateSent",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "dateDue",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "SentBy",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "terms",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "monthlyInterest",
+    "type": "Decimal number"
+   },
+   {
+    "name": "poNumber",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "invoiceTotal",
+    "type": "Decimal number"
+   },
+   {
+    "name": "amtOS",
+    "type": "Decimal number"
+   },
+   {
+    "name": "addGST",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "GSTPercentage",
+    "type": "Decimal number"
+   },
+   {
+    "name": "isPaid",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isSent",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isOverdue",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isOnHold",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isArchived",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isParent",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isChild",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "actOneTaken",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "actTwoTaken",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "actThreeTaken",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "arrearsLetterSent",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "labour.labour_costs": {
+  "cls": "cpm.labour.models.Labour_Costs",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "labourID",
+    "type": "String (up to 5)"
+   },
+   {
+    "name": "labourType",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "unit",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "price",
+    "type": "Decimal number"
+   },
+   {
+    "name": "estimateOnly",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "notes",
+    "type": "Text"
+   }
+  ]
+ },
+ "lawn.lawn_job": {
+  "cls": "cpm.lawn.models.Lawn_Job",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "year",
+    "type": "Decimal number"
+   },
+   {
+    "name": "billingContact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "address",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "city",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "postalCode",
+    "type": "String (up to 7)"
+   },
+   {
+    "name": "province",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "addyIsBilling",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "fieldInstructions",
+    "type": "Text"
+   },
+   {
+    "name": "officeInstructions",
+    "type": "Text"
+   },
+   {
+    "name": "price",
+    "type": "Decimal number"
+   },
+   {
+    "name": "isQuickPay",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "routeNum",
+    "type": "Integer"
+   },
+   {
+    "name": "isActive",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "colorCode",
+    "type": "String (up to 10)"
+   }
+  ]
+ },
+ "misc.assigned_paras": {
+  "cls": "cpm.misc.models.Assigned_Paras",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "para",
+    "type": "Paragraph",
+    "fk": "misc.paragraph"
+   },
+   {
+    "name": "notice",
+    "type": "Notice",
+    "fk": "misc.notice"
+   },
+   {
+    "name": "position",
+    "type": "Decimal number"
+   }
+  ]
+ },
+ "misc.cpm_settings": {
+  "cls": "cpm.misc.models.CPM_Settings",
+  "fields": [
+   {
+    "name": "CPMsID",
+    "type": "String (up to 8)"
+   },
+   {
+    "name": "gstPercentage",
+    "type": "Decimal number"
+   },
+   {
+    "name": "wo_counter",
+    "type": "Decimal number"
+   },
+   {
+    "name": "est_counter",
+    "type": "Decimal number"
+   },
+   {
+    "name": "ressy_sys_counter",
+    "type": "Decimal number"
+   },
+   {
+    "name": "comm_sys_counter",
+    "type": "Decimal number"
+   },
+   {
+    "name": "invoiceTerms",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "invoiceInterest",
+    "type": "Decimal number"
+   },
+   {
+    "name": "je_counter",
+    "type": "Decimal number"
+   },
+   {
+    "name": "fiscalYear",
+    "type": "Decimal number"
+   },
+   {
+    "name": "season",
+    "type": "Decimal number"
+   },
+   {
+    "name": "suParagraph",
+    "type": "Text"
+   },
+   {
+    "name": "bdParagraph",
+    "type": "Text"
+   },
+   {
+    "name": "secondSUParagraph",
+    "type": "Text"
+   },
+   {
+    "name": "secondBDParagraph",
+    "type": "Text"
+   },
+   {
+    "name": "suDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "bdDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "marginRessy",
+    "type": "Decimal number"
+   },
+   {
+    "name": "marginComm",
+    "type": "Decimal number"
+   },
+   {
+    "name": "snow_annual_cost",
+    "type": "Decimal number"
+   },
+   {
+    "name": "snowQuickPayCost",
+    "type": "Decimal number"
+   },
+   {
+    "name": "sendingStatus",
+    "type": "String (up to 1)"
+   }
+  ]
+ },
+ "misc.emailmessage": {
+  "cls": "cpm.misc.models.EmailMessage",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "quickName",
+    "type": "String (up to 256)"
+   },
+   {
+    "name": "required",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "subject",
+    "type": "String (up to 256)"
+   },
+   {
+    "name": "greeting",
+    "type": "String (up to 256)"
+   },
+   {
+    "name": "woType",
+    "type": "String (up to 5)"
+   },
+   {
+    "name": "status",
+    "type": "String (up to 5)"
+   },
+   {
+    "name": "para1",
+    "type": "Text"
+   },
+   {
+    "name": "para2",
+    "type": "Text"
+   },
+   {
+    "name": "para3",
+    "type": "Text"
+   }
+  ]
+ },
+ "misc.notice": {
+  "cls": "cpm.misc.models.Notice",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "noticeName",
+    "type": "String (up to 255)"
+   },
+   {
+    "name": "noticeType",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "header",
+    "type": "Paragraph",
+    "fk": "misc.paragraph"
+   },
+   {
+    "name": "location",
+    "type": "SUBD_Location",
+    "fk": "work_orders.subd_location"
+   },
+   {
+    "name": "isSUNotice",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isBDNotice",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ressy",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "comm",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hb",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "pl",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ms8",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ps10",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ps20",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "oct1",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "misc.paragraph": {
+  "cls": "cpm.misc.models.Paragraph",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "paraText",
+    "type": "Text"
+   },
+   {
+    "name": "isFormatter",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isClientInfo",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isNewLine",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isStartBold",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isEndBold",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isStartUnderline",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isEndUnderline",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isStartCenter",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isEndCenter",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isStartBox",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isEndBox",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isStartRed",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isEndRed",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isSystemSUDate",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isSystemBDDate",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isSUPrice",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isBDPrice",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isSUInstr",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isBDInstr",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isShutoffLoc",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isControllerLoc",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isOnInstr",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isOffInstr",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "products.product": {
+  "cls": "cpm.products.models.Product",
+  "fields": [
+   {
+    "name": "CID",
+    "type": "String (up to 5)"
+   },
+   {
+    "name": "commonName",
+    "type": "String (up to 40)"
+   },
+   {
+    "name": "estimatePrice",
+    "type": "Decimal number"
+   },
+   {
+    "name": "servicePrice",
+    "type": "Decimal number"
+   },
+   {
+    "name": "capitalCost",
+    "type": "Decimal number"
+   },
+   {
+    "name": "estimateOnly",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "notes",
+    "type": "Text"
+   },
+   {
+    "name": "appOrder",
+    "type": "Decimal number"
+   }
+  ]
+ },
+ "schedule.recurring_event": {
+  "cls": "cpm.schedule.models.Recurring_Event",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "rType",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "dayOfMonth",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "whichMonth",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "colorCode",
+    "type": "String (up to 8)"
+   },
+   {
+    "name": "notes",
+    "type": "Text"
+   }
+  ]
+ },
+ "schedule.route_items": {
+  "cls": "cpm.schedule.models.Route_Items",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "routeID",
+    "type": "Route",
+    "fk": "schedule.route"
+   },
+   {
+    "name": "scheduledWO",
+    "type": "Schedule_Item",
+    "fk": "schedule.schedule_item"
+   },
+   {
+    "name": "position",
+    "type": "Decimal number"
+   }
+  ]
+ },
+ "schedule.route": {
+  "cls": "cpm.schedule.models.Route",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "routeDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "lead",
+    "type": "Employee",
+    "fk": "staff.employee"
+   },
+   {
+    "name": "take_copilot",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "copilot",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "vehicle",
+    "type": "Vehicle",
+    "fk": "schedule.vehicle"
+   },
+   {
+    "name": "trailer",
+    "type": "Trailer",
+    "fk": "schedule.trailer"
+   }
+  ]
+ },
+ "schedule.schedule_item": {
+  "cls": "cpm.schedule.models.Schedule_Item",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "woID",
+    "type": "Work_Order",
+    "fk": "work_orders.work_order"
+   },
+   {
+    "name": "start",
+    "type": "Date (with time)"
+   },
+   {
+    "name": "end",
+    "type": "Date (with time)"
+   },
+   {
+    "name": "numWorkers",
+    "type": "Decimal number"
+   },
+   {
+    "name": "leadWorker",
+    "type": "Employee",
+    "fk": "staff.employee"
+   },
+   {
+    "name": "isComplete",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "isMisc",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isRainDay",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "inARoute",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "recurringDetails",
+    "type": "Recurring_Event",
+    "fk": "schedule.recurring_event"
+   },
+   {
+    "name": "colorCode",
+    "type": "String (up to 8)"
+   },
+   {
+    "name": "allDay",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "notes",
+    "type": "String (up to 1000)"
+   }
+  ]
+ },
+ "schedule.vehicle": {
+  "cls": "cpm.schedule.models.Vehicle",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "name",
+    "type": "String (up to 256)"
+   }
+  ]
+ },
+ "sites.site": {
+  "cls": "django.contrib.sites.models.Site",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "domain",
+    "type": "String (up to 100)"
+   },
+   {
+    "name": "name",
+    "type": "String (up to 50)"
+   }
+  ]
+ },
+ "snow.snow_invoices": {
+  "cls": "cpm.snow.models.Snow_Invoices",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "job",
+    "type": "Snow_Job",
+    "fk": "snow.snow_job"
+   },
+   {
+    "name": "invoice",
+    "type": "Invoice",
+    "fk": "invoices.invoice"
+   }
+  ]
+ },
+ "snow.snow_job": {
+  "cls": "cpm.snow.models.Snow_Job",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "year",
+    "type": "Decimal number"
+   },
+   {
+    "name": "billingContact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "address",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "city",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "postalCode",
+    "type": "String (up to 7)"
+   },
+   {
+    "name": "province",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "addyIsBilling",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "areInvoicesGenerated",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "fieldInstructions",
+    "type": "Text"
+   },
+   {
+    "name": "officeInstructions",
+    "type": "Text"
+   },
+   {
+    "name": "billingType",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "price",
+    "type": "Decimal number"
+   },
+   {
+    "name": "discount",
+    "type": "Decimal number"
+   },
+   {
+    "name": "isQuickPay",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "routeNum",
+    "type": "Integer"
+   },
+   {
+    "name": "snowRouteID",
+    "type": "Snow_Route",
+    "fk": "schedule.snow_route"
+   },
+   {
+    "name": "isActive",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "colorCode",
+    "type": "String (up to 10)"
+   }
+  ]
+ },
+ "staff.employee": {
+  "cls": "cpm.staff.models.Employee",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "firstName",
+    "type": "String (up to 40)"
+   },
+   {
+    "name": "lastName",
+    "type": "String (up to 40)"
+   },
+   {
+    "name": "address",
+    "type": "String (up to 100)"
+   },
+   {
+    "name": "city",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "postal_code",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "province",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "positionHeld",
+    "type": "Position",
+    "fk": "staff.position"
+   },
+   {
+    "name": "canBeLead",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "phoneNumber",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "cellNumber",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "faxNumber",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "email",
+    "type": "E-mail address"
+   },
+   {
+    "name": "sin",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "drivers_license",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "hireDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "birth_date",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "currentlyEmployed",
+    "type": "String (up to 2)"
+   }
+  ]
+ },
+ "staff.position": {
+  "cls": "cpm.staff.models.Position",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "positionTitle",
+    "type": "String (up to 50)"
+   }
+  ]
+ },
+ "systems.action_tracker": {
+  "cls": "cpm.systems.models.Action_Tracker",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "dateOfAction",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "user",
+    "type": "String (up to 30)"
+   },
+   {
+    "name": "sys",
+    "type": "System",
+    "fk": "systems.system"
+   },
+   {
+    "name": "wo",
+    "type": "Work_Order",
+    "fk": "work_orders.work_order"
+   },
+   {
+    "name": "inv",
+    "type": "Invoice",
+    "fk": "invoices.invoice"
+   },
+   {
+    "name": "subdT",
+    "type": "SUBD_Tracker",
+    "fk": "work_orders.subd_tracker"
+   },
+   {
+    "name": "notes",
+    "type": "Text"
+   }
+  ]
+ },
+ "systems.asbuilt": {
+  "cls": "cpm.systems.models.Asbuilt",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "docfile",
+    "type": "File"
+   }
+  ]
+ },
+ "systems.bd_note": {
+  "cls": "cpm.systems.models.bd_note",
+  "fields": [
+   {
+    "name": "noteID",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "noteYear",
+    "type": "String (up to 4)"
+   },
+   {
+    "name": "systemID",
+    "type": "System",
+    "fk": "systems.system"
+   },
+   {
+    "name": "noteType",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "note",
+    "type": "Text"
+   }
+  ]
+ },
+ "systems.contact_list": {
+  "cls": "cpm.systems.models.Contact_List",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "systemID",
+    "type": "System",
+    "fk": "systems.system"
+   },
+   {
+    "name": "contact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "contactFor",
+    "type": "String (up to 130)"
+   }
+  ]
+ },
+ "systems.controller_type": {
+  "cls": "cpm.systems.models.Controller_Type",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "controllerType",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "onInstructions",
+    "type": "Text"
+   },
+   {
+    "name": "offInstructions",
+    "type": "Text"
+   }
+  ]
+ },
+ "systems.firstcall": {
+  "cls": "cpm.systems.models.FirstCall",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "docfile",
+    "type": "File"
+   }
+  ]
+ },
+ "systems.os_service": {
+  "cls": "cpm.systems.models.OS_Service",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "sys",
+    "type": "System",
+    "fk": "systems.system"
+   },
+   {
+    "name": "osService",
+    "type": "Text"
+   },
+   {
+    "name": "dateAdded",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "estTime",
+    "type": "Decimal number"
+   },
+   {
+    "name": "isArchived",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "systems.su_note": {
+  "cls": "cpm.systems.models.su_note",
+  "fields": [
+   {
+    "name": "noteID",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "noteYear",
+    "type": "String (up to 4)"
+   },
+   {
+    "name": "systemID",
+    "type": "System",
+    "fk": "systems.system"
+   },
+   {
+    "name": "noteType",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "note",
+    "type": "Text"
+   }
+  ]
+ },
+ "systems.subd_tier": {
+  "cls": "cpm.systems.models.SUBD_Tier",
+  "fields": [
+   {
+    "name": "tierNumber",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "description",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "suPrice",
+    "type": "Decimal number"
+   },
+   {
+    "name": "bdPrice",
+    "type": "Decimal number"
+   },
+   {
+    "name": "estSUTime",
+    "type": "Decimal number"
+   },
+   {
+    "name": "estBDTime",
+    "type": "Decimal number"
+   }
+  ]
+ },
+ "systems.system": {
+  "cls": "cpm.systems.models.System",
+  "fields": [
+   {
+    "name": "billingContact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "installContact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "primaryContact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "secondaryContact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "noticesContact",
+    "type": "Contact",
+    "fk": "contacts.contact"
+   },
+   {
+    "name": "whoGetsNotice",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "whoGetsInvoice",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "systemID",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "proposalNumber",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "isRessy",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "installDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "landDescription",
+    "type": "String (up to 100)"
+   },
+   {
+    "name": "systemAddress",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "systemCity",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "systemProvince",
+    "type": "String (up to 60)"
+   },
+   {
+    "name": "systemPostalCode",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "sysLat",
+    "type": "Decimal number"
+   },
+   {
+    "name": "sysLong",
+    "type": "Decimal number"
+   },
+   {
+    "name": "flowRate",
+    "type": "Decimal number"
+   },
+   {
+    "name": "lowFlowNotes",
+    "type": "String (up to 255)"
+   },
+   {
+    "name": "isHoseBibb",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasChargedHosebibb",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasChargedFeature",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "numZones",
+    "type": "Decimal number"
+   },
+   {
+    "name": "numHeads",
+    "type": "Decimal number"
+   },
+   {
+    "name": "controllerType",
+    "type": "Controller_Type",
+    "fk": "systems.controller_type"
+   },
+   {
+    "name": "routeNum",
+    "type": "String (up to 5)"
+   },
+   {
+    "name": "asbuiltFile",
+    "type": "Asbuilt",
+    "fk": "systems.asbuilt"
+   },
+   {
+    "name": "mapFile",
+    "type": "Map",
+    "fk": "systems.map"
+   },
+   {
+    "name": "sketch",
+    "type": "Sketch",
+    "fk": "estimates.sketch"
+   },
+   {
+    "name": "firstCall",
+    "type": "FirstCall",
+    "fk": "systems.firstcall"
+   },
+   {
+    "name": "controllerLocation",
+    "type": "Text"
+   },
+   {
+    "name": "shutoffLocation",
+    "type": "Text"
+   },
+   {
+    "name": "mapRequired",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "drivingInstr",
+    "type": "Text"
+   },
+   {
+    "name": "subdTier",
+    "type": "SUBD_Tier",
+    "fk": "systems.subd_tier"
+   },
+   {
+    "name": "customSUPrice",
+    "type": "Decimal number"
+   },
+   {
+    "name": "customBDPrice",
+    "type": "Decimal number"
+   },
+   {
+    "name": "customSUTime",
+    "type": "Decimal number"
+   },
+   {
+    "name": "customBDTime",
+    "type": "Decimal number"
+   },
+   {
+    "name": "customTierExplaination",
+    "type": "Text"
+   },
+   {
+    "name": "noWorkRequired",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "SUAuthorized",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "BDAuthorized",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "postSeptBD",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "postOctBD",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "canHaveMS8",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "canHaveSnow",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "needsKey",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "needsPO",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "SUInstrPermOffice",
+    "type": "Text"
+   },
+   {
+    "name": "SUInstrPermClient",
+    "type": "Text"
+   },
+   {
+    "name": "SUInstrField",
+    "type": "Text"
+   },
+   {
+    "name": "moreSUInstrField",
+    "type": "Text"
+   },
+   {
+    "name": "BDInstrPermOffice",
+    "type": "Text"
+   },
+   {
+    "name": "BDInstrPermClient",
+    "type": "Text"
+   },
+   {
+    "name": "BDInstrField",
+    "type": "Text"
+   },
+   {
+    "name": "moreBDInstrField",
+    "type": "Text"
+   },
+   {
+    "name": "leaveStaging",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "nwrSUauthBDauthClear",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "contactInfoClear",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "installComplete",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "notNewHomeOwner",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasSiteAddress",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasSitePostalCode",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasSiteCity",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasSiteProvince",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasRouteNumber",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasAsbuilt",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasInstallDate",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "numZonesKnown",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasControllerType",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasControllerLocation",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasShutOffLocation",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasSUTime",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasSUPrice",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasBDTime",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasBDPrice",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasLandDescription",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasBillingName",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasBillingAddy",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasBillingCity",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasBillingProvince",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasBillingPostalCode",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "tastypie.apikey": {
+  "cls": "cpm.tastypie.models.ApiKey",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "user",
+    "type": "User",
+    "fk": "auth.user"
+   },
+   {
+    "name": "key",
+    "type": "String (up to 256)"
+   },
+   {
+    "name": "created",
+    "type": "Date (with time)"
+   }
+  ]
+ },
+ "work_orders.subd_history": {
+  "cls": "cpm.work_orders.models.SUBD_History",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "subdNum",
+    "type": "SUBD_Tracker",
+    "fk": "work_orders.subd_tracker"
+   },
+   {
+    "name": "actionDate",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "action",
+    "type": "Text"
+   },
+   {
+    "name": "usr",
+    "type": "String (up to 100)"
+   }
+  ]
+ },
+ "work_orders.subd_location": {
+  "cls": "cpm.work_orders.models.SUBD_Location",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "location",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "isSULocation",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isBDLocation",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "work_orders.subd_tracker": {
+  "cls": "cpm.work_orders.models.SUBD_Tracker",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "sys",
+    "type": "System",
+    "fk": "systems.system"
+   },
+   {
+    "name": "subd",
+    "type": "String (up to 1)"
+   },
+   {
+    "name": "ssn",
+    "type": "String (up to 5)"
+   },
+   {
+    "name": "leaveStaging",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "approved",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "declined",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "cancelled",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "prev_loc",
+    "type": "SUBD_Location",
+    "fk": "work_orders.subd_location"
+   },
+   {
+    "name": "curr_loc",
+    "type": "SUBD_Location",
+    "fk": "work_orders.subd_location"
+   },
+   {
+    "name": "next_loc",
+    "type": "SUBD_Location",
+    "fk": "work_orders.subd_location"
+   },
+   {
+    "name": "firstNoticeSent",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "secondNoticeSent",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "snailNoticeSent",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "firstNoticeFailed",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "secondNoticeFailed",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "noticesSkipped",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ready_for_wo",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "wo_generated",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "wo_complete",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "wo",
+    "type": "Work_Order",
+    "fk": "work_orders.work_order"
+   },
+   {
+    "name": "currYearInstrField",
+    "type": "Text"
+   },
+   {
+    "name": "currYearInstrOffice",
+    "type": "Text"
+   },
+   {
+    "name": "estTimeForService",
+    "type": "Decimal number"
+   },
+   {
+    "name": "postOct1",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ms8",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "ignoreErrors",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "work_orders.wo_labour": {
+  "cls": "cpm.work_orders.models.WO_Labour",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "woID",
+    "type": "Work_Order",
+    "fk": "work_orders.work_order"
+   },
+   {
+    "name": "dateOfWork",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "numWorkers",
+    "type": "Decimal number"
+   },
+   {
+    "name": "numHours",
+    "type": "Decimal number"
+   },
+   {
+    "name": "leadWorker",
+    "type": "Employee",
+    "fk": "staff.employee"
+   },
+   {
+    "name": "labType",
+    "type": "Labour_Costs",
+    "fk": "labour.labour_costs"
+   },
+   {
+    "name": "isWarranty",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "taskCompleted",
+    "type": "Text"
+   }
+  ]
+ },
+ "work_orders.wo_product_used": {
+  "cls": "cpm.work_orders.models.WO_Product_Used",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "woID",
+    "type": "Work_Order",
+    "fk": "work_orders.work_order"
+   },
+   {
+    "name": "cid",
+    "type": "Product",
+    "fk": "products.product"
+   },
+   {
+    "name": "qty",
+    "type": "Decimal number"
+   },
+   {
+    "name": "isWarranty",
+    "type": "String (up to 3)"
+   }
+  ]
+ },
+ "work_orders.wopic": {
+  "cls": "cpm.work_orders.models.WOPic",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "docfile",
+    "type": "File"
+   }
+  ]
+ },
+ "work_orders.wopictures": {
+  "cls": "cpm.work_orders.models.WOPictures",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "wo",
+    "type": "Work_Order",
+    "fk": "work_orders.work_order"
+   },
+   {
+    "name": "pic",
+    "type": "WOPic",
+    "fk": "work_orders.wopic"
+   }
+  ]
+ },
+ "work_orders.work_order": {
+  "cls": "cpm.work_orders.models.Work_Order",
+  "fields": [
+   {
+    "name": "woID",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "woType",
+    "type": "String (up to 2)"
+   },
+   {
+    "name": "systemID",
+    "type": "System",
+    "fk": "systems.system"
+   },
+   {
+    "name": "notesToCrew",
+    "type": "Text"
+   },
+   {
+    "name": "notesToOffice",
+    "type": "Text"
+   },
+   {
+    "name": "dateWOCreated",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "dateWORequired",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "dateCompleted",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "dateTimeCompleted",
+    "type": "Date (with time)"
+   },
+   {
+    "name": "numDays",
+    "type": "Decimal number"
+   },
+   {
+    "name": "numHours",
+    "type": "Decimal number"
+   },
+   {
+    "name": "isComplete",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "isScheduled",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "hasAppointment",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "schedulingConsiderations",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "fieldSchedulingConsiderations",
+    "type": "String (up to 1000)"
+   },
+   {
+    "name": "problemDescription",
+    "type": "Text"
+   },
+   {
+    "name": "resolution",
+    "type": "Text"
+   },
+   {
+    "name": "serviceFromBD",
+    "type": "Text"
+   },
+   {
+    "name": "serviceFromBDEstTime",
+    "type": "Decimal number"
+   },
+   {
+    "name": "createdBy",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "completedBy",
+    "type": "String (up to 20)"
+   },
+   {
+    "name": "numWorkers",
+    "type": "Decimal number"
+   },
+   {
+    "name": "finishLead",
+    "type": "Employee",
+    "fk": "staff.employee"
+   },
+   {
+    "name": "invoiceCreated",
+    "type": "String (up to 3)"
+   },
+   {
+    "name": "placeInvoiceOnHold",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "invoiceHoldReason",
+    "type": "Text"
+   },
+   {
+    "name": "notesForInvoice",
+    "type": "Text"
+   },
+   {
+    "name": "colorCode",
+    "type": "String (up to 8)"
+   },
+   {
+    "name": "ms8",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "postSeptBD",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "postOctBD",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "poNumber",
+    "type": "String (up to 25)"
+   },
+   {
+    "name": "archived",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "callDayAhead",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "systems.map": {
+  "cls": "cpm.systems.models.Map",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "docfile",
+    "type": "File"
+   }
+  ]
+ },
+ "schedule.trailer": {
+  "cls": "cpm.schedule.models.Trailer",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "name",
+    "type": "String (up to 256)"
+   }
+  ]
+ },
+ "schedule.snow_route": {
+  "cls": "cpm.schedule.models.Snow_Route",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "year",
+    "type": "Decimal number"
+   },
+   {
+    "name": "hasChanged",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "systems.bd_info": {
+  "cls": "cpm.systems.models.BD_Info",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "systemID",
+    "fk": "systems.system",
+    "type": "System"
+   },
+   {
+    "name": "season",
+    "type": "Decimal number"
+   },
+   {
+    "name": "currYearBDAuthorized",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "currYearBDInstrField",
+    "type": "Text"
+   },
+   {
+    "name": "currYearBDInstrOffice",
+    "type": "Text"
+   },
+   {
+    "name": "estTimeForService",
+    "type": "Decimal number"
+   },
+   {
+    "name": "isComplete",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "systems.su_info": {
+  "cls": "cpm.systems.models.SU_Info",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "systemID",
+    "fk": "systems.system",
+    "type": "System"
+   },
+   {
+    "name": "season",
+    "type": "Decimal number"
+   },
+   {
+    "name": "currYearSUAuthorized",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "currYearSUInstrField",
+    "type": "Text"
+   },
+   {
+    "name": "currYearSUInstrOffice",
+    "type": "Text"
+   },
+   {
+    "name": "isComplete",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "systems.sticky": {
+  "cls": "cpm.systems.models.Sticky",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "dateCreated",
+    "type": "Date (without time)"
+   },
+   {
+    "name": "createdBy",
+    "fk": "auth.user",
+    "type": "User"
+   },
+   {
+    "name": "isTimeSensitive",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "highlight",
+    "type": "Boolean (Either True or False)"
+   },
+   {
+    "name": "sys",
+    "fk": "systems.system",
+    "type": "System"
+   },
+   {
+    "name": "note",
+    "type": "Text"
+   }
+  ]
+ },
+ "work_orders.wo_groups": {
+  "cls": "cpm.work_orders.models.WO_Groups",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "originalWO",
+    "fk": "work_orders.work_order",
+    "type": "Work_Order"
+   },
+   {
+    "name": "additionalWO",
+    "fk": "work_orders.work_order",
+    "type": "Work_Order"
+   }
+  ]
+ },
+ "invoices.invoice_wos": {
+  "cls": "cpm.invoices.models.Invoice_WOs",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "invoiceNumber",
+    "fk": "invoices.invoice",
+    "type": "Invoice"
+   },
+   {
+    "name": "woID",
+    "fk": "work_orders.work_order",
+    "type": "Work_Order"
+   }
+  ]
+ },
+ "django_mailer.blacklist": {
+  "cls": "django_mailer.models.Blacklist",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "email",
+    "type": "E-mail address"
+   },
+   {
+    "name": "date_added",
+    "type": "Date (with time)"
+   }
+  ]
+ },
+ "misc.ressy_est_default_products": {
+  "cls": "cpm.misc.models.Ressy_Est_Default_Products",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "product",
+    "fk": "products.product",
+    "type": "Product"
+   },
+   {
+    "name": "qty",
+    "type": "Decimal number"
+   }
+  ]
+ },
+ "invoices.oneoffinvoiceitem": {
+  "cls": "cpm.invoices.models.OneOffInvoiceItem",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "invNum",
+    "fk": "invoices.invoice",
+    "type": "Invoice"
+   },
+   {
+    "name": "item_type",
+    "type": "String (up to 4)"
+   },
+   {
+    "name": "cat",
+    "type": "String (up to 4)"
+   },
+   {
+    "name": "cost",
+    "type": "Decimal number"
+   },
+   {
+    "name": "notes",
+    "type": "Text"
+   }
+  ]
+ },
+ "invoices.pb_parent_child": {
+  "cls": "cpm.invoices.models.PB_Parent_Child",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "parent",
+    "fk": "invoices.invoice",
+    "type": "Invoice"
+   },
+   {
+    "name": "child",
+    "fk": "invoices.invoice",
+    "type": "Invoice"
+   }
+  ]
+ },
+ "misc.map": {
+  "cls": "cpm.misc.models.Map",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "name",
+    "type": "String (up to 255)"
+   },
+   {
+    "name": "docfile",
+    "type": "File"
+   }
+  ]
+ },
+ "misc.action_logger": {
+  "cls": "cpm.misc.models.Action_Logger",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "usr",
+    "type": "String (up to 50)"
+   },
+   {
+    "name": "path",
+    "type": "String (up to 150)"
+   },
+   {
+    "name": "getParams",
+    "type": "Text"
+   },
+   {
+    "name": "postParams",
+    "type": "Text"
+   },
+   {
+    "name": "when",
+    "type": "Date (with time)"
+   }
+  ]
+ },
+ "schedule.lawn_route": {
+  "cls": "cpm.schedule.models.Lawn_Route",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "year",
+    "type": "Decimal number"
+   },
+   {
+    "name": "hasChanged",
+    "type": "Boolean (Either True or False)"
+   }
+  ]
+ },
+ "tastypie.apiaccess": {
+  "cls": "tastypie.models.ApiAccess",
+  "fields": [
+   {
+    "name": "id",
+    "type": "Integer"
+   },
+   {
+    "name": "identifier",
+    "type": "String (up to 255)"
+   },
+   {
+    "name": "url",
+    "type": "String (up to 255)"
+   },
+   {
+    "name": "request_method",
+    "type": "String (up to 10)"
+   },
+   {
+    "name": "accessed",
+    "type": "Positive integer"
+   }
+  ]
+ }
+}

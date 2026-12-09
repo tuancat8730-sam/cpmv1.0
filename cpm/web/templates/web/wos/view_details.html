@@ -1,0 +1,278 @@
+{% extends "web/base.html" %}
+{% block subnav %}{% include "web/subnav/wos.html" %}
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+
+      {% if w.archived %}
+          <li class="sub_nav_item sub_nav_empty_link">Edit</li>
+          <li class="sub_nav_item sub_nav_empty_link">Complete</li>
+          <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/archive-wo/{{ w.woID }}/?next=/work-orders/view-details/{{ w.woID }}/">UN-Archive</a></li>
+      {% elif w.isComplete %}
+          <li class="sub_nav_item sub_nav_empty_link">Complete</li>
+          <li class="sub_nav_item sub_nav_empty_link">Archive</li>
+      {% else %}
+          <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/edit-wo/{{ w.woID }}/">Edit</a></li>
+          <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/complete-wo/{{ w.woID }}/">Complete</a></li>
+          <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/archive-wo/{{ w.woID }}/">Archive</a></li>
+      {% endif %}
+
+</ul>
+</td></tr>
+{% endblock %}
+{% block content %}
+
+
+<font class="page-title">Work Order Details</font>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">
+  WO: {{ w.woID }} <br>
+  {% if not s.isRessy %} {% endif %}{{ s.billingContact.lastName|default_if_none:"" }}<br>
+  {{ s.systemAddress|default_if_none:"" }}, {{ s.systemCity|default_if_none:"" }}, {{ s.systemProvince|default_if_none:"" }}
+</font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_5 alpha right-border" style="width:279px; min-height:120px;">
+    <br>
+    <font class="div-heading">Basic Details</font><br>
+    <br>
+    <table class="field_container">
+      <tr><td>System</td>
+        <td>
+	  <a href="/systems/system-detail/overview/{{ s.systemID }}/">
+          {% if not s.isRessy %} {{ s.landDescription|default_if_none:"" }} {% endif %}
+          {{ s.billingContact.lastName|default_if_none:"" }} - {{ s.systemAddress|default_if_none:"" }}, {{ s.systemCity|default_if_none:"" }}
+	  </a>
+        </td>
+      <tr><td>Install date: </td><td>{{ s.installDate|date:"N j, Y"|default:"None" }}</td></tr>
+      <tr><td>Created On:</td><td> {{ w.dateWOCreated|date:"N j, Y" }}</td></tr>
+      <tr><td>Created By:</td><td> {{ w.createdBy }}</td></tr>
+      <tr><td>Scheduling Considerations: </td><td> {{ w.schedulingConsiderations|default_if_none:"" }}</td></tr>
+      <tr><td>Apt w/ Customer? </td><td> {{ w.hasAppointment }}</td></tr>
+      
+      {% if s.needsPO %}
+        {% if w.poNumber %}
+        <tr><td>PO Number: </td><td>{{ w.poNumber }} | <a href="/work-orders/edit-po/{{ w.woID }}/?next=/work-orders/view-details/{{ w.woID }}/">Edit PO</a></td></tr>
+        {% else %}
+        <tr><td>PO Number: </td><td><font style="color:red">Missing PO!</font> | <a href="/work-orders/edit-po/{{ w.woID }}/?next=/work-orders/view-details/{{ w.woID }}/">Add PO</a></td></tr>
+        {% endif %}
+      {% else %}
+        <tr><td>PO Number: </td><td>Not Required </td></tr>
+      {% endif %}
+      <tr><td>Finishing Lead: </td><td>{{ w.finishLead }}</td></tr>
+      {% if w.woType == "U" and s.isRessy %}
+        
+        <tr><td>Startup BM8?<br><br></td><td>
+          {% if w.ms8 %}
+            True | <a href="/work-orders/change-bm8/{{ w.woID }}/">Change to "False"</a>
+          {% else %}
+            False | <a href="/work-orders/change-bm8/{{ w.woID }}/">Change to "True"</a>
+          {% endif %}
+          <br>
+          <small><i>*This feature can even be used after the work orders have been generated*</small></i>
+        </td></tr>
+        
+      {% endif %}
+
+    </table>
+  </div>
+
+  <div class="grid_5 right-border" style="width:279px; min-height:120px;">
+    <br>
+    <font class="div-heading">Original Problem</font><br>
+    <br>
+    {{ w.problemDescription }}
+    <br>
+    <br>
+    <br>
+    <br>
+    {% if w.woType == "B" %}
+    <font class="div-heading">Time Frame</font><br>
+    <br>
+    <table class="field_container">
+      <tr>
+        {% if s.isRessy %}
+      <tr>
+        <td>BD Post Sept 20?</td>
+        <td>
+              True
+        </td>
+      </tr>
+      <tr>
+        <td>BD Post Oct 1?</td>
+        <td>
+            {% if w.postOctBD %}True | <a href="/work-orders/change-oct-bd/{{ w.woID }}/">Change to "False"</a>{% else %}False | <a href="/work-orders/change-oct-bd/{{ w.woID }}/">Change to "True"</a>{% endif %}
+        </td>
+      </tr>
+        {% else %}
+        <td>BD Post Sept 6?</td>
+        <td>
+              {% if w.postSeptBD %}False{% else %}True{% endif %}
+        </td>
+      </tr>
+      
+      <tr>
+        <td>BD Post Sept 20?</td>
+        <td>
+            {% if w.postSeptBD %}True | <a href="/work-orders/change-sept-bd/{{ w.woID }}/">Change to "False"</a>{% else %}False | <a href="/work-orders/change-sept-bd/{{ w.woID }}/">Change to "True"</a>{% endif %}
+        </td>
+      </tr>
+        {% endif %}
+      
+      <tr>
+        <td colspan=2>
+          <small><i>*This feature can even be used after the work orders have been generated*</small></i>
+        </td>
+      </tr>
+
+    </table>
+    <br>
+    {% endif %}
+
+    
+    <font class="div-heading">WO Pics</font> | <a href="/work-orders/add-wo-pic/{{ w.woID }}/">Add Pic</a><br>
+    
+    <table class='field_container dt-ns' style='width:100%'>
+      <tr>
+        <th align='left'>Pic Name</th>
+        <th>Options</th>
+      </tr>
+      {% for p in pics %}
+        <tr>
+          <td><a target='_blank' href='/static_media/{{ p.pic.docfile }}'>{{ p.pic.docfile|basename }}</a></td>
+          <td align='center'><a href="/work-orders/remove-wo-pic/{{ p.pic_id }}/{{ w.woID }}/">Delete</a></td>
+        </tr>
+      {% endfor %}
+    </table>
+
+  </div>
+
+  <div class="grid_6 omega">
+    <br>
+    <font class="div-heading">Invoice Details</font><br>
+    <br>
+    {% if invs %}
+      <table class="field_container dt-ns" style="width:100%;">
+        <tr><th align=left>Invoice</th><th>Paid?</th></tr>
+        {% for i in invs %}
+        <tr><td><a href="/accounting/view-details/{{ i.invoiceNum }}/">{{ i.invoiceNum }}</a></td><td align=center>{{ i.isPaid }}</td></tr>
+        {% endfor %}
+      </table>
+    {% else %}
+      {% if not w.isComplete %}
+        <a href="/work-orders/edit-wo/{{ w.woID }}/">Change Invoice Hold Status</a>
+      {% endif %}
+      <table class="field_container">
+        <tr>
+          <td>Place invoice on hold?</td>
+          <td>{{ w.placeInvoiceOnHold }}</td>
+        </tr>
+        <tr>
+          <td>Invoice hold reason:</td>
+          <td>{{ w.invoiceHoldReason|default_if_none:"" }}
+          </td>
+        </tr>
+      </table>
+    {% endif %}
+    {% if w.woType == "U" %}
+      <br><br><br>
+      <br><br><br>
+      <font class="div-heading">OS Service Issues</font><br>
+      <table class="dt-ns" style="width:100%">
+        <thead>
+          <tr><th>Date</th><th>Issue</th><th>Est. Time</th></tr>
+        </thead>
+        <tbody>
+          {% for o in os_issues %}
+          <tr><td>{{ o.dateAdded|date:"N j, Y" }}</td><td>{{ o.osService|default_if_none:"" }}</td><td>{{ o.estTime }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+  <div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+
+</div>
+<div class="clear"></div>
+
+<br>
+<br>
+{% if w.notesToOffice %}
+<font class="section-heading" style="color:red">Attempted - Incomplete</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  This work order was attempted, but not completed. The lead left the following note: {{ w.notesToOffice }}
+</div>
+<div class="clear"></div>
+<br>
+<Br>
+<BR>
+<br>
+{% endif %}
+
+<font class="section-heading">Work Completed</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table class="field_container dt-ns" style="width:100%">
+    <thead>
+      <th align=left width=100>Date</th><th align=left width=75>Lead Worker</th><th align=center width=70># Wrks</th><th align=center width=70>Hours</th><th align=left>Task Completed</th><th align=center>Wrty?</th>
+    </thead>
+    <tbody>
+      {% for l in labour %}
+      <tr>
+        <td align=left>{{ l.dateOfWork|date:"N j, Y" }}</td>
+        <td align=left>{{ l.leadWorker|default_if_none:"" }}</td>
+        <td align=center>{{ l.numWorkers|default_if_none:"" }}</td>
+        <td align=center>{{ l.numHours|n14 }}</td>
+        <td align=left>{{ l.taskCompleted|default_if_none:"" }}</td>
+        <td align=center>{{ l.isWarranty|yn14 }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Product Used to Date</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table class="field_container dt-ns" style="width:100%;">
+    <tr><th align=left width=75>CID</th><th align=left width=175>Common Name</th><th width=100>Qty</th><th width=100>Wrty?</th></tr>
+    {% for p in products %}
+    <tr><td>{{ p.cid_id|default_if_none:"" }}</td><td>{{ p.cid.commonName|default_if_none:"" }}</td><td align=center>{{ p.qty|default_if_none:"" }}</td><td align=center>{{ p.isWarranty|yn14 }}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Action Tracker Events</font> | <a href="/work-orders/add-wo-action/{{ w.woID }}/">Add Action</a>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table class="field_container dt-ns" style="width:100%;">
+    <thead>
+      <th align=left width=100>Date</th><th align=left width=75>Created By</th><th align=left>Action Notes</th>
+    </thead>  
+
+    <tbody>
+      {% for a in actions %}
+      <tr><td>{{ a.dateOfAction|date:"N j, Y" }}</td><td>{{ a.user|default_if_none:"" }}</td><td>{{ a.notes|default_if_none:"" }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<div class="clear" />
+
+
+
+{% endblock %}

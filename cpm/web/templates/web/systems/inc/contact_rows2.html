@@ -1,0 +1,23 @@
+{% if c.isCompany %}
+        <tr>
+          <td width=100>Company</td>
+          <td width=200>{{ c.lastName|default_if_none:"" }}</td></tr>
+{% else %}
+        <tr>
+          <td width=100>Last Name</td>
+          <td width=200>{{ c.lastName|default_if_none:"" }}</td></tr>
+        <tr>
+          <td>First Name</td><td>{{ c.firstName|default_if_none:"" }}</td></tr>
+{% endif %}
+        <tr><td>Home/Main Phone</td><td>{{ c.mainPhone|default_if_none:"" }}</td></tr>
+        <tr><td>Cell Phone</td><td>{{ c.cellPhone|default_if_none:"" }}</td></tr>
+        <tr><td>Office Phone</td><td>{{ c.officePhone|default_if_none:"" }}</td></tr>
+        <tr><td>{{ faxlabel|default:"Fax/Page/Other" }}</td><td>{{ c.fax|default_if_none:"" }}</td></tr>
+        <tr><td>Email</td><td>{{ c.emailAddress|default_if_none:"" }}</a></td></tr>
+        <tr><td>Snail Mail</td><td>{{ c.snailMailOnly }}</td></tr>
+{% if billing %}
+        <tr><td>Billing Addy</td><td>{{ c.billingAddress|default_if_none:"" }}</td></tr>
+        <tr><td>Billing City</td><td>{{ c.billingCity|default_if_none:"" }}</td></tr>
+        <tr><td>Billing Prov</td><td>{{ c.billingProvince|default_if_none:"" }}</td></tr>
+        <tr><td>Billing Postal</td><td>{{ c.billingPostalCode|default_if_none:"" }}</td></tr>
+{% endif %}

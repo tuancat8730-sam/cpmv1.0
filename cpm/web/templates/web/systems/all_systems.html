@@ -1,0 +1,99 @@
+{% extends "web/base.html" %}
+{% block content %}
+
+<div class="grid_12 alpha">
+  <font class="page-title">All Systems</font>
+</div>
+
+<div class="grid_4 omega">
+  <table class="field_container full-border" style="width:100%;">
+    <tr><td width=130><b>Residential Systems:</b></td><td width=60 align=right>{{ ressy|length }}</td></tr>
+    <tr><td width=130><b>Commercial Systems:</b></td><td width=60 align=right>{{ comm|length }}</td></tr>
+    <tr><td colspan=2><hr></td></tr>
+    <tr><td width=130><b>Total Systems:</b></td><td width=60 align=right>{{ total }}</td></tr>
+  </table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+
+<font class="div-heading">Residential</font> <font style="font-size: 10px;"><a href="#comm_systems" id="ressy_systems">(Jump down to Commercial)</a></font>
+<br>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table style="width:100%;" class="field_container dt full-border">
+    <thead>
+      <tr>
+        <th align=left width=200>Owner</th>
+        <th align=center width=100>System ID</th>
+        <th align=center width=50>Route Base</th>
+        <th align=center width=50>Route Index</th>
+        <th align=center width=50>Snow Service?</th>
+        <th align=left>System Address</th>
+        <th align=left>Install Year</th>
+        <th align=center width=200>Options</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in ressy %}
+      <tr onclick="window.location.href='/systems/system-detail/overview/{{ s.systemID }}/'">
+        <td>{{ s.billingContact.lastName|default_if_none:"" }}, {{ s.billingContact.firstName|default_if_none:"" }}</td>
+        <td align=center>{{ s.systemID }}</td>
+        <td align=center>{{ s.route_base }}</td>
+        <td align=center>{{ s.route_index }}</td>
+        <td align=center>{{ s.canHaveSnow }}</td>
+        <td>{{ s.systemAddress|default_if_none:"" }}, {{ s.systemCity|default_if_none:"" }}</td>
+	<td align=left>{{ s.installDate.year|default_if_none:"" }}</td>
+        <td align=center>
+          <a href="/systems/system-detail/overview/{{ s.systemID }}/">Details</a> | 
+          <a href="/work-orders/create-wo/R/{{ s.systemID }}/?=next/systems/system-detail/overview/{{ s.systemID }}/">Create Service Call</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="clear"></div>
+
+<br>
+<br>
+<br>
+<br>
+
+
+<font class="div-heading" id="comm_systems">Commercial</font> <font style="font-size: 10px;"><a href="#ressy_systems">(Jump up to Residentials)</a></font>
+<br>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table style="width:100%;" class="field_container dt full-border">
+    <thead>
+      <tr>
+	<th align=left width=250>Land Description</th>
+	<th align=center width = 100>System ID</th>
+        <th align=center width=50>Route Base</th>
+        <th align=center width=50>Route Index</th>
+	<th align=left>System Address</th>
+	<th align=left>Install Year</th>
+	<th align=center width=200>Options</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in comm %}
+      <tr onclick="window.location.href='/systems/system-detail/overview/{{ s.systemID }}/'">
+	<td>{{ s.landDescription|default_if_none:"" }}</td>
+	<td align=center>{{ s.systemID }}</td>
+        <td align=center>{{ s.route_base }}</td>
+        <td align=center>{{ s.route_index }}</td>
+	<td>{{ s.systemAddress|default_if_none:"" }}
+	<td align=left>{{ s.installDate.year|default_if_none:"" }}</td>
+	<td align=center>
+	  <a href="/systems/system-detail/overview/{{ s.systemID }}/">Details</a> | 
+	  <a href="/work-orders/create-wo/R/{{ s.systemID }}/">Create Service Call</a>
+	</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

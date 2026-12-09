@@ -1,0 +1,27 @@
+{% extends "web/base.html" %}
+{% block content %}
+<table class="field_container dt" width=100%>
+  <thead>
+    <tr>
+      <th width=150 align=left>First Name</th>
+      <th width=150 align=left>Last Name</th>
+      <th width=300>Position</th>
+      <th width=100>Phone</th>
+      <th width=100>Cell</th>
+      <th>Email</th>
+      <th width=100>Options</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for e in es %}    <tr class="hh"  onclick="window.location.href='/management/edit-staff/{{ e.id }}/'">
+      <td align=left>{{ e.firstName|default_if_none:"" }}</td>
+      <td align=left>{{ e.lastName|default_if_none:"" }}</td>
+      <td align=center>{{ e.pos|default_if_none:"" }}</td>
+      <td align=center>{{ e.phoneNumber|default_if_none:"" }}</td>
+      <td align=center>{{ e.cellNumber|default_if_none:"" }}</td>
+      <td align=center>{{ e.email|default_if_none:"" }}</td>
+      <td align=center><a href="/management/edit-staff/{{ e.id }}/">Edit</a></td>
+    </tr>
+{% endfor %}  </tbody>
+</table>
+{% endblock %}

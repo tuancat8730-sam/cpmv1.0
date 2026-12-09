@@ -1,0 +1,50 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title">Service</font><br>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Outstanding Service Work Orders</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table class="field_container dt full-border" style="width:100%" id="outstanding">
+    <thead>
+      <th align=left width=75>Type</th>
+      <th align=left width=100>Name</th>
+      <th align=left>System</th>
+      <th align=left>Problem Description</th>
+      <th align=left>Incomplete Reason</th>
+      <th align=center width=100>Date Req</th>
+      <th align=center width=75>Scheduled?</th>
+    </thead>
+
+    <tbody>
+
+    {% for w in wos %}{% with s=w.systemID %}
+      <tr class="{% cycle 'tr_even' 'tr_odd' %}"  onclick="window.location.href='/work-orders/view-details/{{ w.woID }}/?=next/work-orders/service/'">
+        
+        <td> {{ w.type_label }} </td>
+        
+        <td> {% if not s.isRessy %}{{ s.landDescription|default_if_none:"" }} - {% endif %}{{ s.billingContact.lastName|default_if_none:"" }} </td>
+        
+        <td> {% include "web/wos/inc_sysname.html" %} </td>
+        <td> 
+          {% if w.notesToOffice %}
+          <font style="color:red">Attempted -- </font>
+          {% endif %}
+          {{ w.problemDescription|truncatewords:10 }}
+        </td>
+        <td>
+          {% if w.notesToOffice %}<b>{{ w.notesToOffice }}</b>{% endif %}
+        </td>
+        <td align=center> {{ w.dateWORequired|date:"N j, Y"|default:"None" }}</td>
+        <td align=center>{% if w.isScheduled %}<img src="/static_media/img/check.png">{% endif %}</td>
+      </tr>
+      {% endwith %}{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <br><br><br>
+
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/service/">Service</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/installs/">Installs</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/follow-ups/">Follow Ups</a href></li>
+      
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/work-orders/">Startups</a href></li>
+        <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/blowdowns/work-orders/">Blowdowns</a href></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/ready-for-invoice/">Ready for Office to Complete</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/need-pos/">WOs Needing PO</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/completed-wos/">Completed WOs</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/archived/">Archived WOs</a href></li>
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/staging-area/">Staging</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/staging-area/all/">All Locations</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/work-orders/">SU WOs</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/work-orders/startups/stats/">Stats</a></li>
+    </ul>
+</td></tr>
+
+
+
+             
+{% endblock %}
+{% block content %}
+<font class="page-title">{{ title }} -- All System Locations</font>
+<br><br><bR><br>
+<div class="grid_16 alpha omega top-border">
+  <table class="dt field_container" id="waiting" style="width:100%">
+    <thead>
+      <tr><th align=left>System</th><th width=200>Location</th></tr>
+    </thead>
+    <tbody>
+{% for r in rows %}
+        <tr class="hh">
+            <td>
+              <a href="/work-orders/subd-tracker/details/{{ r.id }}/">{{ r.name }}</a>
+            </td>
+            <td align=center>
+                {{ r.loc }}
+            </td>
+        </tr>
+{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

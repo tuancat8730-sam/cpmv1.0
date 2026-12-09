@@ -1,0 +1,219 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/production/">Production</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/service/">Service</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/snow-route/0/">Snow</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/lawn-route/0/">Lawn</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/recurring-events/">Recurring Events</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/add-misc-event/N/">Add Misc Event</a></li>
+    </ul>
+</td></tr>
+
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<span id="dont-show-navigate-msg" style="visibility:hidden">true</span>
+<font class="page-title">Service</font>
+<br>
+<br>
+<br>
+<br>
+
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_4 alpha right-border" style="width:219px; height:590px;">
+    <br>
+    
+    <div style="width:214px;">
+      <div style="width:100%">
+        <button style="width:100%" id="show-color-codes">Color Codes</button>
+	<center>
+	  <br>
+	    <a href="/schedule/plot-route/0/">Map Remaining WOs</a>
+	  <br>
+    <br>
+    <h3>Map Remaining <small>(select below)</small></h3>
+    <table width='100%'>
+      <tr>
+        <td>
+          <select id="selected-route-group" style='width: 100%'>
+            <option value='0'>All Route Groups</option>
+            <option value="A">Route Group A</option>
+            <option value="B">Route Group B</option>
+            <option value="C">Route Group C</option>
+            <option value="D">Route Group D</option>
+            <option value="E">Route Group E</option>
+            <option value="F">Route Group F</option>
+            <option value="G">Route Group G</option>
+            <option value="H">Route Group H</option>
+            <option value="I">Route Group I</option>
+            <option value="J">Route Group J</option>
+            <option value="K">Route Group K</option>
+            <option value="L">Route Group L</option>
+            <option value="M">Route Group M</option>
+            <option value="N">Route Group N</option>
+            <option value="O">Route Group O</option>
+            <option value="P">Route Group P</option>
+            <option value="Q">Route Group Q</option>
+            <option value="R">Route Group R</option>
+            <option value="S">Route Group S</option>
+            <option value="T">Route Group T</option>
+            <option value="U">Route Group U</option>
+            <option value="V">Route Group V</option>
+            <option value="W">Route Group W</option>
+            <option value="X">Route Group X</option>
+            <option value="Y">Route Group Y</option>
+            <option value="Z">Route Group Z</option>
+          </select>
+        </td>
+        <td>
+          <select id='wo-type' style='width: 100%'>
+            <option value='0'>All Service</option>
+            <option value='U'>Startups</option>
+            <option value='B'>Blowdowns</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <button style='width: 100%' id='map-remaining'>Open Map</button>
+        </td>
+      </tr>
+    </table>
+    
+</center>
+      </div>
+      <br>
+      <br>
+      <select class="select" id="sch-option" style="width:207px">
+        <option value="0">No Filters (all service types)</option>
+        <option value="1">All Service Types EXCEPT - NO SU/BD</option>
+        <option value="2">All - Mechanical</option>
+        <option value="3">All - Service</option>
+        <option value="4">All - Shows</option>
+        <option value="41">All - Follow Ups</option>
+        <option value="5">All - Startups</option>
+        <option value="6">All - Blowdowns</option>
+        <option value="13">All - Call A Day Ahead</option>
+        <option value="14">Non-Permenant Scheduling Considerations - Startups</option>
+        <option value="15">Non-Permenant Scheduling Considerations - Blowdowns</option>
+        <option value="7">Scheduling Considerations - Mechanical</option>
+        <option value="8">Scheduling Considerations - Service</option>
+        <option value="9">Scheduling Considerations - Show</option>
+        <option value="10">Scheduling Considerations - Startups</option>
+        <option value="11">Scheduling Considerations - Blowdowns</option>
+        <!-- <option value="12">Startups - Must be Scheduled by a Certain Date</option> -->
+        
+          <option value="P6">Blowdowns - Starting September 6</option>
+          <option value="P2">Blowdowns - Starting September 20</option>
+          <option value="O1">Blowdowns - Starting October 1</option>
+          <option value="BA">Blowdowns - Route Group A</option>
+          <option value="BB">Blowdowns - Route Group B</option>
+          <option value="BC">Blowdowns - Route Group C</option>
+          <option value="BD">Blowdowns - Route Group D</option>
+          <option value="BE">Blowdowns - Route Group E</option>
+          <option value="BF">Blowdowns - Route Group F</option>
+          <option value="BG">Blowdowns - Route Group G</option>
+          <option value="BH">Blowdowns - Route Group H</option>
+          <option value="BI">Blowdowns - Route Group I</option>
+          <option value="BJ">Blowdowns - Route Group J</option>
+          <option value="BK">Blowdowns - Route Group K</option>
+          <option value="BL">Blowdowns - Route Group L</option>
+          <option value="BM">Blowdowns - Route Group M</option>
+          <option value="BN">Blowdowns - Route Group N</option>
+          <option value="BO">Blowdowns - Route Group O</option>
+          <option value="BP">Blowdowns - Route Group P</option>
+          <option value="BQ">Blowdowns - Route Group Q</option>
+          <option value="BR">Blowdowns - Route Group R</option>
+          <option value="BS">Blowdowns - Route Group S</option>
+          <option value="BT">Blowdowns - Route Group T</option>
+          <option value="BU">Blowdowns - Route Group U</option>
+          <option value="BV">Blowdowns - Route Group V</option>
+          <option value="BW">Blowdowns - Route Group W</option>
+          <option value="BX">Blowdowns - Route Group X</option>
+          <option value="BY">Blowdowns - Route Group Y</option>
+          <option value="BZ">Blowdowns - Route Group Z</option>
+        
+      </select>
+      <br>
+      <br>
+    </div>
+    
+    <div style="width:100%; overflow-y:auto; overflow-x:hidden; height: 510px;">
+      <div id="loader">
+        <br>
+        <br><br>
+        <center><img src="/static_media/img/large_loader.gif"></center>
+      </div>
+      <div id="wo-list">
+      </div>
+    </div>
+  </div>
+  <br><br>
+  <div style="height: 800px; overflow-y:scroll;">
+    <div class="grid_12 alpha omega" id="calendar"></div>
+  </div>
+
+</div>
+
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+
+<div id='color-codes' title="Work Order Color Codes">
+  General Color Codes:<br><br>
+  <div class="wo-event reg-wo"><font style="color:white;"><center>Install / SU / BD / Service</center></font></div>
+  <div class="wo-event show"><font style="color:white;"><center>Show</center></font></div>
+  <div class="wo-event mech"><font style="color:white;"><center>Mechanical</center></font></div>
+  <div class="wo-event sch-cons"><font style="color:white;"><center>WO with Scheduling Considerations</center></font></div>
+  <br>
+  Startup Specific Color Codes:<br><br>
+  <div class="wo-event ms8"><font style="color:white;"><center>Before May 8 SU</center></font></div>
+  <div class="wo-event sch-cons-and-ms8"><font style="color:white;"><center>Sch. Considerations AND Before May 8 SU</font></div>
+  <br>
+  Blowdown Specific Color Codes:<br><br>
+  <div class="wo-event postSept6"><font style="color:white;"><center>Post Sept 6 BD</center></font></div>
+  <div class="wo-event postSept20"><font style="color:white;"><center>Post Sept 20 BD</center></font></div>
+  <div class="wo-event postOct1"><font style="color:white;"><center>Post Oct 1 BD</center></font></div>
+  <div class="wo-event sch-cons-and-oct1"><font style="color:white;"><center>Sch. Considerations AND Post Oct 1 BD</font></div>
+  <br>
+  In the Calendar:<br><br>
+  <div class="wo-event in-route"><font style="color:black;"><center>WO Added to a Route</center></font></div>
+  <div class="wo-event wo-event-complete"><font style="color:white;"><center>WO Completed</center></font></div>
+</div>
+
+
+<script>
+  $("#color-codes").dialog({
+    autoOpen: false,
+    height: 500,
+    width: 250,
+  });
+
+  $("#show-color-codes").on('click', function() {
+    $("#color-codes").dialog("open");
+  });
+
+  $('#map-remaining').on('click', function () {
+    var selection = 'Selected options are: \n'
+    var route = $('#selected-route-group').val()
+    var woType = $('#wo-type').val()
+    // var URL = '/schedule/plot-remaining///'
+    var URL = '/schedule/plot-remaining/?route=' + route + '&woType=' + woType
+    window.open(URL, '_blank')
+  })
+</script>
+
+
+
+
+        
+{% endblock %}

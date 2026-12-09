@@ -1,0 +1,50 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/unpaid-invoices/">Invoices</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/">POs</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">PO Budget</a></li>
+      
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/">Financials</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/statements/">Statements</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/financials/transfer-funds/">Transfer Funds</a></li>
+<!-- <a href="/accounting/financials/get-rev-stats/">Stats</a href> -->
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/">Budget</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/categories/main/">Main Category List</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/categories/sub/">Sub Category List</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/po/budget/categories/subsub/">Sub Sub  Category List</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+<b>{{ title }}</b> | <a href="/accounting/po/budget/edit-category/{{ kind }}/N/">Create New Category</a href><br>
+<br>
+<table class="field_container dt" width=100%>
+  <thead>
+    <tr>
+      <th align=left>Category Name</th>
+      <th>Options</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for c in cats %}
+      <tr class="hh">
+        <td>{{ c.name }}</td>
+	<td width=250 align=center>
+	  <a href="/accounting/po/budget/edit-category/{{ kind }}/{{ c.id }}/">Edit</a href>
+	</td>
+      </tr>
+{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

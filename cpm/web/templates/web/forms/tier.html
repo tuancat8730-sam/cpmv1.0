@@ -1,0 +1,102 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/">All Systems</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_current"  href="/systems/tiers/">SUBD Tiers</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/controllers/">Controllers</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/needs-po/">Needs SU/BD PO</a href></li>
+      <li class="sub_nav_item"> <a class="sub_nav_link"  href="/systems/os-service-issues/">All OS Service</a href></li>
+      <!-- <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/all-perm-notes/">All Perm Notes</a href></li> -->
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/all-notes/">All Notes</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/descriptions/S/">Shutoff Locations</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/descriptions/C/">Controller Locations</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/route-mapper-selection/">Route Mapper</a href></li>
+    </ul>
+</td></tr>
+
+<tr>
+  <td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/systems/tiers/new/?=next/systems/tiers/{{ pk }}/">Add New Tier</a>
+    </ul>	
+  </td>	
+</tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<font class="page-title">Edit Tier Details</font>
+<br>
+<br>
+<br>
+<br>
+
+<font class="section-heading"></font>
+<div class="grid_16 alpha omega top-border">
+  <div class="grid_6">
+    <br>
+    <form action="" method="POST">
+      <div style='display:none'>{% csrf_token %}</div>
+
+      <table class="field_container">
+
+        
+        <tr>
+          <td><label for="id_tierNumber">Tier Number</label>:</td>
+          <td>{% w14 obj 'tierNumber' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_description">Description</label>:</td>
+          <td>{% w14 obj 'description' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_suPrice">SU Price</label>:</td>
+          <td>{% w14 obj 'suPrice' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_bdPrice">BD Price</label>:</td>
+          <td>{% w14 obj 'bdPrice' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_estSUTime">Est SU Time on Site</label>:</td>
+          <td>{% w14 obj 'estSUTime' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr>
+          <td><label for="id_estBDTime">Est BD Time on Site</label>:</td>
+          <td>{% w14 obj 'estBDTime' meta=True %}</td>
+          <td class="td_error"></td>
+        </tr>
+        
+        <tr><td colspan=3><br><br></td></tr>
+
+
+        <tr>
+          <td align=right><input type="submit" value="Save"></td>
+          <td align=left><input type="button" value="Cancel" onclick="window.location.href='/systems/tiers/'"></td>
+        </tr>
+      </table>
+    </form>
+  </div>
+</div>
+
+
+
+
+
+        
+{% endblock %}

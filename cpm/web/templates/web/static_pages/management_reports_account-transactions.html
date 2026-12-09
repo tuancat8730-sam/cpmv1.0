@@ -1,0 +1,91 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/">Staff</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/settings/">Settings</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">Notice Builder</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/email-templates/">Email Templates</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/labour/">Labour</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/positions/">Staff Positions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/vehicles/">Vehicles</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/reports/">Reports</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Inventory</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/other/">Other</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+
+<font id="top" class="page-title">Account Transaction Report</font>
+
+<form action="" method="POST">
+    <div style='display:none'>{% csrf_token %}</div>
+    <div class="grid_16 top-border alpha omega">
+        <div class="grid_5 alpha">
+            <br>
+            <font class="div-heading">Inputs</font><br>
+            <br>
+            <table class="field_container" style="width:100%;">
+                <tr><td>Start Date:</td><td align=right><input type="text" name="start_date" id="id_start_date" /> </td></tr>
+                <tr><td>End Date:</td><td align=right><input type="text" name="end_date" id="id_end_date" /> </td></tr>
+                <tr><td>Account (PK of account):</td><td align=right><input type="text" name="account" id="id_account" /> </td></tr>
+                <tr><td colspan=2>
+                        <br>
+                        <center>
+                            <input style="width:100%" type="submit" name="save" value="Generate Report">
+                        </center>
+                </td></tr>
+            </table>
+            <br>
+        </div>
+
+        <div class='grid_17 betta'>
+          Account Values to use:<br>
+          12 -- Cash<br>
+          11 -- Accounts Receivable<br>
+          13 -- Loan Term Debt<br>
+          10 -- Accounts Payable<br>
+          9 -- Shareholder Loan<br>
+          8 -- VISA<br>
+          7 -- Operating Line<br>
+          6 -- Dividends Payable<br>
+          5 -- GST<br>
+          4 -- Warranty Liability<br>
+          3 -- Revenue<br>
+          2 -- Expense<br>
+          1 -- Warranty <br>
+        </div>
+    </div>
+</form>
+
+<div class="grid_16 alpha omega top-border">
+    <table class="full-border field_container dt" style="width:100%">
+        <thead>
+            <th width=100 align=left>Trans Date</th>
+            <th width=100>Account</th>
+            <th align=left>Notes</th>
+            <th width=75>In</th>
+            <th width=75>Out</th>
+        </thead>
+
+        <tbody>
+            
+            </tbody>
+        </table>
+
+    <br><br><br><br>
+</div>
+
+
+
+
+        
+{% endblock %}

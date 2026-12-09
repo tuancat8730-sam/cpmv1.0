@@ -1,0 +1,251 @@
+{% extends "web/base.html" %}{% load cpm_compat %}
+{% block subnav %}
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/">All Contacts</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/trades/">Trades</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/archived/">Archived Contacts</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/show-duplicates/">Show Duplicates</a href></li>
+    </ul>
+</td></tr>
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/accounting/blank-invoice/{{ c.id }}/?next=/contacts/contact-details/{{ ct }}/{{ c.id }}/">Create Invoice</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/contacts/archive-contact/{{ c.id }}/">Archive Contact</a href></li>
+    </ul>
+</td></tr>
+{% endblock %}
+{% block content %}
+<p id="cType" style="visibility: hidden">{{ ct }}</p>
+<font class="page-title">Edit {% if ct == 'C' %}Company{% else %}Individual{% endif %} Contact</font><br>
+<br>
+<br>
+<font style="visibility: hidden" id="isNew">{{ c.id }}</font>
+<font style="visibility: hidden" id="isCom">{{ ct }}</font>
+<br>
+<br>
+<font class="section-heading">{{ heading }}</font>
+<form id="contactForm" action="" method="POST">
+    <div style='display:none'>{% csrf_token %}</div>
+    <div class="grid_16 alpha omega top-border">
+        <div class="grid_5 right-border" style="height:210px;">
+            <br>
+            <font class="div-heading">Basics</font><br>
+            <br>
+            <table>
+{% if ct == 'C' %}
+                <tr><td class="req">Company Name*</td><td>{% w14 c 'lastName' %} </td></tr>
+                <tr style="visibility: hidden;"><td>Works For</td><td>{% w14 c 'worksFor' choices=companies %} </td></tr>
+                <tr><td>Main Trade</td><td>{% w14 c 'tradeType' choices=trades %}</td></tr>
+                <tr><td>Phonetically</td><td>{% w14 c 'phonetically' %} </td></tr>
+                <tr><td>Email Address</td><td>{% w14 c 'emailAddress' %} </td></tr>
+{% else %}
+                <tr><td width=100>First Name</td><td>{% w14 c 'firstName' %} </td></tr>
+                <tr><td class="req">Last Name*</td><td>{% w14 c 'lastName' %} </td></tr>
+                <tr><td>Phonetically</td><td>{% w14 c 'phonetically' %} </td></tr>
+                <tr><td>Job Title</td><td>{% w14 c 'jobTitle' %} </td></tr>
+                <tr><td>Works For</td><td>{% w14 c 'worksFor' choices=companies %} </td></tr>
+                <tr><td>Email Address</td><td>{% w14 c 'emailAddress' %} </td></tr>
+{% endif %}
+            </table>
+        </div>   
+        <div class="grid_5 right-border" style="height:210px;">
+            <br>
+            <font class="div-heading">Phone/Fax</font><br>
+            <br>
+            <table width=100% border=0>
+                <tr><td width=40%>
+                    {% if ct == 'C' %}Main Number{% else %}Home/Main Phone Number{% endif %}
+                    </td>
+                    <td width=60%>{% w14 c 'mainPhone' %} </td></tr>
+                <tr><td>Office Phone Number</td><td>{% w14 c 'officePhone' %} </td></tr>
+{% if ct != 'C' %}
+                <tr><td>Cell Phone Number</td><td>{% w14 c 'cellPhone' %} </td></tr>
+{% endif %}
+                <tr><td>Fax Number</td><td>{% w14 c 'fax' %} </td></tr>
+            </table>
+{% if ct == 'C' %}
+              <br>
+              <font class="div-heading">Main Contact Person</font><br>
+              <br>
+              <table width=100% border=0>
+                <tr>
+                  <td>
+                    {% w14 c 'mainContact' %}
+                  </td>
+                </tr>
+              </table>
+{% endif %}
+        </div>
+        <div class="grid_5" style="height:210px;">
+            <br>
+            <font class="div-heading">Billing</font><br>
+            <br>
+            <div id="bill-the-contact">
+              <table>
+                <tr><td width=100>Address Bills To</td><td>{% w14 c 'addressBillsTo' %} </td></tr>
+                <tr><td>Billing Address</td><td>{% w14 c 'billingAddress' %} </td></tr>
+                <tr><td>Billing City</td><td>{% w14 c 'billingCity' %} </td></tr>
+                <tr><td>Billing Province</td><td>{% w14 c 'billingProvince' %} </td></tr>
+                <tr><td>Billing Postal Code</td><td>{% w14 c 'billingPostalCode' %} </td></tr>
+                <tr><td>Snail Mail Only?</td><td>{% w14 c 'snailMailOnly' %} </td></tr>
+              </table>
+            </div>
+            <div id="bill-the-company">
+              Selected Company will be invoiced.
+            </div>
+        </div>
+        <div class="clear"></div>
+        <br>
+        <br>
+    </div>      
+    <div class="grid_16 alpha omega top-border" style="text-align: center;">
+        <div class="grid_5 alpha"><br></div>
+        <div class="grid_5">
+    	    <br>
+    	    <br>
+          <p id='testing'><p>
+    	    <input type="submit" name="save" value="Save">
+    	    <input type="button" value="Cancel Changes" onclick="window.location.href='/contacts/'">
+    	    <br>
+    	    <br>
+        </div>
+    </div>
+    <div class="clear"></div>
+    <br><br>
+    <div class="grid_16 alpha omega top-border">
+      <br>
+      <font class="div-heading">Snow Jobs</font> | 
+         <a href="/snow/job-details/N/{{ c.id }}/?next=/contacts/contact-details/{{ ct }}/{{ c.id }}/">Add Snow Job for this Year</a>
+      <br>
+      <br>
+      <table width=100% class="dt">
+        <thead>
+          <th width=75>Year</th>
+          <th>Address</th>
+          <th width=75>Quick Pay?</th>
+          <th width=75>Discount</th>
+          <th>Options</th>
+        </thead>
+        <tbody>
+{% for j in snow %}
+          <tr>
+            <td align=center>{{ j.year }}</td>
+            <td>
+              {{ j.addr }}
+            </td>
+            <td align=center>{{ j.isQuickPay }}</td>
+            <td align=center>{{ j.discount }}</td>
+            <td align=center><a href="/snow/job-overview/{{ j.id }}/">Job Details</a></td>
+          </tr>
+{% empty %}
+          <tr><td></td><td>No snow jobs...</td><td></td><td></td><td></td></tr>
+{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="clear"></div>
+    <br><br>
+    <div class="grid_16 alpha omega top-border">
+      <br>
+      <font class="div-heading">Lawn Jobs</font> | 
+         <a href="/lawn/job-details/N/{{ c.id }}/?next=/contacts/contact-details/{{ ct }}/{{ c.id }}/">Add Lawn Job for this Year</a>
+      <br>
+      <br>
+      <table width=100% class="dt">
+        <thead>
+          <th width=75>Year</th>
+          <th>Address</th>
+          <th width=75>Monthly Price</th>
+          <th>Options</th>
+        </thead>
+        <tbody>
+{% for j in lawn %}
+          <tr>
+            <td align=center>{{ j.year }}</td>
+            <td>
+              {{ j.addr }}
+            </td>
+            <td align=right>{{ j.price }}</td>
+            <td align=center><a href="/lawn/job-overview/{{ j.id }}/">Job Details</a></td>
+          </tr>
+{% empty %}
+          <tr><td></td><td>No lawn jobs...</td><td></td><td></td></tr>
+{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="clear"></div>
+    <br><br>
+    <div class="grid_16 alpha omega top-border">
+      <br>
+      <font class="div-heading">Contact's Invoice Action Tracker History</font><br>
+      <br>
+      <table class="dt" width="100%">
+        <thead>
+          <th>Date</th><th>Invoice</th><th>Action Tracker Comment</th><th>Author</th>
+        </thead>
+        <tbody>
+{% for a in ats %}
+          <tr>
+            <td>{{ a.actionDate|date:"N j, Y" }}</td>
+            <td><a href="/accounting/view-details/{{ a.invNum_id }}/">{{ a.invNum_id }}</a></td>
+            <td>{{ a.action }}</td>
+            <td>{{ a.user }}</td>
+          </tr>
+{% endfor %}
+        </tbody>
+      </table>
+      <br><br>
+    </div>
+    <div class="clear"><br><br><br><bR></div>
+    <br>
+    <font class="section-heading">Systems they are connected to, and how</font><br>
+    <br>
+    <br>
+    <div class="grid_16 alpha omega top-border">
+        <div class="grid_4 alpha right-border" style="width:219px">
+            <font class="div-heading">As Owner</font>
+            <ul>
+{% for s in as_owner %}                <li><a href="/systems/system-detail/overview/{{ s.pk }}/">{{ s.label }}</a></li>
+{% endfor %}            </ul>
+        </div>
+        <div class="grid_4 right-border" style="width:219px">
+            <font class="div-heading">As Install Contact</font>
+            <ul>
+{% for s in as_install %}                <li><a href="/systems/system-detail/overview/{{ s.pk }}/">{{ s.label }}</a></li>
+{% endfor %}            </ul>
+        </div>
+        <div class="grid_4 right-border" style="width:219px">
+            <font class="div-heading">As Primary Service Contact</font>
+            <ul>
+{% for s in as_primary %}                <li><a href="/systems/system-detail/overview/{{ s.pk }}/">{{ s.label }}</a></li>
+{% endfor %}            </ul>
+        </div>
+        <div class="grid_4 omega">
+            <font class="div-heading">As Secondary Service Contact</font>
+            <ul>
+{% for s in as_secondary %}                <li><a href="/systems/system-detail/overview/{{ s.pk }}/">{{ s.label }}</a></li>
+{% endfor %}            </ul>
+        </div>
+    </div>
+</form>
+<div id="add_email" title="Warning">
+    By adding an email address, the "Snailmail Only"
+    checkbox has been unchecked.
+    <br>
+    <br>
+    If you clicked this by accident, close this window and hit
+    "Cancel Changes" to
+    undo any changes.
+</div>
+<div id="click_snailmail" title="Warning">
+    When you set 'Snail Mail Only" to be True, 
+    the email address will be instantly erased. 
+    <br>
+    <br>
+    If you clicked this by accident, close this window and hit
+    "Cancel Changes" to
+    avoid deleting the email address.
+</div>
+{% endblock %}

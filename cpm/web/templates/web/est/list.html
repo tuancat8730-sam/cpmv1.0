@@ -1,0 +1,112 @@
+{% extends "web/base.html" %}
+{% block content %}
+<font class="page-title" style="color: light-gray">All Estimates</font><br>
+<br>
+<br>
+<font class="section-heading">Unsold</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table cellspacing=3, class="field_container dt full-border" style="width:100%;" id="unsold">
+    <thead>
+      <tr>
+	<th align="left">Estimate Date</th>
+	<th align="left">Proposal ID</th>
+	<th align="left">Estimate Name</th>
+	<th align="left">Customer Name</th>
+	<th align="left">Address</th>
+	<th align="left">City</th>
+	<th align="center" width=70>Quote</th>
+      </tr>
+    </thead>
+    <tbody>
+{% for e in unsold %}      <tr onclick="window.location.href='/estimates/view-details/{{ e.proposalID }}/'">
+	<td>{{ e.estimateDate|date:"N j, Y" }}</td>
+	<td>{{ e.proposalID }}</td>
+	<td>{{ e.estimateName|default_if_none:"" }}</td>
+    	<td>{{ e.cust|default_if_none:"" }}</td>
+	<td>{{ e.siteAddress|default_if_none:"" }}</td>
+	<td>{{ e.siteCity|default_if_none:"" }}</td>
+	<td align=right>{{ e.quoteAmount }}</td>
+      </tr>
+{% endfor %}    </tbody>
+  </table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Sold</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table cellspacing=3, class="field_container dt full-border" style="width:100%" id="sold">
+    <thead>
+      <tr>
+	<th width=85 align="left">Estimate Date</th>
+	<th width=85 align="left">Date Sold</th>
+	<th width=85 align="left">Proposal ID</th>
+	<th align="left">Estimate Name</th>
+	<th align="left">Customer Name</th>
+	<th align="left">Address</th>
+	<th align="left">City</th>
+	<th align="center" width=70>Quote</th>
+	<th align="center">Options</th>
+      </tr>
+    </thead>
+    <tbody>
+{% for e in sold %}      <tr onclick="window.location.href='/estimates/view-details/{{ e.proposalID }}/'">
+        <td>{{ e.estimateDate|date:"N j, Y" }}</td>
+        <td>{{ e.soldDate|date:"N j, Y" }}</td>
+        <td>{{ e.proposalID }}</td>
+	<td>{{ e.estimateName|default_if_none:"" }}</td>
+    	<td>{{ e.cust|default_if_none:"" }}</td>
+	<td>{{ e.siteAddress|default_if_none:"" }}</td>
+	<td>{{ e.siteCity|default_if_none:"" }}</td>
+  <td align=right> {{ e.quoteAmount }}</td>
+	<td align=center>
+    <a href="/estimates/confirm-unsell/{{ e.proposalID }}/">Unsell</a> 
+	</td>
+      </tr>
+{% endfor %}    </tbody>
+  </table>
+</div>
+<div class="clear"></div>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">Archived</font>
+<div class="grid_16 alpha omega top-border">
+  <br>
+  <table cellspacing=3, class="field_container dt full-border" style="width:100%" id="archived">
+    <thead>
+      <tr>
+	<th align="left" width=80>Estimate Date</th>
+	<th align="left" width=80>Proposal ID</th>
+	<th align="left">Estimate Name</th>
+	<th align="left">Customer Name</th>
+	<th align="left">Address</th>
+	<th align="left">City</th>
+	<th align="center" width=70>Quote</th>
+	<th align="center" width=130>Options</th>
+      </tr>
+    </thead>
+    <tbody>
+{% for e in archived %}      <tr onclick="window.location.href='/estimates/view-details/{{ e.proposalID }}/'">
+	<td>{{ e.estimateDate|date:"N j, Y" }}</td>
+	<td>{{ e.proposalID }}</td>
+	<td>{{ e.estimateName|default_if_none:"" }}</td>
+    	<td>{{ e.cust|default_if_none:"" }}</td>
+	<td>{{ e.siteAddress|default_if_none:"" }}</td>
+	<td>{{ e.siteCity|default_if_none:"" }}</td>
+	<td align=right>{{ e.quoteAmount }}</td>
+	<td align=center>
+	  Not Sold | 
+	  <a href="/estimates/archive/{{ e.proposalID }}/undo/">UN-Archive</a>
+	</td>
+      </tr>
+{% endfor %}
+</tbody>
+  </table>
+</div>
+{% endblock %}

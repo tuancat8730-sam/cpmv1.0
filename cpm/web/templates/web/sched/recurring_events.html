@@ -1,0 +1,89 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/production/">Production</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/service/">Service</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/snow-route/0/">Snow</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/lawn-route/0/">Lawn</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/recurring-events/">Recurring Events</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/add-misc-event/N/">Add Misc Event</a></li>
+    </ul>
+</td></tr>
+
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/schedule/recurring-event/N/">New Recurring Event</a href></li>
+    </ul>
+</td></tr>
+
+
+
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+<div class="grid_16 alpha omega">
+
+    <br>
+    <font class="page-title">Recurring Events</font>
+    <br>
+    <br>
+    <br>
+    <br>
+
+    <div class="grid_16 alpha omega">
+
+
+        <table class="field_container dt" width=100%>
+          <thead>
+            <tr>
+              <th width=150 align=left>Description</th>
+              <th>Type</th>
+              <th>Month</th>
+              <th>Day</th>
+              <th width=100>Options</th>
+            </tr>
+          </thead>
+
+          <tbody>
+{% for r in res %}            <tr id={{ r.id }}>
+              <td align=left>{{ r.notes }}</td>
+              <td align=center width=40>{% if r.rType == "A" %}Annually{% else %}Monthly{% endif %}</td>
+              <td align=center width=40>
+                    {{ r.month_label }}
+              </td>
+              <td align=center width=40>{{ r.dayOfMonth }}</td>
+              <td align=center>
+                <a href="/schedule/recurring-event/{{ r.id }}/">Edit</a> | 
+                <a href="#" onclick=delete_re({{ r.id }})>Delete</a>
+              </td>
+            </tr>
+{% endfor %}
+</tbody>
+        </table>
+
+    </div>
+</div>
+
+
+<script>
+    function delete_re(rePK) {
+        if (confirm("Are you sure you want to delete this event on an ongoing basis?\n\nIf you want to delete the individual event but not the whole series, then cancel it from the schedule itself.\n")) {
+            $("tr#" + rePK).remove();
+            $.getJSON("/schedule/delete-recurring-event/", { rePK: rePK }, function() {
+            });
+            window.reload()
+        }
+    }
+</script>
+
+
+
+        
+{% endblock %}

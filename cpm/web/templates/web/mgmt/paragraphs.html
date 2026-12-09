@@ -1,0 +1,65 @@
+{% extends "web/base.html" %}
+{% block subnav %}               
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/">Staff</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/settings/">Settings</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">Notice Builder</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/email-templates/">Email Templates</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/labour/">Labour</a></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/positions/">Staff Positions</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/vehicles/">Vehicles</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/reports/">Reports</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/inventory/">Inventory</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/other/">Other</a href></li>
+    </ul>
+</td></tr>
+
+<tr><td class="sub_nav_td">
+    <ul class="sub_nav">
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notices/">All Notices</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/notice-builder/N/">New Notice</a href></li>
+      <li class="sub_nav_item"><a class="sub_nav_link" href="/management/paragraphs/">Paragraphs</a href></li>
+    </ul>
+</td></tr>
+
+
+             
+{% endblock %}
+{% block content %}
+         
+        
+
+
+<font class="page-title">Parargaphs</font>
+<br>
+<br>
+<br>
+<br>
+<br>
+<font class="section-heading">All Paragraphs</font><br>
+
+<div class="alpha omega grid_16 top-border">
+  <br>
+  <table class="dt" width=100%>
+    <thead>
+      <th align=left>Paragraph</th>
+      <th width=100 align=center>Options</th>
+    </thead>
+  
+    <tbody>
+{% for p in ps %}      <tr>
+        <td>{{ p.paraText }}</td>
+        <td align=center>
+          <a href="/management/paragraph/{{ p.id }}/?next=/management/paragraphs/">Edit</a> | 
+          <a href="/management/check-paragraph/{{ p.id }}/?next=/management/paragraphs/">Delete</a>
+        </td>
+      </tr>
+{% endfor %}
+</tbody>
+  </table>
+</div>
+  
+
+        
+{% endblock %}
